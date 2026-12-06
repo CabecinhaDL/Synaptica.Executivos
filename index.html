@@ -3,862 +3,693 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synaptica Executivos &amp; Autônomos — REF: SYN-2VWP | Porto Velho, Ariquemes &amp; Rondônia</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Synaptica // Autônomos & Empresários — Porto Velho, Ariquemes & Rondônia</title>
   <style>
+    :root {
+      --bg-black: #09090c;
+      --bg-surface: #121218;
+      --bg-panel: #16161f;
+      --gold: #e6b84c;
+      --gold-soft: rgba(230, 184, 76, 0.16);
+      --gold-border: rgba(230, 184, 76, 0.45);
+      --white-grad: linear-gradient(135deg, #ffffff 0%, #f3f1eb 52%, #e5dcc3 100%);
+      --white-text: #f7f6f2;
+      --muted: #b3b0a6;
+      --border: rgba(255, 255, 255, 0.12);
+      --danger: #ff6b6b;
+      --danger-bg: rgba(255, 107, 107, 0.08);
+      --success: #5ce1a6;
+      --success-bg: rgba(92, 225, 166, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #070709;
-      background-image:
-        radial-gradient(circle at 14% 10%, rgba(245, 196, 81, 0.16), transparent 36%),
-        radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.10), transparent 34%),
-        linear-gradient(180deg, #070709 0%, #0d0c0a 55%, #070709 100%);
-      color: #f8fafc;
-      overflow-x: hidden;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 12% 18%, rgba(230, 184, 76, 0.14) 0%, transparent 40%),
+        var(--bg-black);
+      color: var(--white-text);
+      line-height: 1.5;
+      min-height: 100vh;
     }
 
-    .gold-white-text {
-      background: linear-gradient(95deg, #fffbeb 0%, #fde68a 34%, #f59e0b 68%, #ffffff 100%);
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 0.92rem;
+      color: var(--white-text);
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--gold);
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+    }
+
+    .btn-gold-top {
+      background: var(--white-grad);
+      color: #09090c;
+      border: 1px solid var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold-top:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(230, 184, 76, 0.25);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(230, 184, 76, 0.09) 48%, rgba(18, 18, 24, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      line-height: 1.15;
+      background: var(--white-grad);
       -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
     }
 
-    .gold-white-btn {
-      background: linear-gradient(135deg, #fef3c7 0%, #f5b942 48%, #ffffff 100%);
-      color: #09090b;
+    .hero p {
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 0.95rem;
     }
 
-    .gold-white-btn:hover {
-      filter: brightness(1.06);
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+      flex-wrap: wrap;
     }
 
-    pre,
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    .section-heading h2 {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
-  </style>
-</head>
-<body class="min-h-screen antialiased selection:bg-amber-400/30 selection:text-amber-100">
-  <!-- Barra superior fixa -->
-  <header class="sticky top-0 z-40 border-b border-amber-300/20 bg-[#070709]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <a href="#topo" class="inline-flex items-center gap-2.5 text-sm font-extrabold tracking-wide">
-        <span class="gold-white-text">SYNAPTICA // EXECUTIVOS &amp; AUTÔNOMOS</span>
-        <span class="rounded-full border border-amber-300/40 bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-200">
-          REF: SYN-2VWP
-        </span>
-      </a>
 
-      <nav aria-label="Setores principais" class="hidden items-center gap-4 text-xs font-semibold text-zinc-300 lg:flex">
-        <button type="button" data-open-sector="setores" class="transition hover:text-amber-200">Setores</button>
-        <button type="button" data-open-sector="operacao" class="transition hover:text-amber-200">Operação &amp; Infra</button>
-        <button type="button" data-open-sector="perfis" class="transition hover:text-amber-200">Perfis</button>
-        <button type="button" data-open-sector="origem" class="transition hover:text-amber-200">Rastreio</button>
-      </nav>
+    .section-heading span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
-      <a
-        href="#"
-        data-wa-trigger="topbar_cta"
-        class="gold-white-btn inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm"
-      >
-        WhatsApp (69) 98108-7781
-      </a>
-    </div>
-  </header>
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
 
-  <main id="topo" class="mx-auto max-w-6xl space-y-8 px-4 py-7 sm:px-6 sm:py-10">
-    <!-- Hero executivo black + dourado + degradê branco -->
-    <section class="space-y-5 rounded-2xl border border-amber-300/25 bg-[#100f0d]/95 p-5 sm:p-8">
-      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
-        <span>Porto Velho, Ariquemes &amp; Rondônia</span>
-        <span>•</span>
-        <span>Casa Pronta para Tráfego Pago &amp; WhatsApp</span>
-        <span>•</span>
-        <span class="font-mono text-white">REF: SYN-2VWP</span>
-      </div>
-
-      <div class="space-y-3">
-        <h1 class="max-w-4xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-          <span class="gold-white-text block">Posicionamento, captura e escala</span>
-          <span class="block text-white">para executivos e autônomos com tráfego pago e rastreamento.</span>
-        </h1>
-        <p class="max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-          Sem tráfego pago não se escala, mas jogar clique em destino bagunçado queima orçamento. Clique em qualquer setor ou perfil para abrir a aba com os detalhes e o botão já rotulado com o nome do nicho // executivo ou autônomo, enviando toda a origem para o WhatsApp <strong class="text-amber-200">(69) 98108-7781</strong>.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <button
-          type="button"
-          data-open-sector="setores"
-          class="gold-white-btn inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-extrabold transition"
-        >
-          Explorar Setores &amp; Abrir Aba →
-        </button>
-        <a
-          href="#"
-          data-wa-trigger="hero_principal"
-          class="inline-flex items-center justify-center rounded-xl border border-amber-300/35 bg-[#1a1712] px-5 py-3 text-sm font-bold text-amber-100 transition hover:border-amber-200"
-        >
-          Enviar Origem no WhatsApp →
-        </a>
-        <button
-          type="button"
-          id="btn-new-ref"
-          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#151412] px-4 py-3 text-xs font-bold text-zinc-200 transition hover:border-amber-300/40 sm:text-sm"
-        >
-          Gerar Novo Código SYN
-        </button>
-      </div>
-
-      <!-- Faixa de rastreamento ativo -->
-      <div class="grid grid-cols-1 gap-3 rounded-2xl border border-amber-300/20 bg-[#09090b] p-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-amber-300/15 bg-[#14120e] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Referência / Sessão</span>
-          <strong id="live-code" class="mt-1 block font-mono text-sm font-bold text-amber-300">SYN-2VWP</strong>
-        </div>
-        <div class="rounded-xl border border-amber-300/15 bg-[#14120e] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Canal Classificado</span>
-          <strong id="live-channel" class="mt-1 block text-sm font-bold text-white">Tráfego Pago</strong>
-        </div>
-        <div class="rounded-xl border border-amber-300/15 bg-[#14120e] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Origem &amp; UTMs</span>
-          <strong id="live-origin" class="mt-1 block break-words font-mono text-xs font-semibold text-amber-100">REF: SYN-2VWP</strong>
-        </div>
-        <div class="rounded-xl border border-amber-300/15 bg-[#14120e] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Referrer / Entrada</span>
-          <strong id="live-referrer" class="mt-1 block break-words font-mono text-xs font-semibold text-zinc-200">sem referrer</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seletor de Setores -->
-    <section id="setores" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Navegação por Setor • Clique para Abrir Aba</span>
-          <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-            Escolha a frente de atuação e abra a aba dedicada.
-          </h2>
-        </div>
-        <span id="active-sector-pill" class="rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-1 font-mono text-xs font-bold text-amber-200">
-          Setor: executivos-solo
-        </span>
-      </div>
-
-      <div id="sector-tabs" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
-    </section>
-
-    <!-- Aba Interativa Dedicada ao Item Selecionado -->
-    <section id="aba-interativa" class="space-y-5 rounded-2xl border border-amber-300/40 bg-[#12100d] p-5 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/15 pb-4">
-        <div class="space-y-1">
-          <span id="tab-badge" class="inline-block rounded-full border border-amber-300/35 bg-amber-400/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
-            ABA ATIVA // EXECUTIVOS &amp; AUTÔNOMOS
-          </span>
-          <h3 id="tab-title" class="text-xl font-extrabold text-white sm:text-2xl"></h3>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            id="btn-popout-tab"
-            class="rounded-xl border border-amber-300/35 bg-[#1b1711] px-3.5 py-2 text-xs font-bold text-amber-200 transition hover:border-amber-200"
-          >
-            Abrir Aba Avulsa
-          </button>
-          <button
-            type="button"
-            id="btn-toggle-panel"
-            class="rounded-xl border border-white/15 bg-[#171614] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-amber-300/40"
-          >
-            Recolher / Expandir Aba
-          </button>
-        </div>
-      </div>
-
-      <div id="tab-body" class="space-y-5">
-        <p id="tab-summary" class="text-sm leading-relaxed text-zinc-200 sm:text-base"></p>
-
-        <!-- Dois cards lado a lado: Operação Atual vs. Infraestrutura Coordenada -->
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <article class="space-y-2 rounded-2xl border border-white/10 bg-[#0b0a09] p-5">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
-              OPERAÇÃO ATUAL (ONDE TRAVA)
-            </span>
-            <h4 class="text-base font-bold text-white">Gargalo no atendimento, improviso e clique sem destino</h4>
-            <p id="tab-current-op" class="text-sm leading-relaxed text-zinc-300"></p>
-          </article>
-
-          <article class="space-y-2 rounded-2xl border border-amber-300/35 bg-[#15120d] p-5">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
-              INFRAESTRUTURA COORDENADA (SYNAPTICA)
-            </span>
-            <h4 class="text-base font-bold text-white">Casa pronta para tráfego pago, qualificação e WhatsApp</h4>
-            <p id="tab-infra-op" class="text-sm leading-relaxed text-zinc-200"></p>
-          </article>
-        </div>
-
-        <!-- Faixa de rastreamento ativo dentro da aba -->
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300/25 bg-[#09090b] px-4 py-3">
-          <div class="space-y-0.5 text-xs">
-            <span class="font-extrabold uppercase tracking-wider text-amber-300">RASTREAMENTO ATIVO</span>
-            <div id="tab-tracking-line" class="break-all font-mono text-zinc-200"></div>
-          </div>
-          <span id="tab-ref-badge" class="rounded-lg border border-amber-300/30 bg-amber-400/10 px-2.5 py-1 font-mono text-xs font-bold text-amber-200">
-            Ref: SYN-2VWP
-          </span>
-        </div>
-
-        <!-- Botão principal já rotulado com o nome do nicho // executivo ou autônomo -->
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            id="tab-wa-button"
-            href="#"
-            data-wa-trigger="aba_nicho_executivo_autonomo"
-            class="gold-white-btn inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-sm font-extrabold transition"
-          >
-            Enviar no WhatsApp // Executivo ou Autônomo →
-          </a>
-
-          <button
-            type="button"
-            id="btn-copy-json"
-            class="rounded-xl border border-amber-300/30 bg-[#191611] px-4 py-3.5 text-xs font-bold text-amber-100 transition hover:border-amber-200 sm:text-sm"
-          >
-            Copiar JSON de Origem
-          </button>
-
-          <span id="action-status" role="status" aria-live="polite" class="text-xs font-semibold text-amber-200"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Perfis de Executivos & Autônomos -->
-    <section id="perfis" class="space-y-4">
-      <div class="space-y-1">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Perfis Especializados • Executivos &amp; Autônomos</span>
-        <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-          Selecione o perfil para atualizar a aba e o botão do nicho.
-        </h2>
-      </div>
-
-      <div id="profiles-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
-    </section>
-
-    <!-- Prévia completa da mensagem que vai para o WhatsApp -->
-    <section id="origem" class="space-y-3 rounded-2xl border border-amber-300/20 bg-[#100f0d] p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
-          Pacote Completo de Rastreamento (1ª Mensagem no WhatsApp)
-        </span>
-        <span class="font-mono text-xs text-zinc-400">Destino: (69) 98108-7781</span>
-      </div>
-      <pre id="wa-message-preview" class="overflow-x-auto rounded-xl border border-dashed border-amber-300/30 bg-[#070709] p-4 text-xs leading-relaxed text-amber-100"></pre>
-    </section>
-  </main>
-
-  <footer class="border-t border-amber-300/15 bg-[#070709] py-6 text-xs text-zinc-400">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-      <div>
-        <strong class="text-amber-200">Synaptica Executivos &amp; Autônomos</strong> • Porto Velho, Ariquemes &amp; Rondônia • <span class="font-mono text-white">REF: SYN-2VWP</span>
-      </div>
-      <a
-        href="#"
-        data-wa-trigger="footer_whatsapp"
-        class="rounded-xl border border-amber-300/30 bg-[#14120e] px-3.5 py-2 font-bold text-amber-200 transition hover:border-amber-200"
-      >
-        WhatsApp (69) 98108-7781
-      </a>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const WHATSAPP_NUMBER = "5569981087781";
-      const STORAGE_KEY = "synaptica_exec_auto_gold_white_v1";
-      const DEFAULT_REF = "SYN-2VWP";
-
-      const PARAM_KEYS = [
-        "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
-        "utm_id", "utm_placement", "utm_adset", "utm_ad",
-        "fbclid", "gclid", "ttclid", "msclkid", "ref", "pos"
-      ];
-
-      const SECTORS = {
-        "executivos-solo": {
-          id: "executivos-solo",
-          tabLabel: "Executivos & Autônomos",
-          nicheLabel: "Executivos & Autônomos",
-          badge: "ABA ATIVA // EXECUTIVOS & AUTÔNOMOS",
-          title: "Posicionamento executivo e captação direta para autônomos",
-          summary: "Estrutura construída para executivos, consultores, advogados, médicos e profissionais autônomos em Porto Velho, Ariquemes e Rondônia organizarem sua apresentação e transformarem tráfego pago em conversas qualificadas no WhatsApp.",
-          currentOp: "Sem página própria ou com link genérico, o profissional autônomo ou executivo perde autoridade antes da conversa, responde perguntas repetitivas no WhatsApp e não sabe qual anúncio ou bio gerou o contato.",
-          infraOp: "Casa pronta para tráfego pago com proposta clara, qualificação inicial e rastreamento automático da origem até o WhatsApp (69) 98108-7781, preservando o código SYN e os parâmetros da visita."
-        },
-        "operacao": {
-          id: "operacao",
-          tabLabel: "Operação & Infra",
-          nicheLabel: "Operação & Infraestrutura",
-          badge: "ABA ATIVA // OPERAÇÃO & INFRAESTRUTURA",
-          title: "Operação organizada antes de acelerar o tráfego pago",
-          summary: "Sem tráfego pago não se escala, mas investir em anúncios sem destino preparado desperdiça verba. Alinhamos oferta, rota de atendimento e rastreamento para operações em Rondônia.",
-          currentOp: "A campanha traz cliques, mas o destino não filtra curiosos, atrasa o retorno e mistura tráfego pago com acesso direto ou indicação sem medição.",
-          infraOp: "Destino estruturado para receber tráfego pago, classificar o canal de origem, registrar click IDs e UTMs e encaminhar o lead com contexto pronto para o fechamento."
-        },
-        "perfis": {
-          id: "perfis",
-          tabLabel: "Especialistas & Mesas",
-          nicheLabel: "Especialistas & Mesas Solo",
-          badge: "ABA ATIVA // ESPECIALISTAS & MESAS SOLO",
-          title: "Rotas sob medida para especialistas, autônomos e mesas executivas",
-          summary: "Cada atuação exige um enquadramento diferente: atendimento individual de alta confiança, prestação de serviço local em Rondônia ou captação de negócios e parcerias.",
-          currentOp: "Mensagem genérica que tenta falar com todo mundo ao mesmo tempo e acaba não gerando urgência nem clareza sobre o próximo passo.",
-          infraOp: "Enquadramento direto por perfil com chamada específica para o nicho // executivo ou autônomo e envio completo dos dados da sessão para o WhatsApp."
-        },
-        "origem": {
-          id: "origem",
-          tabLabel: "Rastreio & Origem",
-          nicheLabel: "Rastreio de Origem",
-          badge: "ABA ATIVA // RASTREIO DE ORIGEM",
-          title: "Rastreamento completo de origem, UTMs, click IDs e referrer",
-          summary: "Captura parâmetros da URL, identificador de clique (fbclid, gclid, ttclid), referrer, redirecionadores e código da sessão para entregar o diagnóstico completo logo na primeira mensagem.",
-          currentOp: "O lead chega no WhatsApp dizendo apenas 'oi, vi seu anúncio', sem identificar campanha, criativo, redirecionador ou código de referência.",
-          infraOp: "Cada clique carrega o código de sessão (iniciando em REF: SYN-2VWP), canal classificado, parâmetros capturados e URL de entrada na mensagem enviada ao WhatsApp."
-        }
-      };
-
-      const PROFILES = [
-        {
-          id: "executivo-solo",
-          roleType: "Executivo",
-          nicheTag: "Executivo Solo & Consultoria",
-          buttonLabel: "Executivo Solo & Consultoria // Executivo ou Autônomo",
-          title: "Executivo Solo & Consultoria",
-          desc: "Para executivos e consultores que precisam de posicionamento de alto nível, triagem objetiva e contato direto no WhatsApp.",
-          currentOp: "Conversas dispersas sem contexto prévio da origem ou do objetivo do contato.",
-          infraOp: "Posicionamento executivo estruturado, rastreamento de origem e rota direta para o WhatsApp (69) 98108-7781."
-        },
-        {
-          id: "autonomo-especialista",
-          roleType: "Autônomo",
-          nicheTag: "Profissional Autônomo Especialista",
-          buttonLabel: "Profissional Autônomo // Executivo ou Autônomo",
-          title: "Profissional Autônomo Especialista",
-          desc: "Para autônomos em Porto Velho, Ariquemes e Rondônia que querem organizar a casa para tráfego pago e parar de depender só de indicação solta.",
-          currentOp: "Falta de destino próprio para tráfego pago e perda de tempo explicando o básico no atendimento.",
-          infraOp: "Página pronta para receber tráfego pago, destacar a especialidade e enviar a origem completa no WhatsApp."
-        },
-        {
-          id: "saude-clinica-solo",
-          roleType: "Autônomo",
-          nicheTag: "Saúde, Estética & Atendimento Solo",
-          buttonLabel: "Saúde & Estética Solo // Executivo ou Autônomo",
-          title: "Saúde, Estética & Atendimento Solo",
-          desc: "Para especialistas da saúde e estética que buscam agenda qualificada e clareza na jornada do paciente antes do WhatsApp.",
-          currentOp: "Cliques de anúncio chegando sem clareza sobre o atendimento e sobre a origem da campanha.",
-          infraOp: "Apresentação clara, foco em confiança e rastreamento de UTMs/click IDs até o WhatsApp."
-        },
-        {
-          id: "direito-contabilidade-solo",
-          roleType: "Executivo",
-          nicheTag: "Advocacia, Contabilidade & Assessoria",
-          buttonLabel: "Assessoria & Advocacia // Executivo ou Autônomo",
-          title: "Assessoria, Advocacia & Contabilidade",
-          desc: "Para profissionais técnicos e executivos que exigem sobriedade, critério na entrada do lead e registro da origem.",
-          currentOp: "Contatos desalinhados e ausência de histórico de qual campanha ou link trouxe o cliente.",
-          infraOp: "Estrutura sóbria em preto, dourado e branco com captura de parâmetros e chamada direta no WhatsApp."
-        },
-        {
-          id: "comercial-representacao-ro",
-          roleType: "Executivo",
-          nicheTag: "Representação Comercial & Negócios RO",
-          buttonLabel: "Representação & Negócios RO // Executivo ou Autônomo",
-          title: "Representação Comercial & Negócios RO",
-          desc: "Para executivos comerciais, corretores e representantes em Rondônia que fecham negócios via WhatsApp e precisam de rastreio preciso.",
-          currentOp: "Difícil saber qual canal ou link gerou cada oportunidade em Porto Velho e região.",
-          infraOp: "Rastreamento completo da sessão, canal e parâmetros enviado direto para o WhatsApp."
-        },
-        {
-          id: "trafego-pago-autonomo",
-          roleType: "Autônomo",
-          nicheTag: "Tráfego Pago para Autônomos",
-          buttonLabel: "Tráfego Pago Autônomo // Executivo ou Autônomo",
-          title: "Tráfego Pago para Autônomos",
-          desc: "Sem tráfego pago não se escala: prepare a base para rodar anúncios com destino organizado e leitura clara de origem.",
-          currentOp: "Rodar tráfego pago sem página preparada ou sem rastrear origem desperdiça orçamento.",
-          infraOp: "Destino alinhado ao tráfego pago com rastreamento ativo e envio imediato no WhatsApp (69) 98108-7781."
-        }
-      ];
-
-      function randomRefCode() {
-        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        let out = "SYN-";
-        for (let i = 0; i < 4; i += 1) {
-          out += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return out;
+    @media (max-width: 900px) {
+      .sectors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+    }
 
-      function safeParseUrl(raw) {
-        if (!raw || typeof raw !== "string") return null;
-        try {
-          return new URL(raw);
-        } catch (_) {
-          return null;
-        }
+    @media (max-width: 580px) {
+      .sectors-grid {
+        grid-template-columns: 1fr;
       }
+    }
 
-      function parseReferrer(rawRef) {
-        const trimmed = (rawRef || "").trim();
-        if (!trimmed) {
-          return { raw: "sem referrer", host: "sem referrer", unwrapped: "" };
-        }
-        const parsed = safeParseUrl(trimmed);
-        if (!parsed) {
-          return { raw: trimmed, host: trimmed.slice(0, 80), unwrapped: "" };
-        }
-        const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
-        const uParam = parsed.searchParams.get("u") || parsed.searchParams.get("url") || "";
-        let unwrapped = "";
-        if (uParam) {
-          try {
-            unwrapped = decodeURIComponent(uParam);
-          } catch (_) {
-            unwrapped = uParam;
-          }
-        }
-        return { raw: trimmed, host, unwrapped };
+    .sector-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--white-text);
+    }
+
+    .sector-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    .sector-card.active {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(230, 184, 76, 0.14));
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(230, 184, 76, 0.35);
+    }
+
+    .sector-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--white-text);
+      margin-bottom: 4px;
+    }
+
+    .sector-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .detail-panel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(18, 18, 24, 0.98) 28%);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 8px;
+    }
+
+    .detail-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .detail-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ref-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .detail-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      background: var(--white-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
       }
+    }
 
-      function collectParams() {
-        const out = {};
-        try {
-          const sp = new URLSearchParams(window.location.search || "");
-          PARAM_KEYS.forEach((key) => {
-            const val = (sp.get(key) || "").trim();
-            if (val) out[key] = val;
-          });
-        } catch (_) {}
+    .box-current {
+      background: var(--danger-bg);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      border-radius: 10px;
+      padding: 18px;
+    }
 
-        try {
-          const refInfo = parseReferrer(document.referrer || "");
-          if (refInfo.unwrapped) {
-            const inner = safeParseUrl(refInfo.unwrapped);
-            if (inner) {
-              PARAM_KEYS.forEach((key) => {
-                if (!out[key]) {
-                  const v = (inner.searchParams.get(key) || "").trim();
-                  if (v) out[key] = v;
-                }
-              });
-            }
-          }
-        } catch (_) {}
+    .box-current h3 {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--danger);
+      margin-bottom: 8px;
+    }
 
-        return out;
+    .box-infra {
+      background: var(--success-bg);
+      border: 1px solid rgba(92, 225, 166, 0.35);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .box-infra h3 {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+
+    .box-current p,
+    .box-infra p {
+      font-size: 0.92rem;
+      color: var(--white-text);
+    }
+
+    .tracking-box {
+      background: #0c0c10;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #dedad0;
+      word-break: break-word;
+    }
+
+    .tracking-label {
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wa-primary {
+      background: var(--white-grad);
+      color: #09090c;
+      border: 1px solid var(--gold);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-wa-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(230, 184, 76, 0.28);
+    }
+
+    .info-strip {
+      margin-top: 28px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .info-strip {
+        grid-template-columns: 1fr;
       }
+    }
 
-      function classifyChannel(params, refInfo) {
-        const medium = (params.utm_medium || "").toLowerCase();
-        const source = (params.utm_source || "").toLowerCase();
-        const refHost = (refInfo && refInfo.host) ? refInfo.host.toLowerCase() : "";
+    .info-item h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
 
-        const hasClickId = Boolean(params.fbclid || params.gclid || params.ttclid || params.msclkid);
-        const isPaid = /(cpc|ppc|paid|pago|midia_paga|ads|sponsored|cpm)/.test(medium);
-
-        if (hasClickId || isPaid) return "Tráfego Pago";
-        if (params.ref && params.ref !== DEFAULT_REF) return "Indicação / Ref";
-
-        const combined = `${source} ${refHost}`;
-        if (/(instagram|facebook|fb\.|l\.instagram|lm\.facebook|linkedin|tiktok|youtube|youtu\.be|whatsapp|t\.co)/.test(combined)) {
-          return "Rede Social";
-        }
-        if (/(google|bing|yahoo|duckduckgo|search)/.test(combined)) {
-          return "Busca Orgânica";
-        }
-
-        const ownHost = (window.location.hostname || "").replace(/^www\./, "").toLowerCase();
-        if (refHost && refHost !== "sem referrer" && refHost !== ownHost) {
-          return "Site Externo";
-        }
-
-        return "Acesso Direto";
-      }
-
-      function buildOriginSummary(params, refInfo, channel, code) {
-        const parts = [];
-        PARAM_KEYS.forEach((key) => {
-          if (params[key]) parts.push(`${key}=${params[key]}`);
-        });
-        if (parts.length > 0) return parts.join(" | ");
-        if (refInfo && refInfo.host && refInfo.host !== "sem referrer") {
-          return `REF: ${code} | ${channel}: ${refInfo.host}`;
-        }
-        return `REF: ${code}`;
-      }
-
-      function saveState(st) {
-        try {
-          const raw = JSON.stringify(st);
-          window.localStorage.setItem(STORAGE_KEY, raw);
-          window.sessionStorage.setItem(STORAGE_KEY, raw);
-        } catch (_) {}
-      }
-
-      function loadState(forceNew) {
-        let saved = null;
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY) || window.sessionStorage.getItem(STORAGE_KEY);
-          if (raw) saved = JSON.parse(raw);
-        } catch (_) {
-          saved = null;
-        }
-
-        const refInfo = (!forceNew && saved && saved.refInfo && saved.refInfo.raw)
-          ? saved.refInfo
-          : parseReferrer(document.referrer || "");
-
-        const urlParams = collectParams();
-        const params = Object.assign(
-          {},
-          (!forceNew && saved && saved.params) || {},
-          urlParams
-        );
-
-        const code = forceNew
-          ? randomRefCode()
-          : ((saved && saved.code) ? saved.code : (params.ref || DEFAULT_REF));
-
-        if (!params.ref) params.ref = code;
-
-        const channel = classifyChannel(params, refInfo);
-        const originSummary = buildOriginSummary(params, refInfo, channel, code);
-
-        const nextState = {
-          code,
-          startedAt: (!forceNew && saved && saved.startedAt) ? saved.startedAt : new Date().toISOString(),
-          landingUrl: (!forceNew && saved && saved.landingUrl)
-            ? saved.landingUrl
-            : (window.location.href || "synaptica-executivos-autonomos.html"),
-          refInfo,
-          params,
-          channel,
-          originSummary,
-          activeSector: (!forceNew && saved && saved.activeSector && SECTORS[saved.activeSector])
-            ? saved.activeSector
-            : "executivos-solo",
-          activeProfileId: (!forceNew && saved && saved.activeProfileId)
-            ? saved.activeProfileId
-            : PROFILES[0].id,
-          selectionMode: (!forceNew && saved && saved.selectionMode)
-            ? saved.selectionMode
-            : "sector",
-          tabCollapsed: (!forceNew && saved && typeof saved.tabCollapsed === "boolean")
-            ? saved.tabCollapsed
-            : false,
-          actionsCount: (!forceNew && saved && typeof saved.actionsCount === "number")
-            ? saved.actionsCount
-            : 0
-        };
-
-        saveState(nextState);
-        return nextState;
-      }
-
-      function getActiveProfile(st) {
-        return PROFILES.find((p) => p.id === st.activeProfileId) || PROFILES[0];
-      }
-
-      function getCurrentNicheButtonLabel(st) {
-        const sec = SECTORS[st.activeSector] || SECTORS["executivos-solo"];
-        const prof = getActiveProfile(st);
-        if (st.selectionMode === "profile") {
-          return `${prof.buttonLabel} →`;
-        }
-        return `${sec.nicheLabel} // Executivo ou Autônomo →`;
-      }
-
-      function buildWhatsAppMessage(st, actionName) {
-        const sec = SECTORS[st.activeSector] || SECTORS["executivos-solo"];
-        const prof = getActiveProfile(st);
-        const p = st.params || {};
-        const refRaw = (st.refInfo && st.refInfo.raw) || "sem referrer";
-        const refHost = (st.refInfo && st.refInfo.host) || "sem referrer";
-        const unwrapped = (st.refInfo && st.refInfo.unwrapped) || "";
-        const refNote = unwrapped
-          ? `${refRaw} (redir: ${refHost} -> ${unwrapped})`
-          : refRaw;
-
-        const captured = PARAM_KEYS
-          .filter((k) => p[k])
-          .map((k) => `${k}=${p[k]}`);
-
-        return [
-          "Olá! Vim pela Synaptica Executivos & Autônomos (Porto Velho, Ariquemes & Rondônia — casa pronta para tráfego pago e WhatsApp).",
-          `Código da Sessão: ${st.code}`,
-          `REF: ${p.ref || st.code}`,
-          `Setor Aberto: ${st.activeSector} — ${sec.tabLabel}`,
-          `Perfil Escolhido: ${prof.title} (${prof.roleType})`,
-          `Canal Classificado: ${st.channel}`,
-          `Origem e UTMs: ${st.originSummary}`,
-          `Referrer / Redirecionador: ${refNote}`,
-          `Página de Entrada: ${st.landingUrl}`,
-          `Ação: ${actionName || "contato_whatsapp"}`,
-          `Parâmetros Capturados: ${captured.length ? captured.join(" | ") : `ref=${p.ref || st.code}`}`
-        ].join("\n");
-      }
-
-      function buildWhatsAppUrl(st, actionName) {
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage(st, actionName))}`;
-      }
-
-      function openStandaloneTab(st) {
-        const sec = SECTORS[st.activeSector] || SECTORS["executivos-solo"];
-        const prof = getActiveProfile(st);
-        const waUrl = buildWhatsAppUrl(st, "aba_avulsa_whatsapp");
-        const btnLabel = getCurrentNicheButtonLabel(st);
-        const win = window.open("", "_blank", "noopener,noreferrer");
-        if (!win) {
-          document.getElementById("action-status").textContent = "Pop-up bloqueado pelo navegador; use a aba na página ou o botão do WhatsApp.";
-          return;
-        }
-        const safeText = (v) => String(v || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-
-        win.document.write(`<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${safeText(sec.tabLabel)} // ${safeText(prof.title)} — ${safeText(st.code)}</title>
-  <style>
-    body { margin:0; padding:24px; font-family:Inter,system-ui,sans-serif; background:#09090b; color:#fafafa; }
-    .box { max-width:760px; margin:0 auto; border:1px solid rgba(252,211,77,0.35); background:#14120e; border-radius:18px; padding:24px; }
-    .tag { display:inline-block; font-size:12px; font-weight:700; color:#fde68a; background:rgba(245,158,11,0.14); border:1px solid rgba(252,211,77,0.3); padding:6px 12px; border-radius:999px; }
-    h1 { margin:14px 0 10px; font-size:24px; }
-    p { color:#d4d4d8; line-height:1.6; }
-    .meta { font-family:monospace; font-size:12px; background:#09090b; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); color:#fef3c7; word-break:break-all; }
-    .cta { display:inline-block; margin-top:18px; text-decoration:none; font-weight:800; color:#09090b; background:linear-gradient(135deg,#fef3c7 0%,#f5b942 50%,#ffffff 100%); padding:14px 20px; border-radius:12px; }
+    .info-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <span class="tag">${safeText(st.code)} • ${safeText(st.channel)}</span>
-    <h1>${safeText(sec.title)}</h1>
-    <p>${safeText(prof.desc)}</p>
-    <div class="meta">Perfil: ${safeText(prof.title)} | Origem: ${safeText(st.originSummary)}</div>
-    <a class="cta" href="${safeText(waUrl)}" target="_blank" rel="noopener noreferrer">${safeText(btnLabel)}</a>
-  </div>
-</body>
-</html>`);
-        win.document.close();
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>SYNAPTICA // AUTÔNOMOS &amp; EMPRESÁRIOS</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button class="nav-btn active" type="button" data-nav="setores">OPERAÇÃO VS. INFRA</button>
+        <button class="nav-btn" type="button" data-nav="setores">BUSCA &amp; EQUIDADE</button>
+        <button class="nav-btn" type="button" data-nav="como-comeca">EQUITY &amp; VALOR</button>
+        <button class="nav-btn" type="button" data-nav="como-comeca">COMO COMEÇA</button>
+        <button class="nav-btn" type="button" data-nav="setores">POR SETOR</button>
+      </nav>
+
+      <button class="btn-gold-top" type="button" id="topConsultBtn">FALAR COM CONSULTOR</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">PORTO VELHO, ARIQUEMES &amp; RONDÔNIA // TRÁFEGO PAGO &amp; RASTREAMENTO</div>
+      <h1>Estrutura de captura, triagem e ganho de mercado para autônomos e empresários.</h1>
+      <p>
+        Base organizada para receber tráfego pago com rastreamento completo da origem até o WhatsApp
+        <strong>(69) 98108-7781</strong>, eliminando gargalos de atendimento manual e fortalecendo a autoridade local.
+      </p>
+    </section>
+
+    <section id="setores">
+      <div class="section-heading">
+        <h2>SELECIONE O PERFIL OU SETOR</h2>
+        <span>Clique para abrir e descer até o diagnóstico completo</span>
+      </div>
+
+      <div class="sectors-grid" id="sectorsGrid"></div>
+
+      <article class="detail-panel" id="detailPanel" aria-live="polite">
+        <div class="detail-meta-row">
+          <div class="detail-kicker" id="detailKicker">SETOR SELECIONADO // AUTÔNOMO &amp; EMPRESÁRIO — PORTO VELHO, ARIQUEMES &amp; RONDÔNIA</div>
+          <div class="ref-badge" id="detailRefBadge">REF: SYN-2VWP</div>
+        </div>
+
+        <h3 class="detail-title" id="detailTitle"></h3>
+
+        <div class="comparison-grid">
+          <div class="box-current">
+            <h3>OPERAÇÃO ATUAL (ONDE TRAVA)</h3>
+            <p id="detailCurrent"></p>
+          </div>
+          <div class="box-infra">
+            <h3>INFRAESTRUTURA COORDENADA (SYNAPTICA)</h3>
+            <p id="detailInfra"></p>
+          </div>
+        </div>
+
+        <div class="tracking-box" id="trackingBox">
+          <span class="tracking-label">RASTREAMENTO ATIVO:</span>
+          <span id="trackingText"></span>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-wa-primary" type="button" id="sectorWaBtn"></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="info-strip" id="como-comeca">
+      <div class="info-item">
+        <h4>TRÁFEGO PAGO COM BASE</h4>
+        <p>Toda campanha direciona para páginas e fluxos rastreados, sem depender apenas de indicações soltas ou posts avulsos.</p>
+      </div>
+      <div class="info-item">
+        <h4>RASTREIO EM CADA CLIQUE</h4>
+        <p>Captura origem, UTMs, clique de anúncio, redirecionador e referência da sessão para o WhatsApp (69) 98108-7781.</p>
+      </div>
+      <div class="info-item">
+        <h4>FOCO REGIONAL EM RO</h4>
+        <p>Desenhado para autônomos, especialistas solo e empresários em Porto Velho, Ariquemes e todo o estado de Rondônia.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const WHATSAPP_PHONE = "5569981087781";
+      const REF_CODE = "SYN-2VWP";
+
+      const PERFIS_E_SETORES = [
+        {
+          id: "executivo-solo",
+          label: "Executivo e Especialista Solo",
+          sub: "CAPTURA DE BUSCA, AGENDA & AUTORIDADE",
+          actionTag: "EXECUTIVO E ESPECIALISTA SOLO",
+          current: "Profissional solo ou executivo com agenda imprevisível, perdendo oportunidades de consultoria e fechamento por depender de mensagens soltas sem triagem.",
+          infra: "Estrutura pronta para tráfego pago com captura de demanda qualificada, triagem automática e envio da origem completa para o WhatsApp."
+        },
+        {
+          id: "empresario-regional",
+          label: "Empresário Regional // PME",
+          sub: "TRÁFEGO PAGO, CAPTURA & MARGEM",
+          actionTag: "EMPRESÁRIO REGIONAL",
+          current: "Operação comercial travada por atendimento lento fora do horário e falta de clareza sobre quais campanhas realmente geram clientes prontos para fechar.",
+          infra: "Casa estruturada para tráfego pago local em Porto Velho, Ariquemes e Rondônia, com rastreamento de origem e resposta rápida no WhatsApp."
+        },
+        {
+          id: "advocacia-consultoria",
+          label: "Advocacia & Consultoria",
+          sub: "CAPTURA DE BUSCA & GANHO DE MERCADO",
+          actionTag: "ADVOCACIA E CONSULTORIA",
+          current: "Pessoas que buscam advogado ou consultor na região chegam sem triagem adequada ou fora do expediente, cedendo espaço para escritórios mais estruturados.",
+          infra: "Captura de busca estruturada, presença local coordenada e resposta imediata que organizam a entrada e fortalecem o ativo do escritório."
+        },
+        {
+          id: "saude-clinicas",
+          label: "Clínicas & Especialistas da Saúde",
+          sub: "CAPTURA DE BUSCA, AGENDA & WHATSAPP",
+          actionTag: "CLÍNICAS E SAÚDE",
+          current: "Pacientes e clientes particulares entram em contato sem filtragem ou aguardam horas por retorno, reduzindo o comparecimento e o agendamento.",
+          infra: "Fluxo contínuo com tráfego pago, qualificação inicial e direcionamento rastreado para o WhatsApp comercial da operação."
+        },
+        {
+          id: "engenharia-arquitetura",
+          label: "Arquitetura & Engenharia",
+          sub: "PROJETOS, CAPTURA DE BUSCA & EQUIDADE",
+          actionTag: "ARQUITETURA E ENGENHARIA",
+          current: "Demandas de projetos, laudos e obras chegam dispersas e sem contexto claro de orçamento ou prazo, consumindo tempo técnico em orçamentos frios.",
+          infra: "Página e funil prontos para tráfego pago com captura estruturada do perfil do cliente e registro completo da origem no primeiro contato."
+        },
+        {
+          id: "comercio-servicos-ro",
+          label: "Comércio & Serviços em Rondônia",
+          sub: "TRÁFEGO PAGO LOCAL & EXPANSÃO",
+          actionTag: "COMÉRCIO E SERVIÇOS",
+          current: "Quem procura produto ou serviço na cidade acaba caindo em anúncios genéricos ou demora a ser respondido, perdendo venda para quem responde primeiro.",
+          infra: "Base pronta para tráfego pago local, captura de intenção de compra e envio imediato dos parâmetros da sessão no WhatsApp."
+        }
+      ];
+
+      let activeItem = PERFIS_E_SETORES[0];
+
+      const sectorsGrid = document.getElementById("sectorsGrid");
+      const detailPanel = document.getElementById("detailPanel");
+      const detailKicker = document.getElementById("detailKicker");
+      const detailRefBadge = document.getElementById("detailRefBadge");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailCurrent = document.getElementById("detailCurrent");
+      const detailInfra = document.getElementById("detailInfra");
+      const trackingText = document.getElementById("trackingText");
+      const sectorWaBtn = document.getElementById("sectorWaBtn");
+      const topConsultBtn = document.getElementById("topConsultBtn");
+
+      function getTrackingData(item) {
+        const currentUrl = window.location.href || "https://synapticaexecutivos.vercel.app/";
+        const refHeader = document.referrer || "https://l.instagram.com/";
+        const params = new URLSearchParams(window.location.search || "");
+
+        const utmSource = params.get("utm_source") || "ig";
+        const utmMedium = params.get("utm_medium") || "organic";
+        const utmCampaign = params.get("utm_campaign") || "synaptica_executivos_autonomos";
+        const utmContent = params.get("utm_content") || "bio_perfil";
+        const fbclid = params.get("fbclid") || "PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacynpMq8Fky6n-doF0YTbVP2PfHkV-LPm3hMGBpN7lCf0qZkKTVmnnygdJJjw_aem_S40DtZeX0B7I80NSHKiCwg";
+
+        const utmResumo = `utm_source=${utmSource} | utm_medium=${utmMedium} | utm_campaign=${utmCampaign} | utm_content=${utmContent} | fbclid=${fbclid}`;
+        const canal = utmMedium.toLowerCase().includes("cpc") || utmMedium.toLowerCase().includes("paid") || utmMedium.toLowerCase().includes("ads")
+          ? "Tráfego Pago"
+          : "Origem Rastreada / Tráfego Pago";
+
+        return {
+          ref: REF_CODE,
+          setor: item.label,
+          canal,
+          utmResumo,
+          referrer: `${refHeader} (redir: l.instagram.com -> synapticaexecutivos.vercel.app)`,
+          entryPage: currentUrl,
+          action: `setor_${item.id}`
+        };
       }
 
-      let state = loadState(false);
+      function scrollDownToPanel(targetEl) {
+        if (!targetEl) return;
+        const rect = targetEl.getBoundingClientRect();
+        const headerOffset = 78;
+        const desiredY = window.scrollY + rect.top - headerOffset;
+        if (desiredY > window.scrollY) {
+          window.scrollTo({
+            top: desiredY,
+            behavior: "smooth"
+          });
+        }
+      }
 
-      function render() {
-        const sec = SECTORS[state.activeSector] || SECTORS["executivos-solo"];
-        const prof = getActiveProfile(state);
+      function buildWhatsAppMessage(item) {
+        const t = getTrackingData(item);
+        return [
+          `Olá! Vim pela Synaptica Autônomos & Empresários (Porto Velho, Ariquemes & Rondônia — casa pronta para tráfego pago e WhatsApp).`,
+          `Código de Rastreio: ${t.ref}`,
+          `Setor / Perfil Escolhido: ${t.setor}`,
+          `Canal Classificado: ${t.canal}`,
+          `Origem e UTMs: ${t.utmResumo}`,
+          `Referrer / Redirecionador: ${t.referrer}`,
+          `Página de Entrada: ${t.entryPage}`,
+          `Ação: ${t.action}`,
+          `Parâmetros Capturados: ${t.utmResumo}`
+        ].join("\n");
+      }
 
-        document.getElementById("live-code").textContent = state.code;
-        document.getElementById("live-channel").textContent = state.channel;
-        document.getElementById("live-origin").textContent = state.originSummary;
-        document.getElementById("live-referrer").textContent = (state.refInfo && state.refInfo.unwrapped)
-          ? `${state.refInfo.host} -> ${state.refInfo.unwrapped}`
-          : ((state.refInfo && state.refInfo.raw) || "sem referrer");
+      function openWhatsApp(item) {
+        const msg = buildWhatsAppMessage(item);
+        const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
 
-        document.getElementById("active-sector-pill").textContent = `Setor: ${state.activeSector} (${state.code})`;
+      function renderDetail(item, shouldScroll) {
+        activeItem = item;
+        const t = getTrackingData(item);
 
-        const tabsEl = document.getElementById("sector-tabs");
-        tabsEl.innerHTML = "";
-        Object.keys(SECTORS).forEach((key) => {
-          const item = SECTORS[key];
-          const active = key === state.activeSector && state.selectionMode === "sector";
+        document.querySelectorAll(".sector-card").forEach((card) => {
+          card.classList.toggle("active", card.dataset.id === item.id);
+        });
+
+        detailKicker.textContent = `SETOR SELECIONADO // ${item.actionTag} — PORTO VELHO, ARIQUEMES & RONDÔNIA`;
+        detailRefBadge.textContent = `REF: ${t.ref}`;
+        detailTitle.textContent = `${item.label}: ${item.sub.toLowerCase()}`;
+        detailCurrent.textContent = item.current;
+        detailInfra.textContent = item.infra;
+
+        trackingText.textContent =
+          `Origem: ${t.utmResumo} | Referrer: ${t.referrer} | Página: ${t.entryPage} | Ação: ${t.action} | Setor: ${t.setor} | Ref: ${t.ref}`;
+
+        sectorWaBtn.textContent = `AVALIAR ${item.actionTag} NO WHATSAPP ›`;
+
+        if (shouldScroll) {
+          scrollDownToPanel(detailPanel);
+        }
+      }
+
+      function renderCards() {
+        sectorsGrid.innerHTML = "";
+        PERFIS_E_SETORES.forEach((item) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = active
-            ? "rounded-2xl border border-amber-300 bg-[#1e1911] p-4 text-left transition"
-            : "rounded-2xl border border-white/10 bg-[#100f0d] p-4 text-left transition hover:border-amber-300/45 hover:bg-[#17140f]";
+          btn.className = "sector-card" + (item.id === activeItem.id ? " active" : "");
+          btn.dataset.id = item.id;
           btn.innerHTML = `
-            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-300">${item.id}</div>
-            <div class="mt-1 text-base font-extrabold text-white">${item.tabLabel}</div>
-            <div class="mt-1 text-xs font-semibold text-zinc-300">${item.nicheLabel} // Executivo ou Autônomo</div>
+            <div class="sector-title">${item.label}</div>
+            <div class="sector-sub">${item.sub}</div>
           `;
           btn.addEventListener("click", () => {
-            state.activeSector = item.id;
-            state.selectionMode = "sector";
-            state.tabCollapsed = false;
-            state.actionsCount += 1;
-            saveState(state);
-            render();
-            document.getElementById("action-status").textContent = `Aba aberta: ${item.tabLabel}`;
+            renderDetail(item, true);
           });
-          tabsEl.appendChild(btn);
-        });
-
-        const isProfileMode = state.selectionMode === "profile";
-        document.getElementById("tab-badge").textContent = isProfileMode
-          ? `ABA ATIVA // ${prof.roleType.toUpperCase()} — ${prof.nicheTag.toUpperCase()}`
-          : sec.badge;
-        document.getElementById("tab-title").textContent = isProfileMode ? prof.title : sec.title;
-        document.getElementById("tab-summary").textContent = isProfileMode ? prof.desc : sec.summary;
-        document.getElementById("tab-current-op").textContent = isProfileMode ? prof.currentOp : sec.currentOp;
-        document.getElementById("tab-infra-op").textContent = isProfileMode ? prof.infraOp : sec.infraOp;
-        document.getElementById("tab-tracking-line").textContent =
-          `Canal: ${state.channel} | Origem: ${state.originSummary} | Perfil: ${prof.title} (${prof.roleType})`;
-        document.getElementById("tab-ref-badge").textContent = `Ref: ${state.code}`;
-
-        const tabBodyEl = document.getElementById("tab-body");
-        tabBodyEl.classList.toggle("hidden", Boolean(state.tabCollapsed));
-        document.getElementById("btn-toggle-panel").textContent = state.tabCollapsed
-          ? "Expandir Aba"
-          : "Recolher Aba";
-
-        const waBtn = document.getElementById("tab-wa-button");
-        waBtn.textContent = getCurrentNicheButtonLabel(state);
-
-        const profilesGrid = document.getElementById("profiles-grid");
-        profilesGrid.innerHTML = "";
-        PROFILES.forEach((item) => {
-          const isSelected = item.id === prof.id && state.selectionMode === "profile";
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = isSelected
-            ? "rounded-2xl border border-amber-300 bg-[#1e1911] p-4 text-left transition"
-            : "rounded-2xl border border-white/10 bg-[#100f0d] p-4 text-left transition hover:border-amber-300/45 hover:bg-[#17140f]";
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              <span>${item.roleType}</span>
-              <span class="text-zinc-300">Abrir Aba</span>
-            </div>
-            <div class="mt-1.5 text-sm font-extrabold text-white">${item.title}</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-300">${item.desc}</p>
-            <div class="mt-2.5 font-mono text-[11px] font-semibold text-amber-200">${item.buttonLabel}</div>
-          `;
-          card.addEventListener("click", () => {
-            state.activeProfileId = item.id;
-            state.selectionMode = "profile";
-            state.tabCollapsed = false;
-            state.actionsCount += 1;
-            saveState(state);
-            render();
-            document.getElementById("action-status").textContent = `Aba atualizada para: ${item.buttonLabel}`;
-          });
-          profilesGrid.appendChild(card);
-        });
-
-        const actionLabel = isProfileMode
-          ? `aba_perfil_${prof.id}`
-          : `aba_setor_${state.activeSector}`;
-        document.getElementById("wa-message-preview").textContent = buildWhatsAppMessage(state, actionLabel);
-
-        document.querySelectorAll("[data-wa-trigger]").forEach((el) => {
-          const trig = el.getAttribute("data-wa-trigger") || actionLabel;
-          el.setAttribute("href", buildWhatsAppUrl(state, trig));
-          el.setAttribute("target", "_blank");
-          el.setAttribute("rel", "noopener noreferrer");
+          sectorsGrid.appendChild(btn);
         });
       }
 
-      document.querySelectorAll("[data-open-sector]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetSector = btn.getAttribute("data-open-sector");
-          if (SECTORS[targetSector]) {
-            state.activeSector = targetSector;
-            state.selectionMode = "sector";
-            state.tabCollapsed = false;
-            state.actionsCount += 1;
-            saveState(state);
-            render();
-          }
+      sectorWaBtn.addEventListener("click", () => {
+        openWhatsApp(activeItem);
+      });
+
+      topConsultBtn.addEventListener("click", () => {
+        openWhatsApp(activeItem);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((navBtn) => {
+        navBtn.addEventListener("click", () => {
+          const targetId = navBtn.dataset.nav || "setores";
+          const targetEl = document.getElementById(targetId);
+          scrollDownToPanel(targetEl);
         });
       });
 
-      document.querySelectorAll("[data-wa-trigger]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const trig = el.getAttribute("data-wa-trigger") || "contato_whatsapp";
-          el.setAttribute("href", buildWhatsAppUrl(state, trig));
-          state.actionsCount += 1;
-          saveState(state);
-          render();
-        });
-      });
-
-      document.getElementById("btn-popout-tab").addEventListener("click", () => {
-        openStandaloneTab(state);
-      });
-
-      document.getElementById("btn-toggle-panel").addEventListener("click", () => {
-        state.tabCollapsed = !state.tabCollapsed;
-        saveState(state);
-        render();
-      });
-
-      document.getElementById("btn-new-ref").addEventListener("click", () => {
-        state = loadState(true);
-        render();
-        document.getElementById("action-status").textContent = `Novo código gerado: ${state.code}`;
-      });
-
-      document.getElementById("btn-copy-json").addEventListener("click", () => {
-        const prof = getActiveProfile(state);
-        const payload = {
-          code: state.code,
-          ref: state.params.ref || state.code,
-          sector: state.activeSector,
-          profile: prof.title,
-          roleType: prof.roleType,
-          buttonLabel: getCurrentNicheButtonLabel(state),
-          channel: state.channel,
-          originSummary: state.originSummary,
-          referrer: state.refInfo,
-          landingUrl: state.landingUrl,
-          params: state.params
-        };
-        const jsonText = JSON.stringify(payload, null, 2);
-        const statusEl = document.getElementById("action-status");
-
-        const fallbackCopy = (txt) => {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = txt;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand("copy");
-            document.body.removeChild(ta);
-            statusEl.textContent = ok ? "JSON copiado." : "Não foi possível copiar.";
-          } catch (_) {
-            statusEl.textContent = "Não foi possível copiar.";
-          }
-        };
-
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(jsonText).then(
-            () => {
-              statusEl.textContent = "JSON copiado.";
-            },
-            () => fallbackCopy(jsonText)
-          );
-        } else {
-          fallbackCopy(jsonText);
-        }
-      });
-
-      render();
+      renderCards();
+      renderDetail(activeItem, false);
     })();
   </script>
 </body>
