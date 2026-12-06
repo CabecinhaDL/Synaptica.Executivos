@@ -10,18 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* Configuracao visual base com foco em legibilidade e contraste */
-    html {
+    html,
+    body {
       scroll-behavior: smooth;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
       background-color: #070a10;
       background-image:
         radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
         radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.11), transparent 34%);
       color: #f3f6fc;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    /* Compensa a barra superior fixa para que nenhum setor fique escondido sob o cabecalho */
+    [id] {
+      scroll-margin-top: 84px;
     }
 
     pre,
@@ -32,20 +35,20 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
   <!-- Cabecalho fixo da Synaptica Executivos -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/85 backdrop-blur-md">
+  <header id="barra-topo" class="sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <a href="#topo" class="inline-flex items-center gap-2.5 text-sm font-bold tracking-wide text-white">
+      <a href="#topo" data-scroll-target="topo" class="inline-flex items-center gap-2.5 text-sm font-bold tracking-wide text-white">
         <span>SYNAPTICA EXECUTIVOS</span>
         <span class="rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
           Porto Velho, RO
         </span>
       </a>
 
-      <nav aria-label="Navegacao principal" class="hidden items-center gap-5 text-sm text-slate-300 md:flex">
-        <a href="#enquadramento" class="transition hover:text-white">Executivos &amp; Solo</a>
-        <a href="#arquitetura" class="transition hover:text-white">Casa Antes do Tráfego</a>
-        <a href="#perfis" class="transition hover:text-white">Perfis &amp; Enquadramento</a>
-        <a href="#origem" class="transition hover:text-white">Rastreio de Origem</a>
+      <nav aria-label="Navegacao principal" class="flex flex-wrap items-center gap-3 text-xs text-slate-300 sm:gap-5 sm:text-sm">
+        <a href="#enquadramento" data-scroll-target="enquadramento" class="transition hover:text-white">Executivos &amp; Solo</a>
+        <a href="#arquitetura" data-scroll-target="arquitetura" class="transition hover:text-white">Casa Antes do Tráfego</a>
+        <a href="#perfis" data-scroll-target="perfis" class="transition hover:text-white">Perfis &amp; Setores</a>
+        <a href="#origem" data-scroll-target="origem" class="transition hover:text-white">Rastreio de Origem</a>
       </nav>
 
       <a
@@ -86,6 +89,7 @@
         </a>
         <a
           href="#perfis"
+          data-scroll-target="perfis"
           data-track-event="click_ir_perfis"
           class="inline-flex items-center justify-center rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
         >
@@ -93,6 +97,7 @@
         </a>
         <a
           href="#origem"
+          data-scroll-target="origem"
           data-track-event="click_ir_origem"
           class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50"
         >
@@ -245,7 +250,7 @@
     </section>
 
     <!-- Seletor interativo de perfil e enquadramento -->
-    <section id="perfis" class="space-y-6">
+    <section id="perfis" data-sector="setores" class="space-y-6">
       <div class="space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Seletor Interativo de Perfil e Enquadramento</span>
         <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -466,6 +471,71 @@
 
   <script>
     (function () {
+      // Rolagem suave explicita com compensacao do cabecalho fixo e fallback instantaneo
+      // para funcionar de forma confiavel tanto no Preview embutido quanto no navegador padrao.
+      function scrollToSectionId(targetId) {
+        if (!targetId) return false;
+        const cleanId = targetId.replace(/^#/, "");
+        const targetEl = document.getElementById(cleanId) || document.querySelector(`[data-sector="${cleanId}"]`);
+        if (!targetEl) return false;
+
+        const headerEl = document.getElementById("barra-topo");
+        const headerOffset = headerEl ? headerEl.getBoundingClientRect().height + 16 : 84;
+        const rect = targetEl.getBoundingClientRect();
+        const absoluteTop = rect.top + (window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
+        const desiredTop = Math.max(0, Math.round(absoluteTop - headerOffset));
+
+        try {
+          window.scrollTo({ top: desiredTop, behavior: "smooth" });
+        } catch (_) {
+          window.scrollTo(0, desiredTop);
+        }
+
+        // Garante que containers rolaveis internos ou previews em iframe tambem movam para o alvo
+        try {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (_) {
+          try {
+            targetEl.scrollIntoView(true);
+          } catch (__) {}
+        }
+
+        // Fallback caso o navegador ignore behavior: "smooth" ou bloqueie o primeiro scrollTo
+        window.setTimeout(() => {
+          const currentPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+          if (Math.abs(currentPos - desiredTop) > 140) {
+            try {
+              window.scrollTo(0, desiredTop);
+            } catch (_) {}
+          }
+        }, 380);
+
+        return true;
+      }
+
+      document.addEventListener("click", (event) => {
+        const anchor = event.target.closest ? event.target.closest('a[href^="#"], [data-scroll-target]') : null;
+        if (!anchor) return;
+
+        const explicitTarget = anchor.getAttribute("data-scroll-target");
+        const hrefAttr = anchor.getAttribute("href") || "";
+        const targetId = explicitTarget || (hrefAttr.startsWith("#") && hrefAttr.length > 1 ? hrefAttr.slice(1) : "");
+
+        if (!targetId) return;
+
+        const hasMatch = Boolean(document.getElementById(targetId) || document.querySelector(`[data-sector="${targetId}"]`));
+        if (!hasMatch) return;
+
+        event.preventDefault();
+        scrollToSectionId(targetId);
+
+        try {
+          if (window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState(null, "", `#${targetId}`);
+          }
+        } catch (_) {}
+      });
+
       const WHATSAPP_PHONE = "5569981087781";
       const STORAGE_KEY = "synaptica_executivos_origem_v1";
       const DEFAULT_LANDING_URL =
@@ -968,6 +1038,10 @@
 
       document.querySelectorAll("[data-track-event]").forEach((el) => {
         el.addEventListener("click", () => {
+          const targetId = el.getAttribute("data-scroll-target");
+          if (targetId) {
+            scrollToSectionId(targetId);
+          }
           pushEvent(state, el.getAttribute("data-track-event"), state.channel);
           persistAll(state);
           renderInterface();
