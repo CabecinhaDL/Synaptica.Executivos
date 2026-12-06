@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Base visual limpa, sem bloquear rolagem ou cliques em nenhum elemento */
+    /* Rolagem vertical livre em html, body e contêineres sem altura fixa bloqueando o scroll */
     html,
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -18,12 +18,26 @@
         radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
         radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.11), transparent 34%);
       color: #f3f6fc;
-      overflow-x: auto;
+      min-height: 100%;
+      height: auto;
+      max-height: none;
+      overflow-x: clip;
       overflow-y: auto;
-      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom;
+      scroll-behavior: auto;
     }
 
-    /* Garante que qualquer camada decorativa nunca intercepte cliques ou toques */
+    main,
+    section,
+    div,
+    article,
+    header,
+    footer {
+      max-height: none;
+    }
+
+    /* Garante que qualquer camada decorativa nunca intercepte cliques, toques ou roda do mouse */
     .bg-decor,
     [aria-hidden="true"]:not([data-allow-pointer="true"]) {
       pointer-events: none;
@@ -39,21 +53,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
-  <!-- Cabeçalho fixo com seleção de setores e abertura imediata do painel dedicado -->
-  <header id="barra-topo" class="topbar sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <button
-        type="button"
-        data-open-sector="visao-geral"
-        data-track-event="abrir_visao_geral_topo"
-        class="inline-flex items-center gap-2.5 text-left text-sm font-bold tracking-wide text-white"
-      >
-        <span>SYNAPTICA EXECUTIVOS</span>
-        <span class="rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
-          Porto Velho, Ariquemes &amp; Rondônia
-        </span>
-      </button>
+<body class="min-h-screen overflow-y-auto antialiased selection:bg-sky-400/25 selection:text-sky-200">
 
       <nav aria-label="Seletor rápido de setores" class="flex flex-wrap items-center gap-2 text-xs sm:gap-2.5">
         <button
@@ -316,41 +316,6 @@
           Chamar no WhatsApp sobre este Setor →
         </a>
         <span id="spotlight-status" class="text-xs font-semibold text-sky-300"></span>
-      </div>
-    </section>
-
-    <!-- Diagnóstico transparente dos erros corrigidos (sobreposição bloqueando cliques, delegação de eventos e acentuação PT-BR) -->
-    <section id="diagnostico-correcoes" class="rounded-2xl border border-amber-400/30 bg-[#121622] p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Diagnóstico Técnico • Correções Aplicadas</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white sm:text-xl">
-            O que impedia o clique, a rolagem ou a exibição correta em PT-BR — e como foi resolvido.
-          </h2>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <article class="rounded-xl border border-white/10 bg-[#0b0f18] p-4 space-y-1.5">
-          <strong class="block text-sm font-bold text-sky-300">1. Sobreposição e Bloqueio de Rolagem</strong>
-          <p class="text-xs leading-relaxed text-slate-300">
-            Camadas sobrepostas ou regras de <code class="text-emerald-300">overflow</code> restritivas podiam interceptar cliques no preview ou travar a rolagem vertical. Agora o fluxo usa <code class="text-emerald-300">overflow-y: auto</code> e <code class="text-emerald-300">pointer-events: none</code> em elementos decorativos.
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-white/10 bg-[#0b0f18] p-4 space-y-1.5">
-          <strong class="block text-sm font-bold text-emerald-300">2. Delegação de Eventos com Fallback</strong>
-          <p class="text-xs leading-relaxed text-slate-300">
-            Cliques em setores agora são capturados diretamente no <code class="text-sky-300">document</code>, abrindo o painel do setor na hora e executando rolagem com fallback para <code class="text-sky-300">window.scrollTo</code>, <code class="text-sky-300">documentElement.scrollTop</code> e <code class="text-sky-300">body.scrollTop</code>.
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-white/10 bg-[#0b0f18] p-4 space-y-1.5">
-          <strong class="block text-sm font-bold text-amber-300">3. Acentuação Gráfica Completa em PT-BR</strong>
-          <p class="text-xs leading-relaxed text-slate-300">
-            Todos os títulos, textos, botões, notificações, logs de sessão e mensagens pré-formatadas para o WhatsApp estão escritos com acentuação gráfica correta em português do Brasil.
-          </p>
-        </article>
       </div>
     </section>
 
@@ -1140,123 +1105,216 @@
         const refInfo = inspectReferrerAndDestination(rawRef, customRef);
         const channel = classifyChannel(mergedParams, refInfo);
         const originSummary = buildOriginSummary(mergedParams, refInfo, channel);
+        const nowIso = new Date().toISOString();
 
-        const currentHref = (window.location.href && window.location.href.startsWith("http"))
-          ? window.location.href
-          : DEFAULT_LANDING_URL;
-
-        const sessionState = {
+        const nextState = {
           code: (!forceNew && saved && saved.code) ? saved.code : generateSynCode(),
-          startedAt: (!forceNew && saved && saved.startedAt) ? saved.startedAt : new Date().toISOString(),
-          landingUrl: (!forceNew && saved && saved.landingUrl) ? saved.landingUrl : currentHref,
+          startedAt: (!forceNew && saved && saved.startedAt) ? saved.startedAt : nowIso,
+          updatedAt: nowIso,
+          landingUrl: (!forceNew && saved && saved.landingUrl)
+            ? saved.landingUrl
+            : (window.location.href || DEFAULT_LANDING_URL),
           rawReferrer: rawRef,
           customReferrer: customRef,
           refInfo,
           channel,
           originSummary,
           params: mergedParams,
-          selectedProfileId: (!forceNew && saved && saved.selectedProfileId) ? saved.selectedProfileId : PROFILES[0].id,
-          activeSector: (!forceNew && saved && saved.activeSector && SECTOR_DETAILS[saved.activeSector]) ? saved.activeSector : "visao-geral",
-          showAllSectors: Boolean(!forceNew && saved && saved.showAllSectors),
-          spotlightVisible: (forceNew || !saved || typeof saved.spotlightVisible !== "boolean") ? true : saved.spotlightVisible,
-          events: (!forceNew && Array.isArray(saved && saved.events)) ? saved.events : []
+          selectedProfileId: (!forceNew && saved && saved.selectedProfileId)
+            ? saved.selectedProfileId
+            : PROFILES[0].id,
+          activeSector: (!forceNew && saved && saved.activeSector && SECTOR_DETAILS[saved.activeSector])
+            ? saved.activeSector
+            : "visao-geral",
+          spotlightVisible: (!forceNew && saved && typeof saved.spotlightVisible === "boolean")
+            ? saved.spotlightVisible
+            : true,
+          showAllSectors: (!forceNew && saved && typeof saved.showAllSectors === "boolean")
+            ? saved.showAllSectors
+            : false,
+          events: (!forceNew && Array.isArray(saved && saved.events))
+            ? saved.events.slice(0, 30)
+            : []
         };
 
         pushEvent(
-          sessionState,
-          forceNew ? "nova_sessão_iniciada" : "sessão_carregada",
-          `${sessionState.channel} | ${sessionState.originSummary}`
+          nextState,
+          forceNew ? "nova_sessao_iniciada" : "sessao_carregada",
+          `${nextState.code} | ${nextState.channel} | ${nextState.originSummary}`
         );
-        persistAll(sessionState);
-        return sessionState;
+        persistAll(nextState);
+        return nextState;
       }
 
       function recomputeOrigin(st) {
-        st.refInfo = inspectReferrerAndDestination(st.rawReferrer, st.customReferrer);
+        st.updatedAt = new Date().toISOString();
+        st.refInfo = inspectReferrerAndDestination(st.rawReferrer || "sem referrer", st.customReferrer || "");
         st.channel = classifyChannel(st.params || {}, st.refInfo);
         st.originSummary = buildOriginSummary(st.params || {}, st.refInfo, st.channel);
         persistAll(st);
       }
 
       function getActiveProfile(st) {
-        return PROFILES.find((item) => item.id === st.selectedProfileId) || PROFILES[0];
+        return PROFILES.find((p) => p.id === st.selectedProfileId) || PROFILES[0];
       }
 
-      function buildWhatsAppText(st, customProfile, actionLabel) {
+      function buildWhatsAppText(st, customProfile, actionName) {
         const activeProfile = customProfile || getActiveProfile(st).profileValue;
         const p = st.params || {};
-
         const lines = [
-          "Olá! Vim pela Synaptica Executivos (synapticaexecutivos.vercel.app em Porto Velho, Ariquemes e Rondônia).",
+          "Olá! Vim pela Synaptica Executivos (Porto Velho, Ariquemes & Rondônia — casa pronta para tráfego pago e WhatsApp).",
           `Código da Sessão: ${st.code}`,
-          `Setor Aberto: ${st.activeSector || "visao-geral"}`,
-          `Perfil e Enquadramento: ${activeProfile}`,
-          `Canal Detectado: ${st.channel}`,
+          `Setor Aberto: ${st.activeSector}`,
+          `Perfil Escolhido: ${activeProfile}`,
+          `Canal Classificado: ${st.channel}`,
           `Origem e UTMs: ${st.originSummary}`,
-          `Referrer de Entrada: ${st.refInfo.raw}`,
-          `Redirecionador: ${st.refInfo.redirector}`,
-          `Domínio Destino: ${st.refInfo.finalHost}`,
-          `URL de Entrada: ${st.landingUrl}`,
-          `Ação: ${actionLabel || "contato_whatsapp"}`,
-          "Hashtags: #PortoVelho #Ariquemes #Rondonia #TrafegoPago #Synaptica"
+          `Referrer / Redirecionador: ${st.refInfo.raw} (redir: ${st.refInfo.redirector} -> ${st.refInfo.finalHost})`,
+          `Página de Entrada: ${st.landingUrl}`,
+          `Ação: ${actionName || "clique_whatsapp"}`
         ];
 
-        const extraParams = PARAM_KEYS
-          .filter((key) => Boolean(p[key]))
-          .map((key) => `${key}=${p[key]}`);
+        const extraFields = [
+          p.utm_source ? `utm_source=${p.utm_source}` : "",
+          p.utm_medium ? `utm_medium=${p.utm_medium}` : "",
+          p.utm_campaign ? `utm_campaign=${p.utm_campaign}` : "",
+          p.utm_content ? `utm_content=${p.utm_content}` : "",
+          p.utm_term ? `utm_term=${p.utm_term}` : "",
+          p.utm_id ? `utm_id=${p.utm_id}` : "",
+          p.utm_placement ? `utm_placement=${p.utm_placement}` : "",
+          p.utm_adset ? `utm_adset=${p.utm_adset}` : "",
+          p.utm_ad ? `utm_ad=${p.utm_ad}` : "",
+          p.fbclid ? `fbclid=${p.fbclid}` : "",
+          p.gclid ? `gclid=${p.gclid}` : "",
+          p.ttclid ? `ttclid=${p.ttclid}` : "",
+          p.ref ? `ref=${p.ref}` : "",
+          p.pos ? `pos=${p.pos}` : ""
+        ].filter(Boolean);
 
-        if (extraParams.length > 0) {
-          lines.push(`Parâmetros Capturados: ${extraParams.join(" | ")}`);
+        if (extraFields.length > 0) {
+          lines.push(`Parâmetros Capturados: ${extraFields.join(" | ")}`);
         }
 
         return lines.join("\n");
       }
 
-      function buildWhatsAppHref(st, customProfile, actionLabel) {
-        const msg = buildWhatsAppText(st, customProfile, actionLabel);
-        return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+      function buildWhatsAppHref(st, customProfile, actionName) {
+        const text = buildWhatsAppText(st, customProfile, actionName);
+        return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
       }
 
-      // Rolagem segura com fallbacks para window.scrollTo, documentElement.scrollTop e body.scrollTop
+      // Rolagem vertical confiável na janela, no documento e em qualquer ancestral rolável
+      function getScrollableAncestors(el) {
+        const list = [];
+        let curr = el ? el.parentElement : null;
+        while (curr && curr !== document.body && curr !== document.documentElement) {
+          const style = window.getComputedStyle(curr);
+          const oy = style.overflowY;
+          if ((oy === "auto" || oy === "scroll" || oy === "overlay") && curr.scrollHeight > curr.clientHeight + 4) {
+            list.push(curr);
+          }
+          curr = curr.parentElement;
+        }
+        return list;
+      }
+
+      function forceScrollPosition(topValue, containerEl) {
+        const clamped = Math.max(0, Math.round(topValue));
+        if (containerEl) {
+          containerEl.scrollTop = clamped;
+          if (typeof containerEl.scrollTo === "function") {
+            try {
+              containerEl.scrollTo({ top: clamped, behavior: "auto" });
+            } catch (_) {
+              containerEl.scrollTop = clamped;
+            }
+          }
+          return;
+        }
+
+        try {
+          window.scrollTo({ top: clamped, behavior: "auto" });
+        } catch (_) {
+          window.scrollTo(0, clamped);
+        }
+        try {
+          window.scrollTo(0, clamped);
+        } catch (_) {}
+        document.documentElement.scrollTop = clamped;
+        document.body.scrollTop = clamped;
+        if (document.scrollingElement) {
+          document.scrollingElement.scrollTop = clamped;
+        }
+      }
+
       function safeScrollToElement(targetEl) {
         if (!targetEl) return;
         const headerEl = document.getElementById("barra-topo");
         const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 80;
+        const offset = headerHeight + 18;
+
+        // Dispara scrollIntoView direto primeiro para destravar scroll no preview e em contêineres nativos
+        try {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+        } catch (_) {
+          try {
+            targetEl.scrollIntoView(true);
+          } catch (__) {}
+        }
+
+        const ancestors = getScrollableAncestors(targetEl);
+        if (ancestors.length > 0) {
+          ancestors.forEach((box) => {
+            const boxRect = box.getBoundingClientRect();
+            const elRect = targetEl.getBoundingClientRect();
+            const targetTopInBox = box.scrollTop + (elRect.top - boxRect.top) - offset;
+            forceScrollPosition(targetTopInBox, box);
+          });
+        }
 
         const rect = targetEl.getBoundingClientRect();
         const currentDocTop =
           window.scrollY ||
           window.pageYOffset ||
+          (document.scrollingElement && document.scrollingElement.scrollTop) ||
           document.documentElement.scrollTop ||
           document.body.scrollTop ||
           0;
-        const desiredTop = Math.max(0, rect.top + currentDocTop - headerHeight - 16);
+        const desiredTop = Math.max(0, rect.top + currentDocTop - offset);
 
-        try {
-          window.scrollTo({ top: desiredTop, behavior: "smooth" });
-        } catch (_) {
-          window.scrollTo(0, desiredTop);
-        }
+        forceScrollPosition(desiredTop, null);
 
-        // Garantia adicional em ambientes desktop/mobile/iframe que ignoram scroll suave
-        window.setTimeout(() => {
-          try {
-            const afterRect = targetEl.getBoundingClientRect();
-            if (Math.abs(afterRect.top - (headerHeight + 16)) > 28) {
-              const nowTop =
-                window.scrollY ||
-                window.pageYOffset ||
-                document.documentElement.scrollTop ||
-                document.body.scrollTop ||
-                0;
-              const nextTop = Math.max(0, nowTop + afterRect.top - headerHeight - 16);
-              window.scrollTo(0, nextTop);
-              document.documentElement.scrollTop = nextTop;
-              document.body.scrollTop = nextTop;
-            }
-          } catch (_) {}
-        }, 120);
+        // Reaplicação imediata caso o layout ou iframe ajuste altura no frame seguinte
+        window.requestAnimationFrame(() => {
+          const r2 = targetEl.getBoundingClientRect();
+          const cur2 =
+            window.scrollY ||
+            window.pageYOffset ||
+            (document.scrollingElement && document.scrollingElement.scrollTop) ||
+            document.documentElement.scrollTop ||
+            document.body.scrollTop ||
+            0;
+          if (Math.abs(r2.top - offset) > 6) {
+            forceScrollPosition(cur2 + r2.top - offset, null);
+          }
+        });
       }
+
+      // Garante que links âncora internos (#...) também rolem sem travar a página
+      document.addEventListener("click", (event) => {
+        const rawTarget = event.target;
+        if (!rawTarget || !rawTarget.closest) return;
+        const anchor = rawTarget.closest('a[href^="#"]');
+        if (anchor && !anchor.hasAttribute("data-wa-action")) {
+          const href = anchor.getAttribute("href");
+          if (href && href.length > 1) {
+            const dest = document.querySelector(href);
+            if (dest) {
+              event.preventDefault();
+              safeScrollToElement(dest);
+            }
+          }
+        }
+      }, true);
 
       let state = initSession(false);
 
@@ -1482,13 +1540,18 @@
         if (sectorBtn) {
           event.preventDefault();
           const chosenSector = sectorBtn.getAttribute("data-open-sector");
-          const shouldScroll = sectorBtn.getAttribute("data-scroll-to-section") === "true";
           const evName = sectorBtn.getAttribute("data-track-event") || "abrir_setor";
 
-          applySectorView(chosenSector, { showAll: false, scroll: shouldScroll });
+          applySectorView(chosenSector, { showAll: false, scroll: false });
           pushEvent(state, evName, `setor=${chosenSector} | ${state.channel}`);
           persistAll(state);
           renderInterface();
+
+          const panelToFocus =
+            document.querySelector(`[data-sector-panel="${chosenSector}"]`) ||
+            document.getElementById("painel-setor-aberto");
+          safeScrollToElement(panelToFocus);
+          window.setTimeout(() => safeScrollToElement(panelToFocus), 60);
           return;
         }
 
@@ -1520,6 +1583,7 @@
           document.querySelector(`[data-sector-panel="${state.activeSector}"]`) ||
           document.getElementById("painel-setor-aberto");
         safeScrollToElement(currentPanel);
+        window.setTimeout(() => safeScrollToElement(currentPanel), 40);
         pushEvent(state, "rolar_setor_ativo", state.activeSector);
         persistAll(state);
         renderInterface();
