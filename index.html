@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synaptica Executivos em Porto Velho, Rondonia: Casa Pronta para Trafego Pago</title>
+  <title>Synaptica Executivos em Porto Velho, Rondônia: Casa Pronta para Tráfego Pago</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Configuracao visual base com foco em legibilidade e contraste */
+    /* Base visual limpa, sem bloquear rolagem ou cliques em nenhum elemento */
     html,
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -18,7 +18,19 @@
         radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
         radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.11), transparent 34%);
       color: #f3f6fc;
-      overflow-x: clip;
+      overflow-x: auto;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    /* Garante que qualquer camada decorativa nunca intercepte cliques ou toques */
+    .bg-decor,
+    [aria-hidden="true"]:not([data-allow-pointer="true"]) {
+      pointer-events: none;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
     }
 
     pre,
@@ -28,8 +40,8 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
-  <!-- Cabecalho fixo com troca rapida de setores e abertura imediata do painel dedicado -->
-  <header id="barra-topo" class="topbar sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/90 backdrop-blur-md">
+  <!-- Cabeçalho fixo com seleção de setores e abertura imediata do painel dedicado -->
+  <header id="barra-topo" class="topbar sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <button
         type="button"
@@ -39,11 +51,11 @@
       >
         <span>SYNAPTICA EXECUTIVOS</span>
         <span class="rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
-          Porto Velho, Rondonia
+          Porto Velho, Ariquemes &amp; Rondônia
         </span>
       </button>
 
-      <nav aria-label="Seletor rapido de setores" class="flex flex-wrap items-center gap-2 text-xs sm:gap-2.5">
+      <nav aria-label="Seletor rápido de setores" class="flex flex-wrap items-center gap-2 text-xs sm:gap-2.5">
         <button
           type="button"
           data-open-sector="visao-geral"
@@ -51,40 +63,40 @@
           data-track-event="tab_visao_geral"
           class="sector-tab rounded-xl border border-sky-400 bg-sky-400/20 px-3 py-1.5 font-semibold text-white transition"
         >
-          Visao Geral
+          Visão Geral
         </button>
         <button
           type="button"
-          data-open-sector="executivos-solo"
-          data-sector-tab="executivos-solo"
-          data-track-event="tab_executivos_solo"
+          data-open-sector="enquadramento"
+          data-sector-tab="enquadramento"
+          data-track-event="tab_enquadramento"
           class="sector-tab rounded-xl border border-white/15 bg-[#121928] px-3 py-1.5 font-semibold text-slate-200 transition hover:border-sky-400/50"
         >
           Executivos e Solo
         </button>
         <button
           type="button"
-          data-open-sector="casa-trafego"
-          data-sector-tab="casa-trafego"
-          data-track-event="tab_casa_trafego"
+          data-open-sector="arquitetura"
+          data-sector-tab="arquitetura"
+          data-track-event="tab_arquitetura"
           class="sector-tab rounded-xl border border-white/15 bg-[#121928] px-3 py-1.5 font-semibold text-slate-200 transition hover:border-sky-400/50"
         >
-          Casa Antes do Trafego
+          Casa Antes do Tráfego
         </button>
         <button
           type="button"
-          data-open-sector="perfis-setores"
-          data-sector-tab="perfis-setores"
-          data-track-event="tab_perfis_setores"
+          data-open-sector="perfis"
+          data-sector-tab="perfis"
+          data-track-event="tab_perfis"
           class="sector-tab rounded-xl border border-white/15 bg-[#121928] px-3 py-1.5 font-semibold text-slate-200 transition hover:border-sky-400/50"
         >
           Perfis e Setores
         </button>
         <button
           type="button"
-          data-open-sector="rastreio-origem"
-          data-sector-tab="rastreio-origem"
-          data-track-event="tab_rastreio_origem"
+          data-open-sector="origem"
+          data-sector-tab="origem"
+          data-track-event="tab_origem"
           class="sector-tab rounded-xl border border-white/15 bg-[#121928] px-3 py-1.5 font-semibold text-slate-200 transition hover:border-sky-400/50"
         >
           Rastreio de Origem
@@ -103,18 +115,18 @@
   </header>
 
   <main id="topo" class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-    <!-- Hero principal com foco em Porto Velho, Rondonia, Synaptica, SPA.Divi e M7 Equity -->
-    <section class="space-y-6 rounded-2xl border border-white/10 bg-[#101622]/90 p-5 sm:p-8">
+    <!-- Hero principal com foco em Porto Velho, Ariquemes, Rondônia, Synaptica, SPA.Divi e M7 Equity -->
+    <section class="space-y-6 rounded-2xl border border-white/10 bg-[#101622]/95 p-5 sm:p-8">
       <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
-        Porto Velho, Rondonia • Synaptica Executivos • SPA.Divi • M7 Equity
+        Porto Velho, Ariquemes &amp; Rondônia • Synaptica Executivos • SPA.Divi • M7 Equity
       </div>
 
       <div class="space-y-4">
         <h1 class="max-w-4xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Arrume a casa comercial e operacional em Porto Velho antes de acelerar o trafego pago.
+          Arrume a casa comercial e operacional em Porto Velho antes de acelerar o tráfego pago.
         </h1>
         <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-          Sem trafego pago nao se escala, mas jogar clique e verba em cima de atendimento lento, oferta solta ou falta de filtro desperdiça dinheiro. A integracao de <strong class="text-white">Synaptica Executivos</strong>, <strong class="text-white">SPA.Divi</strong> e <strong class="text-white">M7 Equity</strong> estrutura a base de executivos, profissionais solo e operacoes em <strong class="text-white">Porto Velho e Rondonia</strong> com triagem inteligente, clareza de oferta e rastreamento completo de origem ate o WhatsApp <strong class="text-white">(69) 98108-7781</strong>.
+          Sem tráfego pago não se escala, mas jogar clique e verba em cima de atendimento lento, oferta solta ou falta de filtro desperdiça dinheiro. A integração de <strong class="text-white">Synaptica Executivos</strong>, <strong class="text-white">SPA.Divi</strong> e <strong class="text-white">M7 Equity</strong> estrutura a base de executivos, profissionais solo e operações em <strong class="text-white">Porto Velho, Ariquemes e Rondônia</strong> com triagem inteligente, clareza de oferta e rastreamento completo de origem até o WhatsApp <strong class="text-white">(69) 98108-7781</strong>.
         </p>
       </div>
 
@@ -129,7 +141,8 @@
         </a>
         <button
           type="button"
-          data-open-sector="perfis-setores"
+          data-open-sector="perfis"
+          data-scroll-to-section="true"
           data-track-event="abrir_setor_perfis_hero"
           class="inline-flex items-center justify-center rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
         >
@@ -137,7 +150,8 @@
         </button>
         <button
           type="button"
-          data-open-sector="rastreio-origem"
+          data-open-sector="origem"
+          data-scroll-to-section="true"
           data-track-event="abrir_setor_origem_hero"
           class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50"
         >
@@ -145,10 +159,10 @@
         </button>
       </div>
 
-      <!-- Resumo rapido ao vivo da origem capturada -->
+      <!-- Resumo rápido ao vivo da origem capturada -->
       <div class="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#0b0f18] p-3.5 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Codigo da Sessao</span>
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Código da Sessão</span>
           <strong id="hero-code" class="mt-1 block font-mono text-sm font-bold text-sky-300">SYN-0000</strong>
         </div>
         <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
@@ -166,22 +180,31 @@
       </div>
     </section>
 
-    <!-- Barra de selecao imediata dos setores: abre o palco dedicado e tambem permite abrir em janela modal/gaveta -->
+    <!-- Seletor imediato de setores: abre o painel dedicado do setor na hora e oferece rolagem segura opcional -->
     <section aria-label="Seletor imediato de setores" class="rounded-2xl border border-sky-400/30 bg-[#0d1320] p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Abertura Imediata por Setor</span>
           <h2 class="text-lg font-extrabold text-white sm:text-xl">
-            Clique no setor para abrir a visao dedicada na hora.
+            Clique no setor para abrir a visão dedicada na hora.
           </h2>
         </div>
-        <button
-          type="button"
-          id="btn-open-drawer-current"
-          class="rounded-xl border border-emerald-400/35 bg-emerald-400/15 px-3.5 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/25"
-        >
-          Abrir Setor Ativo em Gaveta / Modal
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="btn-scroll-active-sector"
+            class="rounded-xl border border-sky-400/35 bg-sky-400/15 px-3.5 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-400/25"
+          >
+            Rolar até o Setor Ativo
+          </button>
+          <button
+            type="button"
+            id="btn-show-all-sectors"
+            class="rounded-xl border border-emerald-400/35 bg-emerald-400/15 px-3.5 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/25"
+          >
+            Expandir Todos os Setores
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
@@ -193,15 +216,15 @@
           class="sector-card rounded-xl border border-sky-400 bg-[#17243c] p-3.5 text-left transition"
         >
           <span class="block text-[11px] font-bold uppercase tracking-wider text-sky-300">Setor 00</span>
-          <strong class="mt-1 block text-sm font-bold text-white">Visao Geral</strong>
+          <strong class="mt-1 block text-sm font-bold text-white">Visão Geral</strong>
           <span class="mt-0.5 block text-xs text-slate-300">Panorama completo em Porto Velho</span>
         </button>
 
         <button
           type="button"
-          data-open-sector="executivos-solo"
-          data-sector-card="executivos-solo"
-          data-track-event="card_setor_executivos_solo"
+          data-open-sector="enquadramento"
+          data-sector-card="enquadramento"
+          data-track-event="card_setor_enquadramento"
           class="sector-card rounded-xl border border-white/10 bg-[#121928] p-3.5 text-left transition hover:border-sky-400/50"
         >
           <span class="block text-[11px] font-bold uppercase tracking-wider text-sky-300">Setor 01</span>
@@ -211,21 +234,21 @@
 
         <button
           type="button"
-          data-open-sector="casa-trafego"
-          data-sector-card="casa-trafego"
-          data-track-event="card_setor_casa_trafego"
+          data-open-sector="arquitetura"
+          data-sector-card="arquitetura"
+          data-track-event="card_setor_arquitetura"
           class="sector-card rounded-xl border border-white/10 bg-[#121928] p-3.5 text-left transition hover:border-sky-400/50"
         >
           <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">Setor 02</span>
-          <strong class="mt-1 block text-sm font-bold text-white">Casa Antes do Trafego</strong>
+          <strong class="mt-1 block text-sm font-bold text-white">Casa Antes do Tráfego</strong>
           <span class="mt-0.5 block text-xs text-slate-300">Triagem, clareza e escala segura</span>
         </button>
 
         <button
           type="button"
-          data-open-sector="perfis-setores"
-          data-sector-card="perfis-setores"
-          data-track-event="card_setor_perfis_setores"
+          data-open-sector="perfis"
+          data-sector-card="perfis"
+          data-track-event="card_setor_perfis"
           class="sector-card rounded-xl border border-white/10 bg-[#121928] p-3.5 text-left transition hover:border-sky-400/50"
         >
           <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Setor 03</span>
@@ -235,9 +258,9 @@
 
         <button
           type="button"
-          data-open-sector="rastreio-origem"
-          data-sector-card="rastreio-origem"
-          data-track-event="card_setor_rastreio_origem"
+          data-open-sector="origem"
+          data-sector-card="origem"
+          data-track-event="card_setor_origem"
           class="sector-card rounded-xl border border-white/10 bg-[#121928] p-3.5 text-left transition hover:border-sky-400/50"
         >
           <span class="block text-[11px] font-bold uppercase tracking-wider text-purple-300">Setor 04</span>
@@ -247,28 +270,112 @@
       </div>
     </section>
 
-    <!-- Palco ativo dedicado: exibe imediatamente o setor selecionado sem exigir rolagem -->
+    <!-- Cartão de destaque do setor aberto na hora: título, diagnóstico, rota, benefício para tráfego pago e WhatsApp -->
+    <section id="painel-setor-aberto" aria-live="polite" class="rounded-2xl border border-emerald-400/35 bg-[#111b2d] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <span id="spotlight-badge" class="text-xs font-bold uppercase tracking-wider text-emerald-300">
+            SETOR ABERTO AGORA // SETOR 00 — VISÃO GERAL
+          </span>
+          <h2 id="spotlight-title" class="mt-1 text-xl font-extrabold text-white sm:text-2xl">
+            Casa organizada em Porto Velho para receber tráfego pago com precisão.
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="btn-close-spotlight"
+          class="rounded-xl border border-white/15 bg-[#182238] px-3.5 py-2 text-xs font-bold text-white transition hover:border-rose-400/50"
+        >
+          Fechar Destaque do Setor
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-4">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-sky-300">Diagnóstico do Setor</span>
+          <p id="spotlight-diagnosis" class="mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm"></p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-4">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">Rota de Execução</span>
+          <p id="spotlight-route" class="mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm"></p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-4">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Benefício para Tráfego Pago</span>
+          <p id="spotlight-benefit" class="mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <a
+          id="spotlight-wa-btn"
+          href="#"
+          data-wa-action="setor_aberto_cta"
+          data-track-event="click_wa_setor_aberto"
+          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+        >
+          Chamar no WhatsApp sobre este Setor →
+        </a>
+        <span id="spotlight-status" class="text-xs font-semibold text-sky-300"></span>
+      </div>
+    </section>
+
+    <!-- Diagnóstico transparente dos erros corrigidos (sobreposição bloqueando cliques, delegação de eventos e acentuação PT-BR) -->
+    <section id="diagnostico-correcoes" class="rounded-2xl border border-amber-400/30 bg-[#121622] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Diagnóstico Técnico • Correções Aplicadas</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white sm:text-xl">
+            O que impedia o clique, a rolagem ou a exibição correta em PT-BR — e como foi resolvido.
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <article class="rounded-xl border border-white/10 bg-[#0b0f18] p-4 space-y-1.5">
+          <strong class="block text-sm font-bold text-sky-300">1. Sobreposição e Bloqueio de Rolagem</strong>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Camadas sobrepostas ou regras de <code class="text-emerald-300">overflow</code> restritivas podiam interceptar cliques no preview ou travar a rolagem vertical. Agora o fluxo usa <code class="text-emerald-300">overflow-y: auto</code> e <code class="text-emerald-300">pointer-events: none</code> em elementos decorativos.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-white/10 bg-[#0b0f18] p-4 space-y-1.5">
+          <strong class="block text-sm font-bold text-emerald-300">2. Delegação de Eventos com Fallback</strong>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Cliques em setores agora são capturados diretamente no <code class="text-sky-300">document</code>, abrindo o painel do setor na hora e executando rolagem com fallback para <code class="text-sky-300">window.scrollTo</code>, <code class="text-sky-300">documentElement.scrollTop</code> e <code class="text-sky-300">body.scrollTop</code>.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-white/10 bg-[#0b0f18] p-4 space-y-1.5">
+          <strong class="block text-sm font-bold text-amber-300">3. Acentuação Gráfica Completa em PT-BR</strong>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Todos os títulos, textos, botões, notificações, logs de sessão e mensagens pré-formatadas para o WhatsApp estão escritos com acentuação gráfica correta em português do Brasil.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Palco dos setores -->
     <div id="active-sector-stage" class="space-y-8">
-      <!-- Setor 00: Visao Geral -->
+      <!-- Setor 00: Visão Geral -->
       <section data-sector-panel="visao-geral" class="sector-panel space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor Aberto // Visao Geral</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor 00 // Visão Geral</span>
             <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Casa organizada em Porto Velho para receber trafego pago com precisao.
+              Casa organizada em Porto Velho para receber tráfego pago com precisão.
             </h2>
           </div>
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
-              data-open-sector="executivos-solo"
+              data-open-sector="enquadramento"
               class="rounded-xl border border-white/15 bg-[#172033] px-3.5 py-2 text-xs font-bold text-white transition hover:border-sky-400/50"
             >
               Abrir Executivos e Solo
             </button>
             <button
               type="button"
-              data-open-sector="rastreio-origem"
+              data-open-sector="origem"
               class="rounded-xl bg-sky-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-sky-300"
             >
               Abrir Rastreio de Origem
@@ -283,7 +390,7 @@
             </span>
             <h3 class="text-lg font-bold text-white">Engenharia operacional e triagem</h3>
             <p class="text-sm leading-relaxed text-slate-300">
-              Organiza entrada do lead, triagem de perfil e resposta rapida em Porto Velho para evitar gargalos quando o trafego pago entra em acao.
+              Organiza a entrada do lead, a triagem de perfil e a resposta rápida em Porto Velho e Ariquemes para evitar gargalos quando o tráfego pago entra em ação.
             </p>
           </article>
 
@@ -291,19 +398,19 @@
             <span class="inline-block rounded-lg bg-emerald-400/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
               M7 EQUITY E DADOS
             </span>
-            <h3 class="text-lg font-bold text-white">Leitura de origem e decisao comercial</h3>
+            <h3 class="text-lg font-bold text-white">Leitura de origem e decisão comercial</h3>
             <p class="text-sm leading-relaxed text-slate-300">
-              Conecta campanha, perfil do lead e retorno financeiro para tirar o atendimento do improviso e focar em quem tem perfil real.
+              Conecta campanha, perfil do lead e retorno financeiro para tirar o atendimento do improviso e focar em quem tem fit comercial real.
             </p>
           </article>
 
           <article class="rounded-2xl border border-white/10 bg-[#0b0f18] p-5 space-y-2.5">
             <span class="inline-block rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-300">
-              RONDONIA EM ESCALA
+              RONDÔNIA EM ESCALA
             </span>
             <h3 class="text-lg font-bold text-white">Base pronta para tráfego pago</h3>
             <p class="text-sm leading-relaxed text-slate-300">
-              Sem trafego pago nao se escala, mas com a casa pronta e cada origem rastreada o investimento ganha direcao no WhatsApp (69) 98108-7781.
+              Sem tráfego pago não se escala, mas com a casa pronta e cada origem rastreada o investimento ganha direção no WhatsApp (69) 98108-7781.
             </p>
           </article>
         </div>
@@ -315,38 +422,31 @@
             data-track-event="click_wa_visao_geral"
             class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
           >
-            Chamar no WhatsApp sobre Porto Velho e Rondonia
+            Chamar no WhatsApp sobre Porto Velho e Rondônia
           </a>
-          <button
-            type="button"
-            data-open-drawer="visao-geral"
-            class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-sky-400/50 sm:text-sm"
-          >
-            Expandir em Modal / Gaveta
-          </button>
         </div>
       </section>
 
       <!-- Setor 01: Executivos e Solo -->
-      <section id="enquadramento" data-sector-panel="executivos-solo" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
+      <section id="enquadramento" data-sector-panel="enquadramento" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor Aberto // Executivos, Profissionais Solo e Operacoes</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor 01 // Executivos, Profissionais Solo e Operações</span>
             <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Feito para quem toca operacao de alto valor em Porto Velho e Rondonia.
+              Feito para quem toca operação de alto valor em Porto Velho, Ariquemes e Rondônia.
             </h2>
           </div>
           <button
             type="button"
-            data-open-drawer="executivos-solo"
+            data-scroll-target="#enquadramento"
             class="rounded-xl border border-white/15 bg-[#172033] px-3.5 py-2 text-xs font-bold text-white transition hover:border-sky-400/50"
           >
-            Abrir em Gaveta / Modal
+            Rolar até Aqui
           </button>
         </div>
 
         <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
-          Quando um executivo, especialista solo ou gestor regional liga o trafego pago sem ter filtro, rota clara e rastreio de origem, o time perde tempo com curiosos e nao enxerga o que gera receita de verdade.
+          Quando um executivo, especialista solo ou gestor regional liga o tráfego pago sem ter filtro, rota clara e rastreio de origem, o time perde tempo com curiosos e não enxerga o que gera receita de verdade.
         </p>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -361,7 +461,7 @@
             <ul class="space-y-2.5 text-sm text-slate-300">
               <li class="flex items-start gap-2">
                 <span class="font-bold text-emerald-400">•</span>
-                <span><strong>Posicionamento executivo:</strong> apresenta tese, criterio de atendimento e escopo com clareza para quem busca decisao rapida.</span>
+                <span><strong>Posicionamento executivo:</strong> apresenta tese, critério de atendimento e escopo com clareza para quem busca decisão rápida.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="font-bold text-emerald-400">•</span>
@@ -369,7 +469,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <span class="font-bold text-emerald-400">•</span>
-                <span><strong>Pronto para trafego pago:</strong> recebe campanhas de bio, anuncio ou indicacao com destino organizado e rastreado.</span>
+                <span><strong>Pronto para tráfego pago:</strong> recebe campanhas de bio, anúncio ou indicação com destino organizado e rastreado.</span>
               </li>
             </ul>
             <a
@@ -385,54 +485,54 @@
 
           <article class="rounded-2xl border border-sky-400/30 bg-[#0b0f18] p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Frente 02 // Operacoes e Mesas em Rondonia</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Frente 02 // Operações e Mesas em Rondônia</span>
               <span class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-semibold text-emerald-300">
                 Escala com Base
               </span>
             </div>
-            <h3 class="text-xl font-bold text-white">Casa organizada para escalar trafego pago com controle</h3>
+            <h3 class="text-xl font-bold text-white">Casa organizada para escalar tráfego pago com controle</h3>
             <ul class="space-y-2.5 text-sm text-slate-300">
               <li class="flex items-start gap-2">
                 <span class="font-bold text-emerald-400">•</span>
-                <span><strong>Casa antes do trafego:</strong> organiza captura, triagem, resposta rapida e rota comercial antes de subir a verba de midia paga.</span>
+                <span><strong>Casa antes do tráfego:</strong> organiza captura, triagem, resposta rápida e rota comercial antes de subir a verba de mídia paga.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="font-bold text-emerald-400">•</span>
-                <span><strong>Origem ponta a ponta:</strong> identifica se o lead veio de bio do Instagram, anuncio pago, busca, indicacao ou acesso direto.</span>
+                <span><strong>Origem ponta a ponta:</strong> identifica se o lead veio de bio do Instagram, anúncio pago, busca, indicação ou acesso direto.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="font-bold text-emerald-400">•</span>
-                <span><strong>Visao para expansao:</strong> prepara o terreno para operacoes B2B e B2C mais robustas em Porto Velho e Rondonia.</span>
+                <span><strong>Visão para expansão:</strong> prepara o terreno para operações B2B e B2C mais robustas em Porto Velho, Ariquemes e Rondônia.</span>
               </li>
             </ul>
             <a
               href="#"
               data-wa-action="frente_operacao_ro"
-              data-profile="Operacao Regional em Rondonia"
+              data-profile="Operação Regional em Rondônia"
               data-track-event="click_wa_operacao"
               class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
             >
-              Estruturar Operacao em Porto Velho / RO
+              Estruturar Operação em Porto Velho / RO
             </a>
           </article>
         </div>
       </section>
 
-      <!-- Setor 02: Casa Antes do Trafego -->
-      <section id="arquitetura" data-sector-panel="casa-trafego" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
+      <!-- Setor 02: Casa Antes do Tráfego -->
+      <section id="arquitetura" data-sector-panel="arquitetura" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor Aberto // Casa Primeiro, Trafego Depois</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor 02 // Casa Primeiro, Tráfego Depois</span>
             <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Por que estruturar a base antes de acelerar o trafego pago.
+              Por que estruturar a base antes de acelerar o tráfego pago.
             </h2>
           </div>
           <button
             type="button"
-            data-open-drawer="casa-trafego"
+            data-scroll-target="#arquitetura"
             class="rounded-xl border border-white/15 bg-[#172033] px-3.5 py-2 text-xs font-bold text-white transition hover:border-sky-400/50"
           >
-            Abrir em Gaveta / Modal
+            Rolar até Aqui
           </button>
         </div>
 
@@ -443,7 +543,7 @@
             </span>
             <h3 class="text-lg font-bold text-white">Oferta e triagem sem gargalo</h3>
             <p class="text-sm leading-relaxed text-slate-300">
-              Sem trafego pago nao se escala, mas sem triagem e clareza o lead esfria ou toma tempo de quem nao tem perfil. A base organiza o caminho antes de abrir torneira de clique.
+              Sem tráfego pago não se escala, mas sem triagem e clareza o lead esfria ou toma tempo de quem não tem perfil. A base organiza o caminho antes de abrir a torneira de clique.
             </p>
           </article>
 
@@ -453,7 +553,7 @@
             </span>
             <h3 class="text-lg font-bold text-white">Origem rastreada em cada clique</h3>
             <p class="text-sm leading-relaxed text-slate-300">
-              Registra UTMs, click IDs, redirecionador de entrada e dominio final para voce saber exatamente qual campanha, bio, criativo ou parceiro gerou o contato no WhatsApp.
+              Registra UTMs, click IDs, redirecionador de entrada e domínio final para você saber exatamente qual campanha, bio, criativo ou parceiro gerou o contato no WhatsApp.
             </p>
           </article>
 
@@ -463,7 +563,7 @@
             </span>
             <h3 class="text-lg font-bold text-white">Escala com previsibilidade em RO</h3>
             <p class="text-sm leading-relaxed text-slate-300">
-              Com a casa pronta e a origem mapeada em Porto Velho e Rondonia, cada real investido em trafego pago alimenta um processo claro de atendimento e conversao.
+              Com a casa pronta e a origem mapeada em Porto Velho, Ariquemes e Rondônia, cada real investido em tráfego pago alimenta um processo claro de atendimento e conversão.
             </p>
           </article>
         </div>
@@ -475,31 +575,31 @@
             data-track-event="click_wa_casa_trafego"
             class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
           >
-            Preparar Casa para Trafego Pago no WhatsApp
+            Preparar Casa para Tráfego Pago no WhatsApp
           </a>
         </div>
       </section>
 
       <!-- Setor 03: Perfis e Setores -->
-      <section id="perfis" data-sector="setores" data-sector-panel="perfis-setores" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
+      <section id="perfis" data-sector="setores" data-sector-panel="perfis" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor Aberto // Seletor Interativo de Perfil e Enquadramento</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Setor 03 // Seletor Interativo de Perfil e Enquadramento</span>
             <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               Selecione seu enquadramento para ajustar o direcionamento e o WhatsApp.
             </h2>
           </div>
           <button
             type="button"
-            data-open-drawer="perfis-setores"
+            data-scroll-target="#perfis"
             class="rounded-xl border border-white/15 bg-[#172033] px-3.5 py-2 text-xs font-bold text-white transition hover:border-sky-400/50"
           >
-            Abrir em Gaveta / Modal
+            Rolar até Aqui
           </button>
         </div>
 
         <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
-          Escolha o perfil que melhor representa sua atuacao agora. O resumo estrategico, o historico de eventos e a mensagem do WhatsApp atualizam automaticamente.
+          Escolha o perfil que melhor representa sua atuação agora. O resumo estratégico, o histórico de eventos e a mensagem do WhatsApp atualizam automaticamente.
         </p>
 
         <div id="profiles-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -516,7 +616,7 @@
           </div>
 
           <div class="rounded-xl border border-white/10 bg-[#0b0f18] px-4 py-3 text-xs sm:text-sm text-slate-200">
-            <span class="font-bold text-sky-300">Plano de acao:</span>
+            <span class="font-bold text-sky-300">Plano de ação:</span>
             <span id="profile-plan" class="ml-1"></span>
           </div>
 
@@ -535,37 +635,37 @@
       </section>
 
       <!-- Setor 04: Rastreio de Origem -->
-      <section id="origem" data-sector-panel="rastreio-origem" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
+      <section id="origem" data-sector-panel="origem" class="sector-panel hidden space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Setor Aberto // Rastreamento Completo de Origem e Sessao</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Setor 04 // Rastreamento Completo de Origem e Sessão</span>
             <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Parametros, redirecionador, canal, historico e envio direto no WhatsApp.
+              Parâmetros, redirecionador, canal, histórico e envio direto no WhatsApp.
             </h2>
           </div>
           <button
             type="button"
-            data-open-drawer="rastreio-origem"
+            data-scroll-target="#origem"
             class="rounded-xl border border-white/15 bg-[#172033] px-3.5 py-2 text-xs font-bold text-white transition hover:border-sky-400/50"
           >
-            Abrir em Gaveta / Modal
+            Rolar até Aqui
           </button>
         </div>
 
         <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
-          Captura automaticamente parametros da URL e do redirecionador do Instagram (<code class="text-sky-300">l.instagram.com</code>), le UTMs, click IDs, <code class="text-sky-300">ref</code> e <code class="text-sky-300">pos</code>, classifica o canal, salva em <code class="text-sky-300">localStorage</code> e <code class="text-sky-300">sessionStorage</code> e monta o envio completo para o WhatsApp.
+          Captura automaticamente parâmetros da URL e do redirecionador do Instagram (<code class="text-sky-300">l.instagram.com</code>), lê UTMs, click IDs, <code class="text-sky-300">ref</code> e <code class="text-sky-300">pos</code>, classifica o canal, salva em <code class="text-sky-300">localStorage</code> e <code class="text-sky-300">sessionStorage</code> e monta o envio completo para o WhatsApp.
         </p>
 
         <!-- Grade de dados rastreados -->
         <div id="tracker-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
 
-        <!-- Simulador de origem para testar cenarios na hora -->
+        <!-- Simulador de origem para testar cenários na hora -->
         <div class="space-y-4 rounded-2xl border border-white/10 bg-[#0b0f18] p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300">Simulador de Origem (Teste de Cenarios)</h3>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300">Simulador de Origem (Teste de Cenários)</h3>
               <p class="text-xs text-slate-400">
-                Teste o link da bio do Instagram, trafego pago, busca organica, indicacao ou preencha parametros manuais.
+                Teste o link da bio do Instagram, tráfego pago, busca orgânica, indicação ou preencha parâmetros manuais.
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -581,21 +681,21 @@
                 data-preset="trafego_pago_fb"
                 class="rounded-lg border border-emerald-400/35 bg-emerald-400/15 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-400/25"
               >
-                Trafego Pago (CPC / FBCLID)
+                Tráfego Pago (CPC / FBCLID)
               </button>
               <button
                 type="button"
                 data-preset="busca_organica"
                 class="rounded-lg border border-purple-400/35 bg-purple-400/15 px-3 py-1.5 text-xs font-semibold text-purple-200 transition hover:bg-purple-400/25"
               >
-                Busca Organica (Google)
+                Busca Orgânica (Google)
               </button>
               <button
                 type="button"
                 data-preset="indicacao_ref"
                 class="rounded-lg border border-amber-400/35 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
               >
-                Indicacao / Parceiro (ref e pos)
+                Indicação / Parceiro (ref e pos)
               </button>
             </div>
           </div>
@@ -639,37 +739,37 @@
                 type="submit"
                 class="rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-sky-300"
               >
-                Aplicar Parametros de Origem
+                Aplicar Parâmetros de Origem
               </button>
               <button
                 type="button"
                 id="btn-reset-origin"
                 class="rounded-xl border border-white/15 bg-[#161f33] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/30"
               >
-                Limpar Simulacao
+                Limpar Simulação
               </button>
             </div>
           </form>
         </div>
 
-        <!-- Historico de eventos da sessao -->
+        <!-- Histórico de eventos da sessão -->
         <div class="space-y-2 rounded-2xl border border-white/10 bg-[#0b0f18] p-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Historico de Eventos da Sessao</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Histórico de Eventos da Sessão</span>
             <span id="events-count" class="font-mono text-xs text-slate-400">0 eventos</span>
           </div>
           <ul id="events-list" class="max-h-44 space-y-1.5 overflow-y-auto text-xs text-slate-300"></ul>
         </div>
 
-        <!-- Previa da mensagem que vai para o WhatsApp -->
+        <!-- Prévia da mensagem que vai para o WhatsApp -->
         <div class="space-y-2">
           <span class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-            Previa Completa da Mensagem no WhatsApp
+            Prévia Completa da Mensagem no WhatsApp
           </span>
           <pre id="wa-preview" class="overflow-x-auto rounded-2xl border border-dashed border-white/20 bg-[#07090e] p-4 text-xs leading-relaxed text-sky-100"></pre>
         </div>
 
-        <!-- Botoes de acao: WhatsApp, Copiar JSON e Nova Sessao -->
+        <!-- Botões de ação: WhatsApp, Copiar JSON e Nova Sessão -->
         <div class="flex flex-wrap items-center gap-3">
           <a
             href="#"
@@ -693,7 +793,7 @@
             id="btn-new-session"
             class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-amber-400/50 sm:text-sm"
           >
-            Nova Sessao SYN-XXXX
+            Nova Sessão SYN-XXXX
           </button>
 
           <span id="status-msg" role="status" aria-live="polite" class="text-xs font-semibold text-emerald-400"></span>
@@ -702,67 +802,10 @@
     </div>
   </main>
 
-  <!-- Modal / Gaveta dedicada para abrir qualquer setor em janela sobreposta imediata -->
-  <div
-    id="sector-drawer-overlay"
-    aria-hidden="true"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
-  >
-    <div
-      id="sector-drawer-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="drawer-sector-title"
-      class="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-sky-400/35 bg-[#101622] p-5 sm:p-7 space-y-5 shadow-2xl"
-    >
-      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-        <div>
-          <span id="drawer-sector-badge" class="text-xs font-bold uppercase tracking-wider text-sky-300"></span>
-          <h2 id="drawer-sector-title" class="mt-1 text-xl font-extrabold text-white sm:text-2xl"></h2>
-        </div>
-        <button
-          type="button"
-          id="btn-close-drawer"
-          class="rounded-xl border border-white/15 bg-[#172033] px-3.5 py-2 text-xs font-bold text-white transition hover:border-rose-400/50"
-        >
-          Fechar
-        </button>
-      </div>
-
-      <p id="drawer-sector-summary" class="text-sm leading-relaxed text-slate-300 sm:text-base"></p>
-
-      <div id="drawer-sector-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
-
-      <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-3.5 text-xs text-slate-300">
-        <span class="font-bold text-emerald-300">Origem rastreada na sessao:</span>
-        <code id="drawer-origin-info" class="ml-1 text-sky-300"></code>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <a
-          id="drawer-wa-cta"
-          href="#"
-          data-wa-action="gaveta_setor_cta"
-          data-track-event="click_wa_gaveta"
-          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
-        >
-          Chamar no WhatsApp (69) 98108-7781
-        </a>
-        <button
-          type="button"
-          id="btn-keep-in-stage"
-          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-sky-400/50"
-        >
-          Manter no Palco Principal
-        </button>
-      </div>
-    </div>
-  </div>
-
   <footer class="border-t border-white/10 bg-[#070a10] py-8 text-sm text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
       <div>
-        <strong class="text-white">SYNAPTICA EXECUTIVOS</strong> • Porto Velho e Rondonia • Casa Pronta Antes do Trafego Pago
+        <strong class="text-white">SYNAPTICA EXECUTIVOS</strong> • Porto Velho, Ariquemes &amp; Rondônia • Casa Pronta Antes do Tráfego Pago
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <a
@@ -781,55 +824,60 @@
   <script>
     (function () {
       const WHATSAPP_PHONE = "5569981087781";
-      const STORAGE_KEY = "synaptica_executivos_origem_v1";
+      const STORAGE_KEY = "synaptica_executivos_origem_v2";
       const DEFAULT_LANDING_URL =
         "https://synapticaexecutivos.vercel.app/?utm_source=ig&utm_medium=organic&utm_campaign=spa_executivos_solo&utm_content=bio_perfil";
 
       const SECTOR_DETAILS = {
         "visao-geral": {
-          badge: "SETOR 00 // VISAO GERAL",
-          title: "Casa organizada em Porto Velho para receber trafego pago com precisao",
-          summary: "Integra Synaptica Executivos, SPA.Divi e M7 Equity em Porto Velho e Rondonia para estruturar triagem, clareza de oferta e rastreamento de origem antes de escalar verba.",
-          highlights: [
-            { head: "Casa Primeiro", body: "Evita queimar cliques em operacoes sem triagem ou sem resposta rapida." },
-            { head: "Trafego Pago com Direcao", body: "Sem trafego pago nao se escala, e cada clique fica medido do inicio ao WhatsApp." }
-          ]
+          badge: "SETOR ABERTO AGORA // SETOR 00 — VISÃO GERAL",
+          title: "Casa organizada em Porto Velho para receber tráfego pago com precisão.",
+          diagnosis:
+            "Integra Synaptica Executivos, SPA.Divi e M7 Equity em Porto Velho, Ariquemes e Rondônia para eliminar o improviso operacional antes de escalar verba.",
+          route:
+            "Base Organizada -> Triagem de Perfil -> Rastreio de Origem -> WhatsApp (69) 98108-7781",
+          benefit:
+            "Sem tráfego pago não se escala, e com a casa pronta cada clique chega a um fluxo estruturado com origem registrada."
         },
-        "executivos-solo": {
-          badge: "SETOR 01 // EXECUTIVOS E SOLO",
-          title: "Posicionamento e triagem para executivos e profissionais solo",
-          summary: "Protege a agenda e organiza a rota comercial em Porto Velho e Rondonia para quem atua em frente executiva, consultoria ou operacao propria.",
-          highlights: [
-            { head: "Filtro de Perfil", body: "Qualifica quem chama antes de consumir tempo de reuniao ou proposta." },
-            { head: "Pronto para Escala", body: "Recebe links de bio, anuncios e indicacoes com contexto completo." }
-          ]
+        enquadramento: {
+          badge: "SETOR ABERTO AGORA // SETOR 01 — EXECUTIVOS E SOLO",
+          title: "Posicionamento e triagem para executivos e profissionais solo.",
+          diagnosis:
+            "Evita perda de tempo com contatos fora do perfil ao estruturar critério, oferta e filtro antes de abrir agenda ou avançar para proposta em Rondônia.",
+          route:
+            "Enquadramento de Perfil -> Filtro de Fit -> Direcionamento -> WhatsApp (69) 98108-7781",
+          benefit:
+            "Protege o tempo da liderança e faz o tráfego pago atrair conversas alinhadas ao ticket e ao momento da operação."
         },
-        "casa-trafego": {
-          badge: "SETOR 02 // CASA ANTES DO TRAFEGO",
-          title: "Arquitetura de base antes de acelerar o trafego pago",
-          summary: "Alinha oferta, captura, leitura de origem e atendimento para que cada real colocado em midia paga transforme em oportunidade real em Rondonia.",
-          highlights: [
-            { head: "Zero Desperdicio de Clique", body: "Organiza destino e mensagem antes de ampliar o orcamento de anuncios." },
-            { head: "Origem Ponta a Ponta", body: "Registra UTMs, click IDs, redirecionador e dominio final na sessao." }
-          ]
+        arquitetura: {
+          badge: "SETOR ABERTO AGORA // SETOR 02 — CASA ANTES DO TRÁFEGO",
+          title: "Por que estruturar a base antes de acelerar o tráfego pago.",
+          diagnosis:
+            "Aumentar investimento em anúncios sem clareza de oferta, resposta rápida e medição de origem distorce os resultados e queima orçamento.",
+          route:
+            "Etapa 01 (Oferta e Triagem) -> Etapa 02 (Origem Rastreada) -> Etapa 03 (Escala com Controle)",
+          benefit:
+            "Transforma o tráfego pago em alavanca previsível em Porto Velho e Ariquemes, com leitura clara do que gera retorno."
         },
-        "perfis-setores": {
-          badge: "SETOR 03 // PERFIS E SETORES",
-          title: "Seletor de 6 enquadramentos para direcionar o atendimento",
-          summary: "Adapta o foco da conversa conforme o perfil selecionado e prepara a mensagem com o codigo da sessao para o WhatsApp (69) 98108-7781.",
-          highlights: [
-            { head: "6 Enquadramentos Prontos", body: "Cobre executivos, operacoes, lideranca em RO, saude/juridico, bio social e pre-trafego." },
-            { head: "Atualizacao Instantanea", body: "Cada escolha atualiza o plano de acao, o historico e o texto do WhatsApp." }
-          ]
+        perfis: {
+          badge: "SETOR ABERTO AGORA // SETOR 03 — PERFIS E SETORES",
+          title: "Seletor de 6 enquadramentos para direcionar o atendimento.",
+          diagnosis:
+            "Permite escolher entre 6 perfis de atuação para alinhar o plano de ação, registrar o evento na sessão e preparar o contexto no WhatsApp.",
+          route:
+            "Seleção do Perfil -> Atualização do Plano -> Prévia do WhatsApp -> Envio (69) 98108-7781",
+          benefit:
+            "Cada lead ou visitante já chega ao atendimento com o enquadramento correto, reduzindo ruído comercial no tráfego pago."
         },
-        "rastreio-origem": {
-          badge: "SETOR 04 // RASTREIO DE ORIGEM",
-          title: "Inspecao completa de UTMs, click IDs, referrer e JSON",
-          summary: "Exibe os dados capturados na sessao, permite simular cenarios de trafego pago ou bio do Instagram e envia o resumo estruturado no WhatsApp.",
-          highlights: [
-            { head: "Persistencia Local", body: "Mantem codigo SYN-XXXX, origem e eventos em localStorage e sessionStorage." },
-            { head: "Exportacao e Envio", body: "Copia o JSON da sessao ou abre o WhatsApp com todos os parametros." }
-          ]
+        origem: {
+          badge: "SETOR ABERTO AGORA // SETOR 04 — RASTREIO DE ORIGEM",
+          title: "Inspeção completa de UTMs, click IDs, referrer e JSON.",
+          diagnosis:
+            "Captura UTMs, click IDs, ref, pos, document.referrer e links do Instagram (l.instagram.com), classificando automaticamente o canal da visita.",
+          route:
+            "Captura de Parâmetros -> Classificação de Canal -> Histórico e JSON -> WhatsApp (69) 98108-7781",
+          benefit:
+            "Dá rastreabilidade real sobre qual campanha, bio, criativo ou indicação alimenta o tráfego pago e as conversas no WhatsApp."
         }
       };
 
@@ -854,41 +902,41 @@
         {
           id: "executivo-solo",
           badge: "ENQUADRAMENTO 01 // EXECUTIVO E ESPECIALISTA SOLO",
-          tag: "Alta Decisao e Filtro",
+          tag: "Alta Decisão e Filtro",
           title: "Executivo e Especialista Solo",
-          shortDesc: "Organiza tese, filtro de lead e rota direta antes de escalar trafego.",
+          shortDesc: "Organiza tese, filtro de lead e rota direta antes de escalar tráfego.",
           profileValue: "Executivo e Especialista Solo",
-          desc: "Ideal para executivos, consultores e profissionais solo em Porto Velho e Rondonia que precisam estruturar a mensagem, filtrar curiosos e ter a casa pronta antes de acelerar o trafego pago.",
+          desc: "Ideal para executivos, consultores e profissionais solo em Porto Velho, Ariquemes e Rondônia que precisam estruturar a mensagem, filtrar curiosos e ter a casa pronta antes de acelerar o tráfego pago.",
           plan: "Alinhamento de oferta executiva -> Triagem de perfil -> Rastreamento de origem -> WhatsApp (69) 98108-7781"
         },
         {
           id: "operacao-b2b-b2c",
-          badge: "ENQUADRAMENTO 02 // OPERACAO COMERCIAL E ATENDIMENTO",
-          tag: "Casa Antes do Trafego",
-          title: "Operacao Comercial e Atendimento",
-          shortDesc: "Elimina vazamento de atendimento e organiza destino de anuncios.",
-          profileValue: "Operacao Comercial e Atendimento",
-          desc: "Para operacoes em Rondonia que ja recebem procura ou querem subir campanhas de trafego pago com resposta agil, triagem clara e leitura exata da origem de cada oportunidade.",
-          plan: "Diagnostico de gargalos -> Fluxo de resposta e qualificacao -> Trafego pago com origem -> WhatsApp"
+          badge: "ENQUADRAMENTO 02 // OPERAÇÃO COMERCIAL E ATENDIMENTO",
+          tag: "Casa Antes do Tráfego",
+          title: "Operação Comercial e Atendimento",
+          shortDesc: "Elimina vazamento de atendimento e organiza destino de anúncios.",
+          profileValue: "Operação Comercial e Atendimento",
+          desc: "Para operações em Rondônia que já recebem procura ou querem subir campanhas de tráfego pago com resposta ágil, triagem clara e leitura exata da origem de cada oportunidade.",
+          plan: "Diagnóstico de gargalos -> Fluxo de resposta e qualificação -> Tráfego pago com origem -> WhatsApp"
         },
         {
           id: "gestor-expansao-ro",
-          badge: "ENQUADRAMENTO 03 // LIDERANCA E EXPANSAO REGIONAL",
+          badge: "ENQUADRAMENTO 03 // LIDERANÇA E EXPANSÃO REGIONAL",
           tag: "Escala Estruturada",
-          title: "Lideranca e Expansao em Porto Velho / RO",
-          shortDesc: "Estrutura processos, dados e funil para ampliar captacao com controle.",
-          profileValue: "Lideranca e Expansao em Porto Velho / RO",
-          desc: "Voltado a gestores e socios que buscam previsibilidade comercial em Porto Velho e regiao, garantindo que a operacao sustente o volume quando o trafego pago for acelerado.",
-          plan: "Mapeamento de funil e origem -> Padronizacao de conversao -> Escala de trafego pago -> WhatsApp"
+          title: "Liderança e Expansão em Porto Velho / RO",
+          shortDesc: "Estrutura processos, dados e funil para ampliar captação com controle.",
+          profileValue: "Liderança e Expansão em Porto Velho / RO",
+          desc: "Voltado a gestores e sócios que buscam previsibilidade comercial em Porto Velho, Ariquemes e região, garantindo que a operação sustente o volume quando o tráfego pago for acelerado.",
+          plan: "Mapeamento de funil e origem -> Padronização de conversão -> Escala de tráfego pago -> WhatsApp"
         },
         {
           id: "servicos-tecnicos-saude",
-          badge: "ENQUADRAMENTO 04 // SERVICOS TECNICOS, SAUDE E JURIDICO",
-          tag: "Qualificacao de Perfil",
-          title: "Servicos Tecnicos, Saude e Juridico",
+          badge: "ENQUADRAMENTO 04 // SERVIÇOS TÉCNICOS, SAÚDE E JURÍDICO",
+          tag: "Qualificação de Perfil",
+          title: "Serviços Técnicos, Saúde e Jurídico",
           shortDesc: "Filtra fit real antes da agenda e protege o tempo da equipe.",
-          profileValue: "Servicos Tecnicos, Saude e Juridico",
-          desc: "Estrutura a apresentacao e a triagem para escritorios, clinicas e operacoes tecnicas em Rondonia que nao podem perder tempo com contatos fora do perfil ou sem urgencia real.",
+          profileValue: "Serviços Técnicos, Saúde e Jurídico",
+          desc: "Estrutura a apresentação e a triagem para escritórios, clínicas e operações técnicas em Rondônia que não podem perder tempo com contatos fora do perfil ou sem urgência real.",
           plan: "Clareza de posicionamento -> Filtro de fit -> Rastreio por origem/campanha -> WhatsApp"
         },
         {
@@ -898,18 +946,18 @@
           title: "Bio do Instagram e Redes para Funil",
           shortDesc: "Transforma cliques de perfil e campanhas em conversa rastreada.",
           profileValue: "Bio do Instagram e Redes para Funil",
-          desc: "Captura parametros vindos de links do Instagram (inclusive redirecionadores e UTMs como spa_executivos_solo e bio_perfil) e conecta cada clique a uma jornada estruturada.",
+          desc: "Captura parâmetros vindos de links do Instagram (inclusive redirecionadores e UTMs como spa_executivos_solo e bio_perfil) e conecta cada clique a uma jornada estruturada.",
           plan: "Captura de UTM / redirecionador -> Leitura de perfil -> Disparo rastreado no WhatsApp"
         },
         {
           id: "pre-trafego-pago",
-          badge: "ENQUADRAMENTO 06 // PRE-TRAFEGO PAGO E VALIDACAO",
+          badge: "ENQUADRAMENTO 06 // PRÉ-TRÁFEGO PAGO E VALIDAÇÃO",
           tag: "Base Pronta para Escalar",
-          title: "Pre-Trafego Pago e Validacao de Rota",
-          shortDesc: "Valida estrutura, oferta e rastreio antes de aumentar investimento em midia.",
-          profileValue: "Pre-Trafego Pago e Validacao de Rota",
-          desc: "Sem trafego pago nao se escala, mas investir mais pesado sem base e sem rastreamento distorce os numeros. Deixa a casa pronta para medir origem, custo e retorno com clareza.",
-          plan: "Validacao de destino e CTA -> Instrumentacao de origem -> Aceleracao de trafego pago"
+          title: "Pré-Tráfego Pago e Validação de Rota",
+          shortDesc: "Valida estrutura, oferta e rastreio antes de aumentar investimento em mídia.",
+          profileValue: "Pré-Tráfego Pago e Validação de Rota",
+          desc: "Sem tráfego pago não se escala, mas investir mais pesado sem base e sem rastreamento distorce os números. Deixa a casa pronta para medir origem, custo e retorno com clareza.",
+          plan: "Validação de destino e CTA -> Instrumentação de origem -> Aceleração de tráfego pago"
         }
       ];
 
@@ -922,8 +970,8 @@
         return code;
       }
 
-      // Extrai parametros da URL atual e, caso venha de link do Instagram (l.instagram.com/?u=...),
-      // tambem inspeciona a URL interna em `u` para nao perder nenhuma UTM ou click ID.
+      // Extrai parâmetros da URL atual e, caso venha de link do Instagram (l.instagram.com/?u=...),
+      // também lê os parâmetros internos da URL de destino em `u`.
       function extractAllParams() {
         const collected = {};
         try {
@@ -949,7 +997,6 @@
         return collected;
       }
 
-      // Detecta redirecionador de entrada (ex.: l.instagram.com) e dominio final (ex.: synapticaexecutivos.vercel.app)
       function inspectReferrerAndDestination(rawReferrer, overrideRef) {
         const sourceRef = (overrideRef || rawReferrer || "").trim();
         let redirector = "nenhum";
@@ -1005,7 +1052,6 @@
         };
       }
 
-      // Classifica automaticamente o canal da visita
       function classifyChannel(params, refInfo) {
         const medium = (params.utm_medium || "").toLowerCase();
         const source = (params.utm_source || "").toLowerCase();
@@ -1016,10 +1062,10 @@
         const isPaidMedium = /(cpc|ppc|paid|pago|midia_paga|ads|sponsored|cpm)/.test(medium);
 
         if (hasClickId || isPaidMedium) {
-          return "Trafego Pago";
+          return "Tráfego Pago";
         }
         if (params.ref) {
-          return "Indicacao / Parceiro";
+          return "Indicação / Parceiro";
         }
 
         const combined = `${source} ${medium} ${refHost} ${redirector}`;
@@ -1027,7 +1073,7 @@
           return "Rede Social";
         }
         if (/(google|bing|yahoo|duckduckgo|search)/.test(combined)) {
-          return "Busca Organica";
+          return "Busca Orgânica";
         }
 
         const ownHost = (window.location.hostname || "synapticaexecutivos.vercel.app").replace(/^www\./, "");
@@ -1111,12 +1157,14 @@
           params: mergedParams,
           selectedProfileId: (!forceNew && saved && saved.selectedProfileId) ? saved.selectedProfileId : PROFILES[0].id,
           activeSector: (!forceNew && saved && saved.activeSector && SECTOR_DETAILS[saved.activeSector]) ? saved.activeSector : "visao-geral",
+          showAllSectors: Boolean(!forceNew && saved && saved.showAllSectors),
+          spotlightVisible: (forceNew || !saved || typeof saved.spotlightVisible !== "boolean") ? true : saved.spotlightVisible,
           events: (!forceNew && Array.isArray(saved && saved.events)) ? saved.events : []
         };
 
         pushEvent(
           sessionState,
-          forceNew ? "nova_sessao_iniciada" : "sessao_carregada",
+          forceNew ? "nova_sessão_iniciada" : "sessão_carregada",
           `${sessionState.channel} | ${sessionState.originSummary}`
         );
         persistAll(sessionState);
@@ -1139,18 +1187,18 @@
         const p = st.params || {};
 
         const lines = [
-          "Ola! Vim pela Synaptica Executivos (synapticaexecutivos.vercel.app em Porto Velho, Rondonia).",
-          `Codigo da Sessao: ${st.code}`,
+          "Olá! Vim pela Synaptica Executivos (synapticaexecutivos.vercel.app em Porto Velho, Ariquemes e Rondônia).",
+          `Código da Sessão: ${st.code}`,
           `Setor Aberto: ${st.activeSector || "visao-geral"}`,
           `Perfil e Enquadramento: ${activeProfile}`,
           `Canal Detectado: ${st.channel}`,
           `Origem e UTMs: ${st.originSummary}`,
           `Referrer de Entrada: ${st.refInfo.raw}`,
           `Redirecionador: ${st.refInfo.redirector}`,
-          `Dominio Destino: ${st.refInfo.finalHost}`,
+          `Domínio Destino: ${st.refInfo.finalHost}`,
           `URL de Entrada: ${st.landingUrl}`,
-          `Acao: ${actionLabel || "contato_whatsapp"}`,
-          "Hashtags: #PortoVelho #Rondonia #TrafegoPago #Synaptica"
+          `Ação: ${actionLabel || "contato_whatsapp"}`,
+          "Hashtags: #PortoVelho #Ariquemes #Rondonia #TrafegoPago #Synaptica"
         ];
 
         const extraParams = PARAM_KEYS
@@ -1158,7 +1206,7 @@
           .map((key) => `${key}=${p[key]}`);
 
         if (extraParams.length > 0) {
-          lines.push(`Parametros Capturados: ${extraParams.join(" | ")}`);
+          lines.push(`Parâmetros Capturados: ${extraParams.join(" | ")}`);
         }
 
         return lines.join("\n");
@@ -1169,16 +1217,89 @@
         return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
       }
 
+      // Rolagem segura com fallbacks para window.scrollTo, documentElement.scrollTop e body.scrollTop
+      function safeScrollToElement(targetEl) {
+        if (!targetEl) return;
+        const headerEl = document.getElementById("barra-topo");
+        const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 80;
+
+        const rect = targetEl.getBoundingClientRect();
+        const currentDocTop =
+          window.scrollY ||
+          window.pageYOffset ||
+          document.documentElement.scrollTop ||
+          document.body.scrollTop ||
+          0;
+        const desiredTop = Math.max(0, rect.top + currentDocTop - headerHeight - 16);
+
+        try {
+          window.scrollTo({ top: desiredTop, behavior: "smooth" });
+        } catch (_) {
+          window.scrollTo(0, desiredTop);
+        }
+
+        // Garantia adicional em ambientes desktop/mobile/iframe que ignoram scroll suave
+        window.setTimeout(() => {
+          try {
+            const afterRect = targetEl.getBoundingClientRect();
+            if (Math.abs(afterRect.top - (headerHeight + 16)) > 28) {
+              const nowTop =
+                window.scrollY ||
+                window.pageYOffset ||
+                document.documentElement.scrollTop ||
+                document.body.scrollTop ||
+                0;
+              const nextTop = Math.max(0, nowTop + afterRect.top - headerHeight - 16);
+              window.scrollTo(0, nextTop);
+              document.documentElement.scrollTop = nextTop;
+              document.body.scrollTop = nextTop;
+            }
+          } catch (_) {}
+        }, 120);
+      }
+
       let state = initSession(false);
 
-      // Abre imediatamente o setor escolhido no palco principal sem exigir rolagem de pagina
-      function activateSector(sectorKey, openInDrawer) {
+      function renderSpotlight() {
+        const spotlightSection = document.getElementById("painel-setor-aberto");
+        if (!spotlightSection) return;
+
+        if (!state.spotlightVisible) {
+          spotlightSection.classList.add("hidden");
+          return;
+        }
+
+        spotlightSection.classList.remove("hidden");
+        const key = SECTOR_DETAILS[state.activeSector] ? state.activeSector : "visao-geral";
+        const info = SECTOR_DETAILS[key];
+
+        document.getElementById("spotlight-badge").textContent = info.badge;
+        document.getElementById("spotlight-title").textContent = info.title;
+        document.getElementById("spotlight-diagnosis").textContent = info.diagnosis;
+        document.getElementById("spotlight-route").textContent = info.route;
+        document.getElementById("spotlight-benefit").textContent = info.benefit;
+        document.getElementById("spotlight-status").textContent =
+          `Sessão ${state.code} • Canal: ${state.channel}`;
+
+        const spotWa = document.getElementById("spotlight-wa-btn");
+        if (spotWa) {
+          spotWa.setAttribute("data-wa-action", `setor_${key}`);
+          spotWa.textContent = `Chamar no WhatsApp sobre ${info.title.split(".")[0]} →`;
+        }
+      }
+
+      function applySectorView(sectorKey, options) {
+        const opts = options || {};
         const normalizedKey = SECTOR_DETAILS[sectorKey] ? sectorKey : "visao-geral";
         state.activeSector = normalizedKey;
+        state.spotlightVisible = true;
+        if (typeof opts.showAll === "boolean") {
+          state.showAllSectors = opts.showAll;
+        }
 
         document.querySelectorAll(".sector-panel").forEach((panel) => {
           const panelKey = panel.getAttribute("data-sector-panel");
-          if (panelKey === normalizedKey) {
+          if (state.showAllSectors || panelKey === normalizedKey) {
             panel.classList.remove("hidden");
           } else {
             panel.classList.add("hidden");
@@ -1186,108 +1307,28 @@
         });
 
         document.querySelectorAll(".sector-tab").forEach((tab) => {
-          const isCurrent = tab.getAttribute("data-sector-tab") === normalizedKey;
+          const isCurrent = !state.showAllSectors && tab.getAttribute("data-sector-tab") === normalizedKey;
           tab.className = isCurrent
             ? "sector-tab rounded-xl border border-sky-400 bg-sky-400/20 px-3 py-1.5 font-semibold text-white transition"
             : "sector-tab rounded-xl border border-white/15 bg-[#121928] px-3 py-1.5 font-semibold text-slate-200 transition hover:border-sky-400/50";
         });
 
         document.querySelectorAll(".sector-card").forEach((card) => {
-          const isCurrent = card.getAttribute("data-sector-card") === normalizedKey;
+          const isCurrent = !state.showAllSectors && card.getAttribute("data-sector-card") === normalizedKey;
           card.className = isCurrent
             ? "sector-card rounded-xl border border-sky-400 bg-[#17243c] p-3.5 text-left transition"
             : "sector-card rounded-xl border border-white/10 bg-[#121928] p-3.5 text-left transition hover:border-sky-400/50";
         });
 
-        if (openInDrawer) {
-          openSectorDrawer(normalizedKey);
+        renderSpotlight();
+
+        if (opts.scroll) {
+          const targetSection =
+            document.querySelector(`[data-sector-panel="${normalizedKey}"]`) ||
+            document.getElementById("painel-setor-aberto");
+          safeScrollToElement(targetSection);
         }
       }
-
-      // Exibe o setor escolhido em uma janela modal/gaveta sobreposta imediata
-      function openSectorDrawer(sectorKey) {
-        const normalizedKey = SECTOR_DETAILS[sectorKey] ? sectorKey : (state.activeSector || "visao-geral");
-        const info = SECTOR_DETAILS[normalizedKey];
-        const overlay = document.getElementById("sector-drawer-overlay");
-        if (!overlay || !info) return;
-
-        document.getElementById("drawer-sector-badge").textContent = info.badge;
-        document.getElementById("drawer-sector-title").textContent = info.title;
-        document.getElementById("drawer-sector-summary").textContent = info.summary;
-        document.getElementById("drawer-origin-info").textContent =
-          `${state.code} | ${state.channel} | ${state.originSummary}`;
-
-        const cardsEl = document.getElementById("drawer-sector-cards");
-        cardsEl.innerHTML = info.highlights
-          .map(
-            (item) => `
-              <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-4">
-                <strong class="block text-sm font-bold text-sky-300">${item.head}</strong>
-                <p class="mt-1 text-xs leading-relaxed text-slate-300">${item.body}</p>
-              </div>
-            `
-          )
-          .join("");
-
-        const drawerWa = document.getElementById("drawer-wa-cta");
-        drawerWa.setAttribute("href", buildWhatsAppHref(state, getActiveProfile(state).profileValue, `gaveta_${normalizedKey}`));
-        drawerWa.setAttribute("target", "_blank");
-        drawerWa.setAttribute("rel", "noopener noreferrer");
-
-        overlay.classList.remove("hidden");
-        overlay.classList.add("flex");
-        overlay.setAttribute("aria-hidden", "false");
-      }
-
-      function closeSectorDrawer() {
-        const overlay = document.getElementById("sector-drawer-overlay");
-        if (!overlay) return;
-        overlay.classList.add("hidden");
-        overlay.classList.remove("flex");
-        overlay.setAttribute("aria-hidden", "true");
-      }
-
-      // Intercepta cliques em botoes/abas com [data-open-sector] para abrir o setor na hora
-      document.addEventListener("click", (event) => {
-        const sectorTrigger = event.target.closest ? event.target.closest("[data-open-sector]") : null;
-        if (!sectorTrigger) return;
-
-        event.preventDefault();
-        const targetSector = sectorTrigger.getAttribute("data-open-sector");
-        const shouldOpenDrawer = sectorTrigger.getAttribute("data-open-drawer-too") === "true";
-        const eventName = sectorTrigger.getAttribute("data-track-event") || "abrir_setor";
-
-        activateSector(targetSector, shouldOpenDrawer);
-        pushEvent(state, eventName, `setor=${targetSector} | ${state.channel}`);
-        persistAll(state);
-        renderInterface();
-      });
-
-      document.querySelectorAll("[data-open-drawer]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-open-drawer") || state.activeSector;
-          activateSector(key, true);
-          pushEvent(state, "abrir_gaveta_setor", `setor=${key}`);
-          persistAll(state);
-          renderInterface();
-        });
-      });
-
-      document.getElementById("btn-open-drawer-current").addEventListener("click", () => {
-        openSectorDrawer(state.activeSector);
-        pushEvent(state, "abrir_gaveta_atual", `setor=${state.activeSector}`);
-        persistAll(state);
-        renderInterface();
-      });
-
-      document.getElementById("btn-close-drawer").addEventListener("click", closeSectorDrawer);
-      document.getElementById("btn-keep-in-stage").addEventListener("click", closeSectorDrawer);
-
-      document.getElementById("sector-drawer-overlay").addEventListener("click", (event) => {
-        if (event.target && event.target.id === "sector-drawer-overlay") {
-          closeSectorDrawer();
-        }
-      });
 
       function fillInputsFromState() {
         const p = state.params || {};
@@ -1315,14 +1356,14 @@
         const profile = getActiveProfile(state);
         const p = state.params || {};
 
-        // Hero ao vivo
         document.getElementById("hero-code").textContent = state.code;
         document.getElementById("hero-channel").textContent = state.channel;
         document.getElementById("hero-origin").textContent = state.originSummary;
         document.getElementById("hero-referrer").textContent =
           `${state.refInfo.referrerHost} (redirecionador: ${state.refInfo.redirector} -> ${state.refInfo.finalHost})`;
 
-        // Seletor de 6 perfis
+        renderSpotlight();
+
         const profilesGrid = document.getElementById("profiles-grid");
         profilesGrid.innerHTML = "";
         PROFILES.forEach((item) => {
@@ -1349,7 +1390,6 @@
           profilesGrid.appendChild(btn);
         });
 
-        // Detalhe do perfil selecionado
         document.getElementById("profile-badge").textContent = profile.badge;
         document.getElementById("profile-tag").textContent = profile.tag;
         document.getElementById("profile-title").textContent = profile.title;
@@ -1360,7 +1400,6 @@
         profileBtn.setAttribute("data-profile", profile.profileValue);
         profileBtn.textContent = `Chamar no WhatsApp • ${profile.title}`;
 
-        // Grade tecnica de rastreamento
         const utmSummary = [
           p.utm_source ? `utm_source=${p.utm_source}` : "",
           p.utm_medium ? `utm_medium=${p.utm_medium}` : "",
@@ -1385,14 +1424,14 @@
         ].filter(Boolean);
 
         const cards = [
-          ["Codigo da Sessao", state.code],
+          ["Código da Sessão", state.code],
           ["Canal Classificado", state.channel],
           ["UTMs Ativas", utmSummary.length ? utmSummary.join(" | ") : "sem UTMs"],
           ["Click IDs", clickIdsSummary.length ? clickIdsSummary.join(" | ") : "sem click IDs"],
           ["Referrer e Redirecionador", `${state.refInfo.referrerHost} | redir: ${state.refInfo.redirector}`],
-          ["Dominio Final e Ref / Pos", `${state.refInfo.finalHost} | ${refPosSummary.length ? refPosSummary.join(" | ") : "sem ref/pos"}`],
+          ["Domínio Final e Ref / Pos", `${state.refInfo.finalHost} | ${refPosSummary.length ? refPosSummary.join(" | ") : "sem ref/pos"}`],
           ["Perfil Ativo", profile.profileValue],
-          ["Inicio da Sessao", new Date(state.startedAt).toLocaleString("pt-BR")]
+          ["Início da Sessão", new Date(state.startedAt).toLocaleString("pt-BR")]
         ];
 
         document.getElementById("tracker-grid").innerHTML = cards
@@ -1406,7 +1445,6 @@
           )
           .join("");
 
-        // Lista de eventos
         const eventsEl = document.getElementById("events-list");
         document.getElementById("events-count").textContent = `${state.events.length} evento(s)`;
         eventsEl.innerHTML = state.events
@@ -1420,14 +1458,12 @@
           )
           .join("");
 
-        // Previa da mensagem do WhatsApp
         document.getElementById("wa-preview").textContent = buildWhatsAppText(
           state,
           profile.profileValue,
           "envio_whatsapp"
         );
 
-        // Atualiza links de WhatsApp
         document.querySelectorAll("[data-wa-action]").forEach((link) => {
           const actionName = link.getAttribute("data-wa-action");
           const specificProfile = link.getAttribute("data-profile") || profile.profileValue;
@@ -1437,25 +1473,79 @@
         });
       }
 
-      // Registra cliques em links do WhatsApp e eventos rastreados
-      document.querySelectorAll("[data-wa-action]").forEach((link) => {
-        link.addEventListener("click", () => {
-          const actionName = link.getAttribute("data-wa-action");
-          const specificProfile = link.getAttribute("data-profile") || getActiveProfile(state).profileValue;
-          link.setAttribute("href", buildWhatsAppHref(state, specificProfile, actionName));
+      // Delegação de eventos no documento para abrir setores na hora, rolar com fallback ou acionar WhatsApp
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!target || !target.closest) return;
+
+        const sectorBtn = target.closest("[data-open-sector]");
+        if (sectorBtn) {
+          event.preventDefault();
+          const chosenSector = sectorBtn.getAttribute("data-open-sector");
+          const shouldScroll = sectorBtn.getAttribute("data-scroll-to-section") === "true";
+          const evName = sectorBtn.getAttribute("data-track-event") || "abrir_setor";
+
+          applySectorView(chosenSector, { showAll: false, scroll: shouldScroll });
+          pushEvent(state, evName, `setor=${chosenSector} | ${state.channel}`);
+          persistAll(state);
+          renderInterface();
+          return;
+        }
+
+        const scrollBtn = target.closest("[data-scroll-target]");
+        if (scrollBtn) {
+          event.preventDefault();
+          const selector = scrollBtn.getAttribute("data-scroll-target");
+          const el = selector ? document.querySelector(selector) : null;
+          safeScrollToElement(el);
+          pushEvent(state, "rolar_para_secao", selector || "secao");
+          persistAll(state);
+          renderInterface();
+          return;
+        }
+
+        const waLink = target.closest("[data-wa-action]");
+        if (waLink) {
+          const actionName = waLink.getAttribute("data-wa-action");
+          const specificProfile = waLink.getAttribute("data-profile") || getActiveProfile(state).profileValue;
+          waLink.setAttribute("href", buildWhatsAppHref(state, specificProfile, actionName));
           pushEvent(state, "abrir_whatsapp", `${actionName} | ${specificProfile} | ${state.originSummary}`);
           persistAll(state);
           renderInterface();
-        });
+        }
       });
 
-      document.querySelectorAll("[data-track-event]").forEach((el) => {
-        if (el.hasAttribute("data-open-sector")) return;
-        el.addEventListener("click", () => {
-          pushEvent(state, el.getAttribute("data-track-event"), state.channel);
-          persistAll(state);
-          renderInterface();
-        });
+      document.getElementById("btn-scroll-active-sector").addEventListener("click", () => {
+        const currentPanel =
+          document.querySelector(`[data-sector-panel="${state.activeSector}"]`) ||
+          document.getElementById("painel-setor-aberto");
+        safeScrollToElement(currentPanel);
+        pushEvent(state, "rolar_setor_ativo", state.activeSector);
+        persistAll(state);
+        renderInterface();
+      });
+
+      document.getElementById("btn-show-all-sectors").addEventListener("click", () => {
+        const nextShowAll = !state.showAllSectors;
+        applySectorView(state.activeSector, { showAll: nextShowAll, scroll: false });
+        pushEvent(
+          state,
+          nextShowAll ? "expandir_todos_setores" : "focar_setor_unico",
+          `setor=${state.activeSector}`
+        );
+        persistAll(state);
+        renderInterface();
+        document.getElementById("status-msg").textContent = nextShowAll
+          ? "Todos os setores exibidos simultaneamente."
+          : `Exibindo foco do setor: ${state.activeSector}.`;
+      });
+
+      document.getElementById("btn-close-spotlight").addEventListener("click", () => {
+        state.spotlightVisible = false;
+        pushEvent(state, "fechar_destaque_setor", state.activeSector);
+        persistAll(state);
+        renderSpotlight();
+        renderInterface();
       });
 
       // Presets de origem
@@ -1510,7 +1600,7 @@
         });
       });
 
-      // Formulario manual de parametros
+      // Formulário manual de parâmetros
       document.getElementById("origin-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const nextParams = {};
@@ -1573,26 +1663,24 @@
         recomputeOrigin(state);
         pushEvent(state, "aplicar_parametros_manuais", `${state.channel} | ${state.originSummary}`);
         renderInterface();
-        document.getElementById("status-msg").textContent = "Parametros de origem atualizados na sessao.";
+        document.getElementById("status-msg").textContent = "Parâmetros de origem atualizados na sessão.";
       });
 
-      // Limpar simulacao
       document.getElementById("btn-reset-origin").addEventListener("click", () => {
         state.params = extractAllParams();
         state.customReferrer = "";
         recomputeOrigin(state);
-        pushEvent(state, "limpar_simulacao", state.channel);
+        pushEvent(state, "limpar_simulação", state.channel);
         fillInputsFromState();
         renderInterface();
-        document.getElementById("status-msg").textContent = "Simulacao limpa. Exibindo origem base da sessao.";
+        document.getElementById("status-msg").textContent = "Simulação limpa. Exibindo origem base da sessão.";
       });
 
-      // Copiar JSON de origem
       document.getElementById("btn-copy-json").addEventListener("click", () => {
         const payload = {
           brand: "Synaptica Executivos",
           ecosystem: ["Synaptica Executivos", "SPA.Divi", "M7 Equity"],
-          city: "Porto Velho, Rondonia",
+          city: "Porto Velho, Ariquemes & Rondônia",
           code: state.code,
           activeSector: state.activeSector,
           channel: state.channel,
@@ -1618,17 +1706,17 @@
             const copied = document.execCommand("copy");
             document.body.removeChild(area);
             statusEl.textContent = copied
-              ? "JSON de origem copiado para a area de transferencia."
-              : "Nao foi possivel copiar o JSON automaticamente.";
+              ? "JSON de origem copiado para a área de transferência."
+              : "Não foi possível copiar o JSON automaticamente.";
           } catch (_) {
-            statusEl.textContent = "Nao foi possivel copiar o JSON automaticamente.";
+            statusEl.textContent = "Não foi possível copiar o JSON automaticamente.";
           }
         };
 
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           navigator.clipboard.writeText(jsonText).then(
             () => {
-              statusEl.textContent = "JSON de origem copiado para a area de transferencia.";
+              statusEl.textContent = "JSON de origem copiado para a área de transferência.";
             },
             () => copyFallback(jsonText)
           );
@@ -1641,17 +1729,16 @@
         renderInterface();
       });
 
-      // Gerar nova sessao SYN-XXXX
       document.getElementById("btn-new-session").addEventListener("click", () => {
         state = initSession(true);
         fillInputsFromState();
-        activateSector(state.activeSector, false);
+        applySectorView(state.activeSector, { showAll: false, scroll: false });
         renderInterface();
-        document.getElementById("status-msg").textContent = `Nova sessao gerada: ${state.code}`;
+        document.getElementById("status-msg").textContent = `Nova sessão gerada: ${state.code}`;
       });
 
       fillInputsFromState();
-      activateSector(state.activeSector, false);
+      applySectorView(state.activeSector, { showAll: state.showAllSectors, scroll: false });
       renderInterface();
     })();
   </script>
