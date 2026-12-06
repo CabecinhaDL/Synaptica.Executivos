@@ -15,12 +15,24 @@
     }
 
     body {
-      background-color: #070a10;
+      background-color: #060608;
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at 86% 10%, rgba(16, 185, 129, 0.11), transparent 36%);
-      color: #f3f6fc;
+        radial-gradient(circle at 14% 8%, rgba(245, 196, 81, 0.16), transparent 38%),
+        radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.12), transparent 36%),
+        linear-gradient(180deg, #060608 0%, #0b0a0c 55%, #121014 100%);
+      color: #f8fafc;
       overflow-x: hidden;
+    }
+
+    .gold-white-gradient {
+      background-image: linear-gradient(95deg, #f5c451 0%, #fde68a 42%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-white-surface {
+      background-image: linear-gradient(135deg, #f5c451 0%, #e5b23c 48%, #f8fafc 100%);
     }
 
     pre,
@@ -29,29 +41,29 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
+<body class="min-h-screen antialiased selection:bg-amber-400/25 selection:text-amber-100">
   <!-- Barra superior fixa -->
-  <header class="topbar sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/90 backdrop-blur-md">
+  <header class="topbar sticky top-0 z-40 border-b border-amber-400/20 bg-[#060608]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <a href="#topo" data-scroll-target="#topo" class="inline-flex items-center gap-2 text-sm font-extrabold tracking-wide text-white">
-        <span>SYNAPTICA // EXECUTIVOS &amp; AUTÔNOMOS</span>
-        <span class="hidden rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300 sm:inline-block">
+        <span class="gold-white-gradient">SYNAPTICA // AUTÔNOMOS &amp; EXECUTIVOS</span>
+        <span class="hidden rounded-full border border-amber-300/35 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 sm:inline-block">
           RO
         </span>
       </a>
 
-      <nav aria-label="Navegação principal" class="hidden items-center gap-5 text-xs font-medium text-slate-300 md:flex lg:text-sm">
-        <a href="#setores" data-scroll-target="#setores" class="transition hover:text-white">Setores</a>
-        <a href="#aba-detalhe" data-scroll-target="#aba-detalhe" class="transition hover:text-white">Aba Ativa</a>
-        <a href="#perfis" data-scroll-target="#perfis" class="transition hover:text-white">Perfis</a>
-        <a href="#origem" data-scroll-target="#origem" class="transition hover:text-white">Rastreamento</a>
+      <nav aria-label="Navegação principal" class="hidden items-center gap-5 text-xs font-medium text-zinc-300 md:flex lg:text-sm">
+        <a href="#setores" data-scroll-target="#setores" class="transition hover:text-amber-300">Setores</a>
+        <a href="#aba-detalhe" data-scroll-target="#aba-detalhe" class="transition hover:text-amber-300">Aba Ativa</a>
+        <a href="#perfis" data-scroll-target="#perfis" class="transition hover:text-amber-300">Perfis</a>
+        <a href="#origem" data-scroll-target="#origem" class="transition hover:text-amber-300">Rastreamento</a>
       </nav>
 
       <a
         id="topbar-wa-btn"
         href="#"
-        data-wa-action="topbar_executivo_autonomo"
-        class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:text-sm"
+        data-wa-action="topbar_autonomo_executivo"
+        class="gold-white-surface inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-extrabold text-zinc-950 transition hover:brightness-105 sm:text-sm"
       >
         WhatsApp (69) 98108-7781
       </a>
@@ -60,17 +72,18 @@
 
   <main id="topo" class="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 sm:py-10">
     <!-- Hero principal -->
-    <section class="space-y-6 rounded-2xl border border-white/10 bg-[#101622]/90 p-5 sm:p-8">
-      <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+    <section class="space-y-6 rounded-2xl border border-amber-400/20 bg-gradient-to-br from-[#0e0d11] via-[#121016] to-[#19161f] p-5 sm:p-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
         Porto Velho, Ariquemes &amp; Rondônia • Casa Pronta para Tráfego Pago &amp; WhatsApp
       </div>
 
       <div class="space-y-3">
-        <h1 class="max-w-4xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Estrutura para Executivos e Autônomos em Rondônia com tráfego pago e rastreamento real de origem.
+        <h1 class="max-w-4xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <span class="gold-white-gradient">Versão Autônomos e Executivos</span>
+          <span class="block text-white">em Rondônia com tráfego pago e rastreamento de origem.</span>
         </h1>
-        <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-          Sem tráfego pago não se escala, mas jogar clique em destino bagunçado desperdiça orçamento. Escolha um setor ou perfil para abrir a aba com os detalhes e o botão pronto com o nome do nicho // executivo ou autônomo enviando toda a origem para o WhatsApp <strong class="text-white">(69) 98108-7781</strong>.
+        <p class="max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+          Sem tráfego pago não se escala, mas jogar clique em destino bagunçado desperdiça orçamento. Escolha um setor ou perfil para abrir a aba com os detalhes e o botão já rotulado com o nome do nicho // executivo ou autônomo enviando toda a origem para o WhatsApp <strong class="text-amber-200">(69) 98108-7781</strong>.
         </p>
       </div>
 
@@ -78,39 +91,39 @@
         <a
           id="hero-wa-btn"
           href="#"
-          data-wa-action="hero_executivo_autonomo"
-          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+          data-wa-action="hero_autonomo_executivo"
+          class="gold-white-surface inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-extrabold text-zinc-950 transition hover:brightness-105"
         >
           Chamar no WhatsApp →
         </a>
         <button
           type="button"
-          data-open-sector="executivos-solo"
+          data-open-sector="autonomos-solo"
           data-force-scroll="true"
           data-scroll-target="#aba-detalhe"
-          class="inline-flex items-center justify-center rounded-xl border border-sky-400/40 bg-sky-400/15 px-5 py-3 text-sm font-bold text-sky-200 transition hover:bg-sky-400/25"
+          class="inline-flex items-center justify-center rounded-xl border border-amber-300/35 bg-white/5 px-5 py-3 text-sm font-bold text-amber-200 transition hover:border-amber-300/60 hover:bg-white/10"
         >
-          Abrir Aba Executivo ou Autônomo
+          Abrir Aba Autônomo ou Executivo
         </button>
       </div>
 
       <!-- Faixa de rastreamento ao vivo -->
-      <div class="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#0b0f18] p-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Código da Sessão</span>
-          <strong id="hero-code" class="mt-1 block font-mono text-sm font-bold text-sky-300">SYN-0000</strong>
+      <div class="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#08080b] p-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-amber-400/15 bg-[#121116] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Código da Sessão</span>
+          <strong id="hero-code" class="mt-1 block font-mono text-sm font-bold text-amber-300">SYN-0000</strong>
         </div>
-        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Canal Classificado</span>
-          <strong id="hero-channel" class="mt-1 block text-sm font-bold text-emerald-300">Acesso Direto</strong>
+        <div class="rounded-xl border border-amber-400/15 bg-[#121116] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Canal Classificado</span>
+          <strong id="hero-channel" class="mt-1 block text-sm font-bold text-amber-100">Acesso Direto</strong>
         </div>
-        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Origem &amp; UTMs</span>
+        <div class="rounded-xl border border-amber-400/15 bg-[#121116] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Origem &amp; UTMs</span>
           <strong id="hero-origin" class="mt-1 block break-words font-mono text-xs font-semibold text-white">direto</strong>
         </div>
-        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
-          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Referrer</span>
-          <strong id="hero-referrer" class="mt-1 block break-words font-mono text-xs font-semibold text-slate-200">sem referrer</strong>
+        <div class="rounded-xl border border-amber-400/15 bg-[#121116] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Referrer</span>
+          <strong id="hero-referrer" class="mt-1 block break-words font-mono text-xs font-semibold text-zinc-200">sem referrer</strong>
         </div>
       </div>
     </section>
@@ -118,26 +131,26 @@
     <!-- Seletor de Setores -->
     <section id="setores" class="space-y-5">
       <div class="space-y-1.5">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Frentes &amp; Nichos • Clique para Abrir na Aba</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Frentes &amp; Nichos • Clique para Abrir na Aba</span>
         <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          Setores e frentes para Executivos e Autônomos.
+          Setores e frentes para Autônomos e Executivos.
         </h2>
       </div>
 
       <div id="sector-tabs" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
 
       <!-- Resumo rápido do setor selecionado -->
-      <div class="space-y-4 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-6">
+      <div class="space-y-4 rounded-2xl border border-amber-400/20 bg-gradient-to-br from-[#0f0e13] to-[#17141e] p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="sector-badge" class="text-xs font-bold uppercase tracking-wider text-sky-300"></span>
-          <span id="sector-session-pill" class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs font-bold text-emerald-300"></span>
+          <span id="sector-badge" class="text-xs font-bold uppercase tracking-wider text-amber-300"></span>
+          <span id="sector-session-pill" class="rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 font-mono text-xs font-bold text-amber-200"></span>
         </div>
 
         <h3 id="sector-title" class="text-xl font-bold text-white sm:text-2xl"></h3>
-        <p id="sector-summary" class="text-sm leading-relaxed text-slate-300 sm:text-base"></p>
+        <p id="sector-summary" class="text-sm leading-relaxed text-zinc-300 sm:text-base"></p>
 
-        <div class="rounded-xl border border-white/10 bg-[#0b0f18] px-4 py-3 text-xs text-slate-200 sm:text-sm">
-          <span class="font-bold text-sky-300">Rota operacional:</span>
+        <div class="rounded-xl border border-white/10 bg-[#08080b] px-4 py-3 text-xs text-zinc-200 sm:text-sm">
+          <span class="font-bold text-amber-300">Rota operacional:</span>
           <span id="sector-route" class="ml-1"></span>
         </div>
 
@@ -146,14 +159,14 @@
             id="sector-wa-cta"
             href="#"
             data-wa-action="setor_detalhe_whatsapp"
-            class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+            class="gold-white-surface inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-extrabold text-zinc-950 transition hover:brightness-105"
           >
             Enviar Setor &amp; Origem no WhatsApp →
           </a>
           <button
             type="button"
             data-scroll-target="#frentes"
-            class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-semibold text-white transition hover:border-sky-400/50 sm:text-sm"
+            class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-semibold text-white transition hover:border-amber-300/50 sm:text-sm"
           >
             Ver Operação Atual vs. Infraestrutura ↓
           </button>
@@ -162,14 +175,14 @@
     </section>
 
     <!-- Aba / Janela Dedicada para Informações do Nicho, Executivo ou Autônomo -->
-    <section id="aba-detalhe" class="rounded-2xl border border-emerald-400/35 bg-[#0e1726] p-5 sm:p-7">
+    <section id="aba-detalhe" class="rounded-2xl border border-amber-400/35 bg-gradient-to-br from-[#100f15] via-[#14121b] to-[#1d1926] p-5 sm:p-7">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-lg border border-sky-400/35 bg-sky-400/15 px-2.5 py-1 font-mono text-xs font-bold uppercase text-sky-300">
+          <span class="rounded-lg border border-amber-300/35 bg-amber-400/15 px-2.5 py-1 font-mono text-xs font-bold uppercase text-amber-200">
             ABA ATIVA
           </span>
-          <span id="tab-panel-category" class="rounded-lg border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 text-xs font-bold uppercase text-emerald-300">
-            EXECUTIVO OU AUTÔNOMO
+          <span id="tab-panel-category" class="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-bold uppercase text-white">
+            AUTÔNOMO OU EXECUTIVO
           </span>
         </div>
 
@@ -177,14 +190,14 @@
           <button
             type="button"
             id="btn-open-popup-tab"
-            class="rounded-xl border border-sky-400/40 bg-sky-400/15 px-3.5 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-400/25"
+            class="rounded-xl border border-amber-300/40 bg-amber-400/15 px-3.5 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-400/25"
           >
             Abrir em Nova Aba do Navegador ↗
           </button>
           <button
             type="button"
             id="btn-close-tab-panel"
-            class="rounded-xl border border-white/15 bg-[#172033] px-3 py-2 text-xs font-semibold text-slate-300 transition hover:text-white"
+            class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:text-white"
           >
             Ocultar Aba
           </button>
@@ -193,40 +206,40 @@
 
       <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-3 lg:col-span-2">
-          <div id="tab-panel-badge" class="text-xs font-bold uppercase tracking-wider text-sky-300"></div>
+          <div id="tab-panel-badge" class="text-xs font-bold uppercase tracking-wider text-amber-300"></div>
           <h3 id="tab-panel-title" class="text-xl font-extrabold text-white sm:text-2xl"></h3>
-          <p id="tab-panel-desc" class="text-sm leading-relaxed text-slate-300 sm:text-base"></p>
+          <p id="tab-panel-desc" class="text-sm leading-relaxed text-zinc-300 sm:text-base"></p>
 
           <div class="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-            <div class="rounded-xl border border-amber-400/25 bg-[#141b29] p-3.5">
+            <div class="rounded-xl border border-amber-400/25 bg-[#0b0a0e] p-3.5">
               <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Onde Trava Hoje</span>
-              <p id="tab-panel-pain" class="mt-1 text-xs leading-relaxed text-slate-300"></p>
+              <p id="tab-panel-pain" class="mt-1 text-xs leading-relaxed text-zinc-300"></p>
             </div>
-            <div class="rounded-xl border border-emerald-400/25 bg-[#101e29] p-3.5">
-              <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">Rota &amp; Execução</span>
-              <p id="tab-panel-route" class="mt-1 text-xs leading-relaxed text-slate-200"></p>
+            <div class="rounded-xl border border-white/15 bg-[#0b0a0e] p-3.5">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-100">Rota &amp; Execução</span>
+              <p id="tab-panel-route" class="mt-1 text-xs leading-relaxed text-zinc-200"></p>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#090d16] p-4 sm:p-5">
+        <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#07070a] p-4 sm:p-5">
           <div class="space-y-2.5 text-xs">
-            <div class="font-bold uppercase tracking-wider text-slate-400">Resumo da Seleção</div>
-            <div class="rounded-xl border border-white/5 bg-[#111827] p-2.5">
-              <span class="text-slate-400">Nicho / Frente:</span>
+            <div class="font-bold uppercase tracking-wider text-zinc-400">Resumo da Seleção</div>
+            <div class="rounded-xl border border-white/10 bg-[#111016] p-2.5">
+              <span class="text-zinc-400">Nicho / Frente:</span>
               <strong id="tab-panel-niche" class="mt-0.5 block text-white"></strong>
             </div>
-            <div class="rounded-xl border border-white/5 bg-[#111827] p-2.5">
-              <span class="text-slate-400">Sessão &amp; Origem:</span>
-              <code id="tab-panel-origin" class="mt-0.5 block break-words text-sky-300"></code>
+            <div class="rounded-xl border border-white/10 bg-[#111016] p-2.5">
+              <span class="text-zinc-400">Sessão &amp; Origem:</span>
+              <code id="tab-panel-origin" class="mt-0.5 block break-words text-amber-300"></code>
             </div>
           </div>
 
           <a
             id="tab-panel-wa-btn"
             href="#"
-            data-wa-action="aba_nicho_executivo_autonomo"
-            class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-center text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:text-sm"
+            data-wa-action="aba_nicho_autonomo_executivo"
+            class="gold-white-surface inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-center text-xs font-extrabold text-zinc-950 transition hover:brightness-105 sm:text-sm"
           >
             Chamar no WhatsApp →
           </a>
@@ -236,27 +249,27 @@
 
     <!-- Dois cards lado a lado: Operação Atual (Onde Trava) vs. Infraestrutura Coordenada -->
     <section id="frentes" class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <article class="space-y-3 rounded-2xl border border-amber-400/25 bg-[#101622] p-6">
+      <article class="space-y-3 rounded-2xl border border-amber-400/25 bg-[#0f0e13] p-6">
         <span class="inline-block rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
           OPERAÇÃO ATUAL (ONDE TRAVA)
         </span>
         <h3 id="card-pain-title" class="text-xl font-bold text-white"></h3>
-        <p id="card-pain-text" class="text-sm leading-relaxed text-slate-300"></p>
+        <p id="card-pain-text" class="text-sm leading-relaxed text-zinc-300"></p>
       </article>
 
-      <article class="space-y-3 rounded-2xl border border-emerald-400/30 bg-[#101622] p-6">
-        <span class="inline-block rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
+      <article class="space-y-3 rounded-2xl border border-white/20 bg-gradient-to-br from-[#121117] to-[#1a1722] p-6">
+        <span class="inline-block rounded-lg border border-white/25 bg-white/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-100">
           INFRAESTRUTURA COORDENADA
         </span>
         <h3 id="card-infra-title" class="text-xl font-bold text-white"></h3>
-        <p id="card-infra-text" class="text-sm leading-relaxed text-slate-300"></p>
+        <p id="card-infra-text" class="text-sm leading-relaxed text-zinc-300"></p>
       </article>
     </section>
 
-    <!-- Perfis de Executivos & Autônomos -->
+    <!-- Perfis de Autônomos & Executivos -->
     <section id="perfis" class="space-y-5">
       <div class="space-y-1.5">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Perfis • Executivo ou Autônomo</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Perfis • Autônomo ou Executivo</span>
         <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           Escolha o perfil para atualizar a aba e o botão do WhatsApp.
         </h2>
@@ -264,34 +277,34 @@
 
       <div id="profiles-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
 
-      <div class="space-y-4 rounded-2xl border border-sky-400/35 bg-[#121a2b] p-5 sm:p-6">
+      <div class="space-y-4 rounded-2xl border border-amber-400/30 bg-gradient-to-br from-[#111016] to-[#191622] p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="profile-badge" class="text-xs font-bold uppercase tracking-wider text-sky-300"></span>
-          <span id="profile-tag" class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300"></span>
+          <span id="profile-badge" class="text-xs font-bold uppercase tracking-wider text-amber-300"></span>
+          <span id="profile-tag" class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-amber-100"></span>
         </div>
         <h3 id="profile-title" class="text-xl font-bold text-white"></h3>
-        <p id="profile-desc" class="text-sm leading-relaxed text-slate-300 sm:text-base"></p>
-        <div class="rounded-xl border border-white/10 bg-[#0b0f18] px-4 py-3 text-xs text-slate-200 sm:text-sm">
-          <span class="font-bold text-sky-300">Plano de aplicação:</span>
+        <p id="profile-desc" class="text-sm leading-relaxed text-zinc-300 sm:text-base"></p>
+        <div class="rounded-xl border border-white/10 bg-[#08080b] px-4 py-3 text-xs text-zinc-200 sm:text-sm">
+          <span class="font-bold text-amber-300">Plano de aplicação:</span>
           <span id="profile-plan" class="ml-1"></span>
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
             id="profile-wa-btn"
             href="#"
-            data-wa-action="perfil_executivo_autonomo"
-            class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+            data-wa-action="perfil_autonomo_executivo"
+            class="gold-white-surface inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-extrabold text-zinc-950 transition hover:brightness-105"
           >
-            WhatsApp // Executivo ou Autônomo →
+            WhatsApp // Autônomo ou Executivo →
           </a>
         </div>
       </div>
     </section>
 
     <!-- Rastreamento de Origem e Envio no WhatsApp -->
-    <section id="origem" class="space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
+    <section id="origem" class="space-y-6 rounded-2xl border border-amber-400/20 bg-[#0f0e13] p-5 sm:p-8">
       <div class="space-y-1.5">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rastreamento Ativo • Sessão, UTMs, Click IDs &amp; Referrer</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Rastreamento Ativo • Sessão, UTMs, Click IDs &amp; Referrer</span>
         <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           Dados capturados da origem para envio direto no WhatsApp.
         </h2>
@@ -300,10 +313,10 @@
       <div id="tracker-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
 
       <div class="space-y-2">
-        <span class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+        <span class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
           Prévia Completa da Mensagem no WhatsApp
         </span>
-        <pre id="wa-preview" class="overflow-x-auto rounded-2xl border border-dashed border-white/20 bg-[#07090e] p-4 text-xs leading-relaxed text-sky-100"></pre>
+        <pre id="wa-preview" class="overflow-x-auto rounded-2xl border border-dashed border-amber-300/25 bg-[#060609] p-4 text-xs leading-relaxed text-amber-100"></pre>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -311,7 +324,7 @@
           id="origin-wa-btn"
           href="#"
           data-wa-action="enviar_origem_whatsapp"
-          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+          class="gold-white-surface inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-extrabold text-zinc-950 transition hover:brightness-105"
         >
           Enviar Origem no WhatsApp (69) 98108-7781 →
         </a>
@@ -319,7 +332,7 @@
         <button
           type="button"
           id="btn-copy-json"
-          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-sky-400/50 sm:text-sm"
+          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-bold text-white transition hover:border-amber-300/50 sm:text-sm"
         >
           Copiar JSON da Origem
         </button>
@@ -327,27 +340,27 @@
         <button
           type="button"
           id="btn-reset-session"
-          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-amber-400/50 sm:text-sm"
+          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-bold text-white transition hover:border-amber-300/50 sm:text-sm"
         >
           Nova Sessão SYN
         </button>
 
-        <span id="copy-status" role="status" aria-live="polite" class="text-xs font-semibold text-emerald-400"></span>
+        <span id="copy-status" role="status" aria-live="polite" class="text-xs font-semibold text-amber-300"></span>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/10 bg-[#070a10] py-7 text-xs text-slate-400 sm:text-sm">
+  <footer class="border-t border-amber-400/15 bg-[#060608] py-7 text-xs text-zinc-400 sm:text-sm">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
       <div>
-        <strong class="text-white">Synaptica Executivos &amp; Autônomos</strong> · Porto Velho, Ariquemes &amp; Rondônia
+        <strong class="gold-white-gradient">Synaptica Autônomos &amp; Executivos</strong> · Porto Velho, Ariquemes &amp; Rondônia
       </div>
       <div class="flex items-center gap-3">
         <a
           id="footer-wa-btn"
           href="#"
-          data-wa-action="footer_executivo_autonomo"
-          class="rounded-xl border border-white/15 bg-[#121928] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/50"
+          data-wa-action="footer_autonomo_executivo"
+          class="rounded-xl border border-amber-300/30 bg-[#121117] px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:border-amber-300/60"
         >
           WhatsApp (69) 98108-7781
         </a>
@@ -359,7 +372,7 @@
   <script>
     (function () {
       const WHATSAPP_NUMBER = "5569981087781";
-      const STORAGE_KEY = "synaptica_executivos_autonomos_v1";
+      const STORAGE_KEY = "synaptica_autonomos_executivos_gold_v1";
       const DEFAULT_LANDING_URL = "https://synapticaexecutivos.vercel.app/";
 
       const PARAM_KEYS = [
@@ -369,33 +382,33 @@
       ];
 
       const SECTORS = {
-        "executivos-solo": {
-          tabLabel: "Alta Clareza",
-          tabHint: "Executivo e Especialista Solo",
-          badge: "SETOR 01 // EXECUTIVO & ESPECIALISTA SOLO",
-          title: "Posicionamento direto para executivos e especialistas autônomos.",
+        "autonomos-solo": {
+          tabLabel: "Autônomo & Especialista",
+          tabHint: "Atendimento Direto & Autoridade",
+          badge: "SETOR 01 // AUTÔNOMO & ESPECIALISTA",
+          title: "Estrutura direta para autônomos e especialistas em Rondônia.",
           summary:
-            "Organiza a proposta individual e o destino do tráfego pago para executivos, consultores e especialistas autônomos em Porto Velho, Ariquemes e Rondônia converterem no WhatsApp.",
-          route: "Tráfego Pago / Bio -> Página do Especialista -> Triagem Direta -> WhatsApp (69) 98108-7781",
+            "Organiza a proposta individual e o destino do tráfego pago para profissionais autônomos e especialistas em Porto Velho, Ariquemes e Rondônia converterem no WhatsApp.",
+          route: "Tráfego Pago / Bio -> Página do Autônomo -> Triagem Direta -> WhatsApp (69) 98108-7781",
           painTitle: "Lead sem critério e conversa dispersa no WhatsApp",
           painText:
-            "Sem tráfego pago não se escala, mas sem estrutura o especialista perde tempo respondendo curiosos fora do perfil e sem saber de qual anúncio ou link veio o contato.",
+            "Sem tráfego pago não se escala, mas sem estrutura o autônomo perde tempo respondendo curiosos fora do perfil e sem saber de qual anúncio ou link veio o contato.",
           infraTitle: "Casa organizada para tráfego pago e decisão rápida",
           infraText:
-            "Destino claro, foco em executivos e autônomos de Rondônia, leitura da origem da visita e chamada direta para o WhatsApp com o contexto completo."
+            "Destino claro, foco em autônomos e executivos de Rondônia, leitura da origem da visita e chamada direta para o WhatsApp com o contexto completo."
         },
-        "autonomo-resposta": {
-          tabLabel: "Resposta Rápida",
-          tabHint: "Autônomo de Atendimento Direto",
-          badge: "SETOR 02 // AUTÔNOMO DE ATENDIMENTO DIRETO",
-          title: "Giro de atendimento e orçamento para autônomos em Rondônia.",
+        "executivos-lideranca": {
+          tabLabel: "Executivo & Consultor",
+          tabHint: "Posicionamento & Decisão",
+          badge: "SETOR 02 // EXECUTIVO & CONSULTOR",
+          title: "Posicionamento executivo para consultores, gestores e mesas.",
           summary:
-            "Feito para profissionais autônomos que precisam de resposta ágil, clareza na oferta e rastreamento de onde cada pedido de orçamento surgiu.",
-          route: "Anúncio Local / Indicação -> Oferta Objetiva -> Origem Rastreada -> WhatsApp (69) 98108-7781",
-          painTitle: "Demora na resposta e perda de orçamento no dia a dia",
+            "Feito para executivos, diretores e consultores que precisam de clareza de tese, filtragem de contatos e rastreamento de onde cada oportunidade surgiu.",
+          route: "Campanha / Indicação -> Tese Executiva -> Origem Rastreada -> WhatsApp (69) 98108-7781",
+          painTitle: "Demora na qualificação e perda de timing comercial",
           painText:
-            "Quando o autônomo depende apenas de mensagens soltas sem página de apoio, o cliente esfria ou fecha com quem responde primeiro com mais clareza.",
-          infraTitle: "Rota objetiva do clique até o fechamento",
+            "Quando o executivo depende apenas de mensagens soltas sem destino estruturado, contatos qualificados esfriam ou chegam sem contexto de origem.",
+          infraTitle: "Rota objetiva do clique até a conversa executiva",
           infraText:
             "Página enxuta para tráfego pago e indicações, com identificação automática de canal, UTMs e código de sessão no primeiro contato."
         },
@@ -433,17 +446,8 @@
 
       const PROFILES = [
         {
-          id: "executivo-solo",
-          badge: "PERFIL 01 // EXECUTIVO",
-          tag: "Executivo",
-          title: "Executivo & Consultor Solo",
-          profileValue: "Executivo & Consultor Solo",
-          desc: "Para executivos, diretores e consultores que precisam de autoridade clara, filtragem de demandas e rota direta para tráfego pago e WhatsApp.",
-          plan: "Posicionar oferta executiva -> Rastrear origem do clique -> Direcionar ao WhatsApp (69) 98108-7781."
-        },
-        {
           id: "autonomo-especialista",
-          badge: "PERFIL 02 // AUTÔNOMO",
+          badge: "PERFIL 01 // AUTÔNOMO",
           tag: "Autônomo",
           title: "Autônomo & Especialista Local",
           profileValue: "Autônomo & Especialista Local",
@@ -451,12 +455,21 @@
           plan: "Estruturar página direta -> Capturar UTMs e referrer -> Chamar no WhatsApp (69) 98108-7781."
         },
         {
+          id: "executivo-solo",
+          badge: "PERFIL 02 // EXECUTIVO",
+          tag: "Executivo",
+          title: "Executivo & Consultor Solo",
+          profileValue: "Executivo & Consultor Solo",
+          desc: "Para executivos, diretores e consultores que precisam de autoridade clara, filtragem de demandas e rota direta para tráfego pago e WhatsApp.",
+          plan: "Posicionar oferta executiva -> Rastrear origem do clique -> Direcionar ao WhatsApp (69) 98108-7781."
+        },
+        {
           id: "operacao-regional",
-          badge: "PERFIL 03 // EXECUTIVO OU AUTÔNOMO",
-          tag: "Executivo ou Autônomo",
+          badge: "PERFIL 03 // AUTÔNOMO OU EXECUTIVO",
+          tag: "Autônomo ou Executivo",
           title: "Operação Regional em Rondônia",
           profileValue: "Operação Regional em Rondônia",
-          desc: "Para executivos e autônomos que atendem em Rondônia e precisam de casa pronta para receber tráfego pago com clareza e rastreamento.",
+          desc: "Para autônomos e executivos que atendem em Rondônia e precisam de casa pronta para receber tráfego pago com clareza e rastreamento.",
           plan: "Alinhar oferta ao público de RO -> Ativar rastreamento completo -> Escalar via WhatsApp."
         }
       ];
@@ -619,10 +632,10 @@
           originSummary,
           activeSector: (!forceNew && prev && prev.activeSector && SECTORS[prev.activeSector])
             ? prev.activeSector
-            : "executivos-solo",
+            : "autonomos-solo",
           activeProfileId: (!forceNew && prev && prev.activeProfileId)
             ? prev.activeProfileId
-            : "executivo-solo",
+            : "autonomo-especialista",
           activeTabMode: (!forceNew && prev && prev.activeTabMode)
             ? prev.activeTabMode
             : "sector",
@@ -646,11 +659,11 @@
         const titleLower = (prof.title || "").toLowerCase();
         if (titleLower.includes("autônomo") && !titleLower.includes("executivo")) return "AUTÔNOMO";
         if (titleLower.includes("executivo") && !titleLower.includes("autônomo")) return "EXECUTIVO";
-        return "EXECUTIVO OU AUTÔNOMO";
+        return "AUTÔNOMO OU EXECUTIVO";
       }
 
       function getActiveTabContext(st) {
-        const sec = SECTORS[st.activeSector] || SECTORS["executivos-solo"];
+        const sec = SECTORS[st.activeSector] || SECTORS["autonomos-solo"];
         const prof = getActiveProfile(st);
         const roleLabel = getRoleLabel(prof);
 
@@ -682,7 +695,7 @@
       }
 
       function buildWhatsAppMessage(st, actionName) {
-        const sec = SECTORS[st.activeSector] || SECTORS["executivos-solo"];
+        const sec = SECTORS[st.activeSector] || SECTORS["autonomos-solo"];
         const prof = getActiveProfile(st);
         const p = st.params || {};
         const refRaw = (st.refInfo && st.refInfo.raw) || "sem referrer";
@@ -695,7 +708,7 @@
         const captured = PARAM_KEYS.filter((k) => p[k]).map((k) => `${k}=${p[k]}`);
 
         return [
-          "Olá! Vim pela Synaptica Executivos & Autônomos (Porto Velho, Ariquemes & Rondônia — casa pronta para tráfego pago e WhatsApp).",
+          "Olá! Vim pela Synaptica Autônomos & Executivos (Porto Velho, Ariquemes & Rondônia — casa pronta para tráfego pago e WhatsApp).",
           `Código da Sessão: ${st.code}`,
           `Setor Aberto: ${st.activeSector} — ${sec.tabLabel}`,
           `Perfil Escolhido: ${prof.profileValue}`,
@@ -751,25 +764,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtmlText(ctx.category)} — Synaptica Executivos &amp; Autônomos</title>
+  <title>${escapeHtmlText(ctx.category)} — Synaptica Autônomos &amp; Executivos</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen bg-[#070a10] p-6 text-slate-100">
-  <div class="mx-auto max-w-3xl space-y-5 rounded-2xl border border-sky-400/35 bg-[#101827] p-6">
-    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase text-sky-300">
+<body class="min-h-screen bg-[#060608] p-6 text-zinc-100">
+  <div class="mx-auto max-w-3xl space-y-5 rounded-2xl border border-amber-300/35 bg-[#121017] p-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase text-amber-300">
       <span>${escapeHtmlText(ctx.category)}</span>
-      <span class="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-emerald-300">${escapeHtmlText(st.code)}</span>
+      <span class="rounded-full bg-amber-400/15 px-3 py-1 font-mono text-amber-200">${escapeHtmlText(st.code)}</span>
     </div>
     <h1 class="text-2xl font-extrabold text-white">${escapeHtmlText(ctx.title)}</h1>
-    <p class="text-sm leading-relaxed text-slate-300">${escapeHtmlText(ctx.desc)}</p>
-    <div class="rounded-xl border border-white/10 bg-[#090d16] p-4 text-xs text-slate-200">
-      <div class="font-bold text-sky-300">Rota / Plano:</div>
+    <p class="text-sm leading-relaxed text-zinc-300">${escapeHtmlText(ctx.desc)}</p>
+    <div class="rounded-xl border border-white/10 bg-[#08080b] p-4 text-xs text-zinc-200">
+      <div class="font-bold text-amber-300">Rota / Plano:</div>
       <div class="mt-1">${escapeHtmlText(ctx.route)}</div>
     </div>
-    <div class="rounded-xl border border-white/10 bg-[#090d16] p-4 font-mono text-xs text-emerald-300">
+    <div class="rounded-xl border border-white/10 bg-[#08080b] p-4 font-mono text-xs text-amber-200">
       Origem: ${escapeHtmlText(st.originSummary)} | Canal: ${escapeHtmlText(st.channel)}
     </div>
-    <a href="${escapeHtmlText(waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400">
+    <a href="${escapeHtmlText(waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-amber-400 to-white px-5 py-3 text-sm font-extrabold text-zinc-950">
       ${escapeHtmlText(ctx.buttonLabel)}
     </a>
   </div>
@@ -792,7 +805,7 @@
       let state = loadState(false);
 
       function render() {
-        const sec = SECTORS[state.activeSector] || SECTORS["executivos-solo"];
+        const sec = SECTORS[state.activeSector] || SECTORS["autonomos-solo"];
         const prof = getActiveProfile(state);
         const roleLabel = getRoleLabel(prof);
         const tabCtx = getActiveTabContext(state);
@@ -812,11 +825,11 @@
           btn.type = "button";
           btn.setAttribute("data-open-sector", key);
           btn.className = isSelected
-            ? "rounded-2xl border border-sky-400 bg-[#17243c] p-4 text-left transition"
-            : "rounded-2xl border border-white/10 bg-[#101622] p-4 text-left transition hover:border-sky-400/45 hover:bg-[#141e30]";
+            ? "rounded-2xl border border-amber-300 bg-gradient-to-br from-[#1b1724] to-[#262030] p-4 text-left transition"
+            : "rounded-2xl border border-white/10 bg-[#0f0e13] p-4 text-left transition hover:border-amber-300/45 hover:bg-[#15131b]";
           btn.innerHTML = `
-            <div class="text-xs font-bold uppercase tracking-wider text-sky-300">${escapeHtmlText(item.tabLabel)}</div>
-            <div class="mt-1 text-xs text-slate-300">${escapeHtmlText(item.tabHint)}</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">${escapeHtmlText(item.tabLabel)}</div>
+            <div class="mt-1 text-xs text-zinc-300">${escapeHtmlText(item.tabHint)}</div>
           `;
           tabsContainer.appendChild(btn);
         });
@@ -862,10 +875,10 @@
           const pBtn = document.createElement("button");
           pBtn.type = "button";
           pBtn.className = active
-            ? "rounded-2xl border border-emerald-400 bg-[#152536] p-4 text-left transition"
-            : "rounded-2xl border border-white/10 bg-[#101622] p-4 text-left transition hover:border-sky-400/45 hover:bg-[#141e30]";
+            ? "rounded-2xl border border-amber-200 bg-gradient-to-br from-[#1d1926] to-[#292334] p-4 text-left transition"
+            : "rounded-2xl border border-white/10 bg-[#0f0e13] p-4 text-left transition hover:border-amber-300/45 hover:bg-[#15131b]";
           pBtn.innerHTML = `
-            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">${escapeHtmlText(pItem.tag)}</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">${escapeHtmlText(pItem.tag)}</div>
             <div class="mt-1 text-sm font-bold text-white">${escapeHtmlText(pItem.title)}</div>
           `;
           pBtn.addEventListener("click", () => {
@@ -920,9 +933,9 @@
         document.getElementById("tracker-grid").innerHTML = cards
           .map(
             ([label, value]) => `
-              <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-3">
-                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">${escapeHtmlText(label)}</span>
-                <code class="mt-1 block break-words text-xs text-sky-300">${escapeHtmlText(value)}</code>
+              <div class="rounded-xl border border-white/10 bg-[#08080b] p-3">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">${escapeHtmlText(label)}</span>
+                <code class="mt-1 block break-words text-xs text-amber-300">${escapeHtmlText(value)}</code>
               </div>
             `
           )
@@ -1047,3 +1060,4 @@
   </script>
 </body>
 </html>
+<!-- ... existing ... -->
