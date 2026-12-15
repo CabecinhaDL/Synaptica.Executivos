@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="google-site-verification" content="xhsSU5zTKd5OWUNaeJceHwuq9DgNn9M2KD2dTlWXsYc" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
+
   <title>SYNAPTYCA // Autônomos &amp; Executivos — Porto Velho, Ariquemes &amp; Rondônia</title>
   <meta name="description" content="Infraestrutura comercial ponta a ponta da Synaptyca para autônomos e executivos em Porto Velho, Ariquemes e Rondônia: captação subnichada, triagem por IA 24/7 no WhatsApp e casa estruturada para tráfego pago." />
   <meta name="keywords" content="Synaptyca, captação para executivos, captação para autônomos, triagem WhatsApp, tráfego pago Rondônia, Porto Velho, Ariquemes, rastreamento UTM, infraestrutura comercial" />
@@ -14,6 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Synaptyca" />
+  <meta property="og:url" content="https://synaptyca.com.br/autonomos-executivos" />
   <meta property="og:title" content="SYNAPTYCA // Autônomos &amp; Executivos — Porto Velho, Ariquemes &amp; Rondônia" />
   <meta property="og:description" content="Estruturamos a casa para captar, triar no WhatsApp e escalar com tráfego pago para autônomos, especialistas solo e executivos em Rondônia." />
   <meta name="twitter:card" content="summary_large_image" />
@@ -35,6 +41,7 @@
         "@id": "https://synaptyca.com.br/#organization",
         "name": "Synaptyca — Autônomos & Executivos",
         "alternateName": "Synaptyca",
+        "url": "https://synaptyca.com.br/autonomos-executivos",
         "description": "Infraestrutura comercial de captação subnichada, rastreamento de origem, triagem por IA 24/7 no WhatsApp e preparação de base para tráfego pago voltada a autônomos, especialistas solo e executivos.",
         "telephone": "+55-69-98108-7781",
         "areaServed": [
@@ -400,6 +407,12 @@
 </head>
 
 <body>
+  <noscript>
+    <div style="background:#0c0e12;color:#f5f6f8;padding:12px 24px;text-align:center;font-size:14px;border-bottom:1px solid #262a32;">
+      Ative o JavaScript para utilizar o seletor interativo de perfil e o rastreamento automático da sessão SYN-XXXX. Atendimento direto: (69) 98108-7781.
+    </div>
+  </noscript>
+
   <!-- Cabeçalho -->
   <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
     <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
@@ -877,7 +890,9 @@
       var WHATSAPP_NUMBER = '5569981087781';
       var SESSION_KEY = 'synaptyca_exec_tracking';
       var FALLBACK_KEY = 'synaptyca_exec_fallback';
-      var TRACKING_KEYS = [
+      var MAX_PARAM_LENGTH = 160;
+      var MAX_URL_LENGTH = 512;
+      var TRACKING_KEYS = Object.freeze([
         'utm_source',
         'utm_medium',
         'utm_campaign',
@@ -886,15 +901,15 @@
         'fbclid',
         'gclid',
         'pos'
-      ];
+      ]);
 
       var anoEl = document.getElementById('ano-corrente');
       if (anoEl) {
         anoEl.textContent = String(new Date().getFullYear());
       }
 
-      var PROFILES = {
-        executivo_solo: {
+      var PROFILES = Object.freeze({
+        executivo_solo: Object.freeze({
           tabId: 'tab-prof-01',
           code: 'PERFIL 01 // EXECUTIVO & ESPECIALISTA SOLO',
           title: 'Executivo & Especialista Solo',
@@ -906,8 +921,8 @@
           route: 'Origem & UTM → Triagem → WhatsApp (69) 98108-7781 → Fechamento',
           ctaText: 'Iniciar // Executivo e Especialista Solo',
           message: 'Olá! Sou Executivo / Especialista Solo e quero estruturar minha captação e triagem no WhatsApp com a Synaptyca (Porto Velho, Ariquemes & Rondônia).'
-        },
-        autonomo_servico: {
+        }),
+        autonomo_servico: Object.freeze({
           tabId: 'tab-prof-02',
           code: 'PERFIL 02 // AUTÔNOMO DE SERVIÇO & AGENDA',
           title: 'Autônomo de Serviço & Agenda',
@@ -919,8 +934,8 @@
           route: 'Busca / Anúncio → Filtro de Demanda → WhatsApp → Agenda Fechada',
           ctaText: 'Iniciar // Autônomo de Serviço e Agenda',
           message: 'Olá! Atuo como Autônomo de Serviço e quero organizar minha captação, rastreio de origem e atendimento no WhatsApp com a Synaptyca.'
-        },
-        consultoria_advisory: {
+        }),
+        consultoria_advisory: Object.freeze({
           tabId: 'tab-prof-03',
           code: 'PERFIL 03 // CONSULTORIA, ADVISORY & PROJETOS',
           title: 'Consultoria, Advisory & Projetos',
@@ -932,30 +947,79 @@
           route: 'Captação → Briefing Inicial → WhatsApp → Diagnóstico & Fechamento',
           ctaText: 'Iniciar // Consultoria, Advisory e Projetos // Executivo ou Autônomo',
           message: 'Olá! Atuo com Consultoria, Advisory ou Projetos e quero estruturar minha operação para tráfego pago e triagem no WhatsApp com a Synaptyca.'
-        }
-      };
+        })
+      });
 
       var activeProfileKey = 'executivo_solo';
 
-      function readUrlParams() {
-        var params = new URLSearchParams(window.location.search || '');
-        var found = {};
-        TRACKING_KEYS.forEach(function (k) {
-          var v = params.get(k);
-          if (v && v.trim() !== '') {
-            found[k] = v.trim();
+      function sanitizeText(value, maxLen) {
+        if (typeof value !== 'string') return '';
+        var cleaned = value
+          .replace(/[\u0000-\u001F\u007F<>`]/g, '')
+          .trim();
+        return cleaned.slice(0, maxLen || MAX_PARAM_LENGTH);
+      }
+
+      function sanitizeRef(value) {
+        var clean = sanitizeText(value, 16).toUpperCase();
+        return /^SYN-[A-Z0-9]{4}$/.test(clean) ? clean : '';
+      }
+
+      function generateRef() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var code = '';
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          var bytes = new Uint8Array(4);
+          window.crypto.getRandomValues(bytes);
+          for (var i = 0; i < 4; i++) {
+            code += chars.charAt(bytes[i] % chars.length);
           }
-        });
+        } else {
+          for (var j = 0; j < 4; j++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+        }
+        return 'SYN-' + code;
+      }
+
+      function readUrlParams() {
+        var found = {};
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          TRACKING_KEYS.forEach(function (k) {
+            var v = sanitizeText(params.get(k) || '', MAX_PARAM_LENGTH);
+            if (v !== '') {
+              found[k] = v;
+            }
+          });
+        } catch (e) {}
         return found;
       }
 
       function safeReadStorage(storageObj, key) {
+        var clean = {};
         try {
           var raw = storageObj && storageObj.getItem(key);
-          return raw ? JSON.parse(raw) || {} : {};
-        } catch (e) {
-          return {};
-        }
+          if (!raw) return clean;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            return clean;
+          }
+          var ref = sanitizeRef(parsed.ref);
+          if (ref) clean.ref = ref;
+
+          var entry = sanitizeText(parsed.entry_page, MAX_URL_LENGTH);
+          if (entry) clean.entry_page = entry;
+
+          var referrer = sanitizeText(parsed.referrer, MAX_URL_LENGTH);
+          if (referrer) clean.referrer = referrer;
+
+          TRACKING_KEYS.forEach(function (k) {
+            var val = sanitizeText(parsed[k], MAX_PARAM_LENGTH);
+            if (val) clean[k] = val;
+          });
+        } catch (e) {}
+        return clean;
       }
 
       function safeWriteStorage(storageObj, key, payload) {
@@ -973,21 +1037,17 @@
         var fallbackUsed = false;
 
         if (!data.ref) {
-          var rand = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(2, 6);
-          while (rand.length < 4) {
-            rand += 'X';
-          }
-          data.ref = 'SYN-' + rand;
+          data.ref = generateRef();
         } else if (!sessionData.ref && fallbackData.ref) {
           fallbackUsed = true;
         }
 
         if (!data.entry_page) {
-          data.entry_page = window.location.href || '';
+          data.entry_page = sanitizeText(window.location.href || '', MAX_URL_LENGTH);
         }
 
         if (!data.referrer) {
-          data.referrer = document.referrer || 'direto';
+          data.referrer = sanitizeText(document.referrer || 'direto', MAX_URL_LENGTH) || 'direto';
         }
 
         var urlParams = readUrlParams();
@@ -995,11 +1055,20 @@
           data[k] = urlParams[k];
         });
 
-        data._fallback_restored = fallbackUsed;
-        safeWriteStorage(window.sessionStorage, SESSION_KEY, data);
-        safeWriteStorage(window.localStorage, FALLBACK_KEY, data);
+        var persistPayload = {
+          ref: data.ref,
+          entry_page: data.entry_page,
+          referrer: data.referrer
+        };
+        TRACKING_KEYS.forEach(function (k) {
+          if (data[k]) persistPayload[k] = data[k];
+        });
 
-        return data;
+        safeWriteStorage(window.sessionStorage, SESSION_KEY, persistPayload);
+        safeWriteStorage(window.localStorage, FALLBACK_KEY, persistPayload);
+
+        persistPayload._fallback_restored = fallbackUsed;
+        return persistPayload;
       }
 
       var trackingData = loadStoredTracking();
@@ -1015,17 +1084,20 @@
       }
 
       function buildWhatsAppUrl(routeName, profileKey) {
-        var p = PROFILES[profileKey] || PROFILES.executivo_solo;
+        var p = Object.prototype.hasOwnProperty.call(PROFILES, profileKey)
+          ? PROFILES[profileKey]
+          : PROFILES.executivo_solo;
+        var safeRoute = sanitizeText(routeName || 'contato', 64) || 'contato';
         var utmSummary = formatUtmSummary(trackingData);
         var lines = [
           p.message,
           '---',
           'Código da Sessão: ' + trackingData.ref,
           'Perfil Escolhido: ' + p.telemetryLabel,
-          'Rota / Ação: ' + routeName,
+          'Rota / Ação: ' + safeRoute,
           'Origem e UTMs: ' + utmSummary,
           'Referrer: ' + (trackingData.referrer || 'direto'),
-          'Página de Entrada: ' + (trackingData.entry_page || window.location.href)
+          'Página de Entrada: ' + (trackingData.entry_page || sanitizeText(window.location.href, MAX_URL_LENGTH))
         ];
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
       }
@@ -1036,6 +1108,7 @@
           var route = a.getAttribute('data-wa-route') || 'contato';
           var pKey = a.getAttribute('data-wa-profile') || activeProfileKey;
           a.setAttribute('href', buildWhatsAppUrl(route, pKey));
+          a.setAttribute('rel', 'noopener noreferrer');
         });
 
         var telPerfil = document.getElementById('tel-perfil');
@@ -1054,31 +1127,66 @@
         }
       }
 
+      function createEl(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (typeof text === 'string') el.textContent = text;
+        return el;
+      }
+
       function renderMobileDrawer(key) {
+        if (!Object.prototype.hasOwnProperty.call(PROFILES, key)) return;
         var p = PROFILES[key];
-        if (!p) return;
         var drawer = document.querySelector('[data-mobile-drawer="' + key + '"]');
         if (!drawer) return;
 
+        while (drawer.firstChild) {
+          drawer.removeChild(drawer.firstChild);
+        }
+
         var waUrl = buildWhatsAppUrl('mobile_drawer_' + key, key);
-        drawer.innerHTML =
-          '<div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-1">' + p.code + '</div>' +
-          '<h4 class="font-editorial text-2xl mb-2">' + p.title + '</h4>' +
-          '<p class="text-sm text-[var(--muted)] mb-3">' + p.summary + '</p>' +
-          '<p class="text-xs font-bold mb-3">' + p.reinforcement + '</p>' +
-          '<div class="text-xs space-y-2 mb-4 border-t border-[var(--line)] pt-3">' +
-            '<div><strong class="uppercase tracking-wider text-[var(--accent)]">Gargalo:</strong> <span class="text-[var(--muted)]">' + p.why + '</span></div>' +
-            '<div><strong class="uppercase tracking-wider text-[var(--accent)]">Arquitetura:</strong> <span class="text-[var(--muted)]">' + p.how + '</span></div>' +
-            '<div class="font-mono text-[11px] pt-1"><strong>Ref:</strong> ' + trackingData.ref + ' · ' + p.route + '</div>' +
-          '</div>' +
-          '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full !text-xs">' +
-            '<span>' + p.ctaText + '</span><span aria-hidden="true">&rarr;</span>' +
-          '</a>';
+
+        drawer.appendChild(
+          createEl('div', 'text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-1', p.code)
+        );
+        drawer.appendChild(createEl('h4', 'font-editorial text-2xl mb-2', p.title));
+        drawer.appendChild(createEl('p', 'text-sm text-[var(--muted)] mb-3', p.summary));
+        drawer.appendChild(createEl('p', 'text-xs font-bold mb-3', p.reinforcement));
+
+        var metaBox = createEl('div', 'text-xs space-y-2 mb-4 border-t border-[var(--line)] pt-3');
+
+        var rowWhy = createEl('div');
+        rowWhy.appendChild(createEl('strong', 'uppercase tracking-wider text-[var(--accent)]', 'Gargalo: '));
+        rowWhy.appendChild(createEl('span', 'text-[var(--muted)]', p.why));
+        metaBox.appendChild(rowWhy);
+
+        var rowHow = createEl('div');
+        rowHow.appendChild(createEl('strong', 'uppercase tracking-wider text-[var(--accent)]', 'Arquitetura: '));
+        rowHow.appendChild(createEl('span', 'text-[var(--muted)]', p.how));
+        metaBox.appendChild(rowHow);
+
+        var rowRef = createEl('div', 'font-mono text-[11px] pt-1');
+        rowRef.appendChild(createEl('strong', '', 'Ref: '));
+        rowRef.appendChild(document.createTextNode(trackingData.ref + ' · ' + p.route));
+        metaBox.appendChild(rowRef);
+
+        drawer.appendChild(metaBox);
+
+        var ctaLink = createEl('a', 'btn-exec w-full !text-xs');
+        ctaLink.setAttribute('href', waUrl);
+        ctaLink.setAttribute('target', '_blank');
+        ctaLink.setAttribute('rel', 'noopener noreferrer');
+        ctaLink.appendChild(createEl('span', '', p.ctaText));
+        var arrow = createEl('span', '', '→');
+        arrow.setAttribute('aria-hidden', 'true');
+        ctaLink.appendChild(arrow);
+
+        drawer.appendChild(ctaLink);
       }
 
       function selectProfile(key, options) {
         var opts = options || {};
-        if (!PROFILES[key]) return;
+        if (!Object.prototype.hasOwnProperty.call(PROFILES, key)) return;
         activeProfileKey = key;
         var p = PROFILES[key];
 
