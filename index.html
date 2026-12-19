@@ -12,7 +12,7 @@
   <meta name="description" content="Infraestrutura comercial ponta a ponta da Synaptyca para autônomos e executivos em Porto Velho, Ariquemes e Rondônia: captação subnichada, triagem por IA 24/7 no WhatsApp e casa estruturada para tráfego pago." />
   <meta name="keywords" content="Synaptyca, captação para executivos, captação para autônomos, triagem WhatsApp, tráfego pago Rondônia, Porto Velho, Ariquemes, rastreamento UTM, infraestrutura comercial" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#041510" />
   <link rel="canonical" href="https://synaptyca.com.br/autonomos-executivos" />
 
   <!-- Open Graph / Compartilhamento -->
@@ -160,68 +160,82 @@
 
   <style>
     /* =========================================================================
-       ESCALA TONAL PROGRESSIVA:
-       t0 (#000000) -> t1 (#1a1c20) -> t2 (#b8bcc2) -> t3 (#ffffff)
+       ESCALA TONAL & DEGRADÊS SYNAPTYCA (SPA IMOBI / EDITORIAL ESMERALDA)
+       t0 (Abismo/Glow) -> t1 (Floresta Escura) -> t2 (Névoa Sage) -> t3 (Editorial Claro)
        ========================================================================= */
     :root {
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --bg: #000000;
-      --surface: #0e1013;
-      --ink: #f5f6f8;
-      --muted: #b0b6bf;
-      --line: #272b33;
-      --accent: #38bdf8;
-      --accent-ink: #04121a;
-      --btn-bg: #f5f6f8;
-      --btn-ink: #07080a;
+      --bg: #030907;
+      --bg-gradient: radial-gradient(900px 520px at 85% -10%, rgba(16, 185, 129, 0.16), transparent 60%), linear-gradient(180deg, #030907 0%, #06120e 100%);
+      --surface: rgba(11, 24, 19, 0.86);
+      --ink: #f3f7f5;
+      --muted: #a7bab2;
+      --line: rgba(52, 211, 153, 0.22);
+      --accent: #34d399;
+      --accent-ink: #03150e;
+      --btn-bg: #ecfdf5;
+      --btn-ink: #041710;
     }
 
     .t0 {
-      --bg: #000000;
-      --surface: #0c0e12;
-      --ink: #f5f6f8;
-      --muted: #b3b9c2;
-      --line: #262a32;
-      --accent: #38bdf8;
-      --accent-ink: #04121a;
-      --btn-bg: #f5f6f8;
-      --btn-ink: #07080a;
+      --bg: #030907;
+      --bg-gradient:
+        radial-gradient(920px 520px at 82% -12%, rgba(16, 185, 129, 0.20), transparent 62%),
+        radial-gradient(540px 340px at 12% 20%, rgba(5, 150, 105, 0.10), transparent 65%),
+        linear-gradient(180deg, #030907 0%, #06130f 100%);
+      --surface: rgba(10, 25, 20, 0.84);
+      --ink: #f3f7f5;
+      --muted: #a8bbb3;
+      --line: rgba(52, 211, 153, 0.22);
+      --accent: #34d399;
+      --accent-ink: #03150e;
+      --btn-bg: #ecfdf5;
+      --btn-ink: #041710;
     }
 
     .t1 {
-      --bg: #1a1c20;
-      --surface: #23262c;
-      --ink: #f5f6f8;
-      --muted: #c4c9d1;
-      --line: #363b44;
-      --accent: #7dd3fc;
-      --accent-ink: #061822;
-      --btn-bg: #f5f6f8;
-      --btn-ink: #111317;
+      --bg: #071611;
+      --bg-gradient:
+        radial-gradient(780px 460px at 18% 0%, rgba(16, 185, 129, 0.16), transparent 60%),
+        linear-gradient(180deg, #071611 0%, #0c211a 100%);
+      --surface: rgba(14, 34, 27, 0.86);
+      --ink: #f2f7f4;
+      --muted: #b3c7be;
+      --line: rgba(110, 231, 183, 0.20);
+      --accent: #6ee7b7;
+      --accent-ink: #041a12;
+      --btn-bg: #d1fae5;
+      --btn-ink: #051c14;
     }
 
     .t2 {
-      --bg: #b8bcc2;
-      --surface: #c8ccd1;
-      --ink: #0a0c0f;
-      --muted: #262b33;
-      --line: #8f959e;
-      --accent: #0369a1;
+      --bg: #dce6e1;
+      --bg-gradient:
+        radial-gradient(820px 420px at 85% 0%, rgba(4, 120, 87, 0.14), transparent 62%),
+        linear-gradient(180deg, #e5ede9 0%, #cddad3 100%);
+      --surface: rgba(246, 250, 248, 0.88);
+      --ink: #071913;
+      --muted: #2d443b;
+      --line: rgba(6, 95, 70, 0.24);
+      --accent: #047857;
       --accent-ink: #ffffff;
-      --btn-bg: #0a0c0f;
-      --btn-ink: #ffffff;
+      --btn-bg: #064e3b;
+      --btn-ink: #f3faf7;
     }
 
     .t3 {
-      --bg: #ffffff;
-      --surface: #f4f5f7;
-      --ink: #0a0c0f;
-      --muted: #374151;
-      --line: #d1d5db;
-      --accent: #0284c7;
+      --bg: #f6f9f7;
+      --bg-gradient:
+        radial-gradient(780px 420px at 50% -8%, rgba(16, 185, 129, 0.10), transparent 60%),
+        linear-gradient(180deg, #f8fbf9 0%, #eef4f0 100%);
+      --surface: #ffffff;
+      --ink: #071712;
+      --muted: #374e45;
+      --line: rgba(6, 95, 70, 0.18);
+      --accent: #059669;
       --accent-ink: #ffffff;
-      --btn-bg: #0a0c0f;
+      --btn-bg: #064e3b;
       --btn-ink: #ffffff;
     }
 
@@ -239,17 +253,23 @@
       font-family: var(--font-sans);
       font-size: 19px;
       line-height: 1.72;
-      background-color: #000000;
-      color: #f5f6f8;
+      background: #030907;
+      color: #f3f7f5;
       overflow-x: hidden;
       padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
       -webkit-font-smoothing: antialiased;
     }
 
     header, section, footer {
-      background-color: var(--bg);
+      background: var(--bg-gradient, var(--bg));
       color: var(--ink);
-      transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+      transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    header.sticky {
+      background: rgba(3, 9, 7, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     :focus-visible {
@@ -284,9 +304,9 @@
     }
 
     .accent-rule {
-      width: 64px;
+      width: 68px;
       height: 2px;
-      background-color: var(--accent);
+      background: linear-gradient(90deg, var(--accent), transparent);
       margin: 30px 0;
     }
 
@@ -300,20 +320,21 @@
       background-color: var(--btn-bg);
       color: var(--btn-ink);
       border: 1px solid var(--btn-bg);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .btn-exec:hover {
       background-color: var(--accent);
       border-color: var(--accent);
       color: var(--accent-ink);
+      transform: translateY(-1px);
     }
 
     .btn-exec-ghost {
@@ -326,7 +347,7 @@
       background-color: transparent;
       color: var(--ink);
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: 0.14em;
@@ -355,15 +376,28 @@
       text-decoration: underline;
     }
 
+    .frame-card {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 18px 44px -28px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .frame-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
     .profile-card-btn {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
       padding: 22px 24px;
-      border-radius: 8px;
+      border-radius: 12px;
       border: 1px solid var(--line);
-      background-color: var(--surface);
+      background: var(--surface);
       color: var(--ink);
       cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
@@ -375,7 +409,7 @@
 
     .profile-card-btn[aria-selected="true"] {
       border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent), 0 14px 32px -22px rgba(4, 120, 87, 0.45);
     }
 
     .panel-fade {
@@ -391,9 +425,9 @@
       display: none;
       margin-top: 12px;
       padding: 20px;
-      border-radius: 8px;
+      border-radius: 12px;
       border: 1px solid var(--accent);
-      background-color: var(--surface);
+      background: var(--surface);
       color: var(--ink);
     }
 
@@ -420,7 +454,7 @@
 
 <body>
   <noscript>
-    <div style="background:#0c0e12;color:#f5f6f8;padding:12px 24px;text-align:center;font-size:14px;border-bottom:1px solid #262a32;">
+    <div style="background:#071611;color:#f3f7f5;padding:12px 24px;text-align:center;font-size:14px;border-bottom:1px solid rgba(52,211,153,0.22);">
       Ative o JavaScript para utilizar o seletor interativo de perfil e o rastreamento automático da sessão SYN-XXXX. Atendimento direto: (69) 98108-7781.
     </div>
   </noscript>
@@ -428,7 +462,7 @@
   <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
     <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
       <a href="#topo" class="flex items-center gap-3 no-underline">
-        <span class="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" aria-hidden="true"></span>
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent)]" aria-hidden="true"></span>
         <span class="text-base font-bold tracking-[0.22em] uppercase">SYNAPTYCA</span>
         <span class="hidden sm:inline-block text-xs font-medium tracking-widest text-[var(--muted)] border-l border-[var(--line)] pl-3">
           Autônomos &amp; Executivos • RO
@@ -489,7 +523,7 @@
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
+          <article class="frame-card p-8 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
                 FRENTE 01 // EXECUÇÃO SOLO
@@ -526,7 +560,7 @@
             </a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
+          <article class="frame-card p-8 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
                 FRENTE 02 // ATENDIMENTO DIRETO
@@ -563,7 +597,7 @@
             </a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
+          <article class="frame-card p-8 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
                 FRENTE 03 // ALTO VALOR
@@ -614,7 +648,7 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
+          <article class="frame-card p-7 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
                 01 // CAPTAÇÃO &amp; POSICIONAMENTO
@@ -627,7 +661,7 @@
             <a href="#frentes" class="inline-link-internal">Explorar frentes comerciais <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
+          <article class="frame-card p-7 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
                 02 // RASTREIO DE SESSÃO
@@ -640,7 +674,7 @@
             <a href="#fechamento" class="inline-link-internal">Inspecionar telemetria de origem <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
+          <article class="frame-card p-7 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
                 03 // TRIAGEM NO WHATSAPP
@@ -653,7 +687,7 @@
             <a href="#diagnostico-nicho" class="inline-link-internal">Selecionar perfil de triagem <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
+          <article class="frame-card p-7 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
                 04 // TRÁFEGO PAGO
@@ -743,7 +777,7 @@
           id="painel-perfil-ativo"
           role="tabpanel"
           aria-labelledby="tab-prof-01"
-          class="panel-fade hidden lg:block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
+          class="panel-fade hidden lg:block frame-card p-6 sm:p-10"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
@@ -759,7 +793,7 @@
               <p id="prof-reinforcement" class="text-sm font-bold text-[var(--ink)] mb-6">
                 Resultado na mesa: menos tempo gasto explicando o básico e mais conversas qualificadas com poder real de fechamento.
               </p>
-              <div class="rounded border border-[var(--line)] p-4">
+              <div class="rounded-lg border border-[var(--line)] p-4">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1">
                   FLUXO DA OPERAÇÃO
                 </div>
@@ -770,7 +804,7 @@
             </div>
 
             <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="rounded border border-[var(--line)] p-6">
+              <div class="rounded-lg border border-[var(--line)] p-6">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
                   GARGALO QUE ELIMINAMOS
                 </div>
@@ -779,7 +813,7 @@
                 </p>
               </div>
 
-              <div class="rounded border border-[var(--line)] p-6">
+              <div class="rounded-lg border border-[var(--line)] p-6">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
                   ARQUITETURA IMPLANTADA
                 </div>
@@ -842,7 +876,7 @@
             </div>
           </div>
 
-          <aside class="lg:col-span-5 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7" aria-label="Telemetria de sessão e fallback">
+          <aside class="lg:col-span-5 frame-card p-6 sm:p-7" aria-label="Telemetria de sessão e fallback">
             <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">
               RASTREAMENTO ATIVO • ECOSSISTEMA SYNAPTYCA
             </div>
@@ -850,7 +884,7 @@
             <p class="text-sm text-[var(--muted)] mb-4">
               Cada disparo gera código <strong class="text-[var(--ink)]">SYN-XXXX</strong>, preserva UTMs (<code class="text-xs">utm_source</code>, <code class="text-xs">utm_medium</code>, <code class="text-xs">utm_campaign</code>, <code class="text-xs">utm_content</code>, <code class="text-xs">utm_term</code>, <code class="text-xs">fbclid</code>, <code class="text-xs">gclid</code>, <code class="text-xs">pos</code>) no <code class="text-xs">sessionStorage</code> e mantém espelho de contingência no <code class="text-xs">localStorage</code>.
             </p>
-            <div class="rounded border border-[var(--line)] bg-[var(--bg)] p-4 text-xs font-mono space-y-1.5 break-all">
+            <div class="rounded-lg border border-[var(--line)] bg-[var(--bg)] p-4 text-xs font-mono space-y-1.5 break-all">
               <div><strong>WhatsApp:</strong> +55 (69) 98108-7781</div>
               <div><strong>Perfil Ativo:</strong> <span id="tel-perfil">Executivo &amp; Especialista Solo</span></div>
               <div><strong>Ref. Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
