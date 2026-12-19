@@ -450,7 +450,7 @@
           <div class="text-[#00E599] font-bold uppercase tracking-wider">// Telemetria &amp; Sessão (Dados Coletados)</div>
           <div class="space-y-1.5 text-[#9CA3AF] break-all">
             <div><strong class="text-white">Perfil Selecionado:</strong> <span id="tel-role">Executivo</span></div>
-            <div><strong class="text-white">Ref. Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
+            <div><strong class="text-white">Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
             <div><strong class="text-white">Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
             <div><strong class="text-white">Storage:</strong> sessionStorage + localStorage</div>
           </div>
@@ -488,12 +488,17 @@
       });
       var ref=readS("syn_eng_ref");if(!ref){ref=genSyn();writeS("syn_eng_ref",ref);}
       var utmSummary=KEYS.filter(function(k){return utms[k];}).map(function(k){return k+"="+utms[k];}).join(" | ")||"direto";
+      var waOriginSummary=KEYS.filter(function(k){return utms[k];}).map(function(k){
+        var v=utms[k];
+        if((k==="fbclid"||k==="gclid")&&v.length>14)v=v.slice(0,12)+"...";
+        return k+"="+v;
+      }).join(" | ")||"direto";
 
       ["hero-session-badge","tel-ref"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=ref;});
       ["hero-utm-summary","tel-utm"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=utmSummary;});
 
       var fwa=document.getElementById("footer-wa");
-      if(fwa)fwa.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Quero falar sobre infraestrutura de aquisição rastreada.\nSessão: "+ref+" | Origem: "+utmSummary);
+      if(fwa)fwa.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Quero falar sobre infraestrutura de aquisição rastreada.\nSessão: "+ref+" | Origem: "+waOriginSummary);
 
       document.querySelectorAll(".spotlight-card").forEach(function(card){
         card.addEventListener("mousemove",function(e){
@@ -595,7 +600,7 @@
           var role=document.getElementById("f-role").value;
           var city=document.getElementById("f-city").value;
           var goal=document.getElementById("f-goal").value.trim()||"Diagnóstico de infraestrutura e ROIC";
-          var text="Diagnóstico Synaptyca\nPerfil: "+role+"\nPraça: "+city+"\nObjetivo: "+goal+"\nSessão: "+ref+" | Ref: "+genSyn()+"\nOrigem: "+utmSummary;
+          var text="Diagnóstico Synaptyca\nPerfil: "+role+"\nPraça: "+city+"\nObjetivo: "+goal+"\nSessão: "+ref+"\nOrigem: "+waOriginSummary;
           window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
         });
       }
