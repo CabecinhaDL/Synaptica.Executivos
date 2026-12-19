@@ -79,16 +79,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    section[id] { scroll-margin-top: 84px; }
     .mono { font-family: var(--font-mono); }
 
-    /* Bento Grid com Hover Spotlight */
     .spotlight-card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
-      transition: border-color 220ms ease, transform 220ms ease;
+      transition: border-color 220ms ease, transform 220ms ease, box-shadow 260ms ease;
     }
     .spotlight-card::before {
       content: "";
@@ -109,7 +109,11 @@
     }
     .spotlight-card:hover::before { opacity: 1; }
 
-    /* SVG Beam Lights */
+    .target-pulse {
+      border-color: var(--mint) !important;
+      box-shadow: 0 0 0 2px rgba(0, 229, 153, 0.45), 0 0 28px -8px rgba(0, 229, 153, 0.35);
+    }
+
     .beam-path {
       stroke-dasharray: 8 12;
       animation: beamFlow 1.5s linear infinite;
@@ -122,7 +126,6 @@
       50% { opacity: 1; transform: scale(1.25); }
     }
 
-    /* Slider Antes vs Depois */
     .range-mint { accent-color: var(--mint); }
 
     .btn-mint {
@@ -170,7 +173,7 @@
   </header>
 
   <main id="topo">
-    <!-- 1. HERO + FLUXO ANIMADO (SEM PAPO DE CRM) -->
+    <!-- 1. HERO + FLUXO ANIMADO -->
     <section class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-6 space-y-5">
@@ -192,7 +195,6 @@
             <a href="#calculadora" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-5 py-3.5 text-sm font-medium text-white hover:border-[#10B981]/50">Simular ROIC Recuperado</a>
           </div>
 
-          <!-- Tickers numéricos -->
           <div class="grid grid-cols-3 gap-3 pt-3">
             <div class="spotlight-card p-3.5">
               <div class="mono text-[10px] text-[#9CA3AF]">ROAS AUDITADO</div>
@@ -209,7 +211,6 @@
           </div>
         </div>
 
-        <!-- Fluxo Interativo: Tráfego -> Triagem -> Server-Side -> Receita Atribuída -->
         <div class="lg:col-span-6 spotlight-card p-5 sm:p-6">
           <div class="flex items-center justify-between gap-2 mb-4">
             <span class="mono text-xs font-semibold text-[#00E599]">PIPELINE // ATRIBUIÇÃO SEM CRM</span>
@@ -271,7 +272,7 @@
       </div>
     </section>
 
-    <!-- 3. CEGUEIRA DE DADOS: ANTES VS DEPOIS -->
+    <!-- 3. CEGUEIRA DE DADOS -->
     <section id="cegueira" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-3xl mb-8">
@@ -302,7 +303,7 @@
       </div>
     </section>
 
-    <!-- 4. BENTO GRID DE FUNCIONALIDADES -->
+    <!-- 4. BENTO GRID -->
     <section id="arquitetura" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-3xl mb-8">
@@ -335,7 +336,7 @@
       </div>
     </section>
 
-    <!-- 5. CALCULADORA INTERATIVA DE ROIC / ROAS -->
+    <!-- 5. CALCULADORA -->
     <section id="calculadora" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="spotlight-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -375,7 +376,7 @@
       </div>
     </section>
 
-    <!-- 6. VISÃO POR PERFIL (ABAS INTERATIVAS) -->
+    <!-- 6. VISÃO POR PERFIL (3 TABS -> ROLA PARA CTA + DADOS COLETADOS) -->
     <section id="perfis" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Segmentação Técnica</div>
@@ -384,35 +385,41 @@
         <div role="tablist" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
           <button type="button" role="tab" aria-selected="true" data-role-tab="executivo" class="tab-btn spotlight-card p-4 text-left">
             <div class="mono text-xs font-bold">01 // EXECUTIVOS</div>
-            <div class="text-sm text-[#9CA3AF] mt-1">Caixa, CAC payback, ROIC e governança</div>
+            <div class="text-sm text-[#9CA3AF] mt-1">Caixa, CAC payback, ROIC &rarr; CTA &amp; Dados</div>
           </button>
           <button type="button" role="tab" aria-selected="false" data-role-tab="squad" class="tab-btn spotlight-card p-4 text-left">
             <div class="mono text-xs font-bold">02 // SQUAD &amp; GROWTH</div>
-            <div class="text-sm text-[#9CA3AF] mt-1">APIs, webhooks, server-side e deploy</div>
+            <div class="text-sm text-[#9CA3AF] mt-1">APIs, webhooks, server-side &rarr; CTA &amp; Dados</div>
           </button>
           <button type="button" role="tab" aria-selected="false" data-role-tab="autonomo" class="tab-btn spotlight-card p-4 text-left">
             <div class="mono text-xs font-bold">03 // AUTÔNOMOS</div>
-            <div class="text-sm text-[#9CA3AF] mt-1">Triagem automática e zero desperdício</div>
+            <div class="text-sm text-[#9CA3AF] mt-1">Triagem automática &rarr; CTA &amp; Dados</div>
           </button>
         </div>
 
-        <div id="role-panel" class="spotlight-card p-6 sm:p-8">
-          <h3 id="role-title" class="text-2xl font-bold text-white">Previsibilidade de caixa e ROIC líquido</h3>
-          <p id="role-desc" class="text-[#9CA3AF] mt-2">Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.</p>
-          <div id="role-deliverables" class="mt-4 flex flex-wrap gap-2 mono text-xs text-[#00E599]">
-            <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">CAC Payback</span>
-            <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">ROIC Auditado</span>
-            <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">Linha de Base</span>
+        <div id="role-panel" class="spotlight-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 id="role-title" class="text-2xl font-bold text-white">Previsibilidade de caixa e ROIC líquido</h3>
+            <p id="role-desc" class="text-[#9CA3AF] mt-2">Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.</p>
+            <div id="role-deliverables" class="mt-4 flex flex-wrap gap-2 mono text-xs text-[#00E599]">
+              <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">CAC Payback</span>
+              <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">ROIC Auditado</span>
+              <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">Linha de Base</span>
+            </div>
           </div>
+          <a href="#triagem" class="btn-mint shrink-0 px-5 py-3 text-xs uppercase tracking-wider">Ir para CTA &amp; Dados &darr;</a>
         </div>
       </div>
     </section>
 
-    <!-- 7. CTA FINAL MINIMALISTA + TRIAGEM INTELIGENTE + TELEMETRIA & DOWNLOADS -->
+    <!-- 7. CTA FINAL + TRIAGEM + TELEMETRIA -->
     <section id="triagem" class="py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form id="triage-form" class="lg:col-span-7 spotlight-card p-6 sm:p-8 space-y-4">
-          <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599]">// Triagem Inteligente</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="mono text-xs uppercase tracking-[0.2em] text-[#00E599]">// Triagem Inteligente</span>
+            <a href="#perfis" class="mono text-[11px] text-[#9CA3AF] hover:text-[#00E599]">&uarr; Trocar perfil</a>
+          </div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white">Solicitar Diagnóstico de Infraestrutura</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -436,12 +443,13 @@
             <label for="f-goal" class="mono text-xs text-[#9CA3AF] block mb-1.5">Gargalo principal</label>
             <input id="f-goal" type="text" placeholder="Ex.: rastrear ROAS real no server-side e reduzir perda de leads" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
           </div>
-          <button type="submit" class="btn-mint w-full py-3.5 text-sm">Enviar Triagem para WhatsApp (69) 98108-7781 &rarr;</button>
+          <button id="cta-triagem-submit" type="submit" class="btn-mint w-full py-3.5 text-sm">Enviar Triagem para WhatsApp (69) 98108-7781 &rarr;</button>
         </form>
 
-        <aside class="lg:col-span-5 spotlight-card p-6 space-y-4 mono text-xs">
-          <div class="text-[#00E599] font-bold uppercase tracking-wider">// Telemetria &amp; Sessão</div>
+        <aside id="dados-coletados" class="lg:col-span-5 spotlight-card p-6 space-y-4 mono text-xs">
+          <div class="text-[#00E599] font-bold uppercase tracking-wider">// Telemetria &amp; Sessão (Dados Coletados)</div>
           <div class="space-y-1.5 text-[#9CA3AF] break-all">
+            <div><strong class="text-white">Perfil Selecionado:</strong> <span id="tel-role">Executivo</span></div>
             <div><strong class="text-white">Ref. Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
             <div><strong class="text-white">Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
             <div><strong class="text-white">Storage:</strong> sessionStorage + localStorage</div>
@@ -487,7 +495,6 @@
       var fwa=document.getElementById("footer-wa");
       if(fwa)fwa.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Quero falar sobre infraestrutura de aquisição rastreada.\nSessão: "+ref+" | Origem: "+utmSummary);
 
-      // Spotlight follow cursor
       document.querySelectorAll(".spotlight-card").forEach(function(card){
         card.addEventListener("mousemove",function(e){
           var r=card.getBoundingClientRect();
@@ -496,7 +503,6 @@
         });
       });
 
-      // Number Tickers
       document.querySelectorAll(".ticker").forEach(function(el){
         var target=parseFloat(el.dataset.target||"0");
         var dec=parseInt(el.dataset.decimals||"0",10);
@@ -512,7 +518,6 @@
         requestAnimationFrame(step);
       });
 
-      // Slider Antes vs Depois
       var slider=document.getElementById("compare-slider");
       var label=document.getElementById("compare-label");
       var beforeBox=document.getElementById("box-before");
@@ -526,7 +531,6 @@
         });
       }
 
-      // Calculadora ROIC
       var spendEl=document.getElementById("calc-spend");
       var lossEl=document.getElementById("calc-loss");
       function calc(){
@@ -541,12 +545,28 @@
       }
       if(spendEl&&lossEl){spendEl.addEventListener("input",calc);lossEl.addEventListener("input",calc);calc();}
 
-      // Abas por perfil
+      function scrollToCtaAndData() {
+        var target = document.getElementById("triagem");
+        if (!target) return;
+        var header = document.querySelector("header");
+        var offset = (header ? header.getBoundingClientRect().height : 72) + 18;
+        var top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+        target.querySelectorAll(".spotlight-card").forEach(function (card) {
+          card.classList.add("target-pulse");
+          window.setTimeout(function () { card.classList.remove("target-pulse"); }, 1100);
+        });
+      }
+
       var ROLES={
-        executivo:{title:"Previsibilidade de caixa e ROIC líquido",desc:"Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.",tags:["CAC Payback","ROIC Auditado","Linha de Base"]},
-        squad:{title:"APIs, webhooks e server-side tracking",desc:"Deploy rápido com validação de eventos na borda, eliminação de gargalos e rastreamento de origem sem dependência de navegador.",tags:["Server-Side CAPI","Webhooks","CLS = 0"]},
-        autonomo:{title:"Triagem automática e zero desperdício",desc:"Filtra curiosos antes da conversa, organiza a entrada do tráfego pago e protege sua hora técnica em Rondônia.",tags:["Setup Rápido","Filtro 24/7","Origem SYN"]}
+        executivo:{selectVal:"Executivo",title:"Previsibilidade de caixa e ROIC líquido",desc:"Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.",tags:["CAC Payback","ROIC Auditado","Linha de Base"]},
+        squad:{selectVal:"Squad & Growth",title:"APIs, webhooks e server-side tracking",desc:"Deploy rápido com validação de eventos na borda, eliminação de gargalos e rastreamento de origem sem dependência de navegador.",tags:["Server-Side CAPI","Webhooks","CLS = 0"]},
+        autonomo:{selectVal:"Autônomo",title:"Triagem automática e zero desperdício",desc:"Filtra curiosos antes da conversa, organiza a entrada do tráfego pago e protege sua hora técnica em Rondônia.",tags:["Setup Rápido","Filtro 24/7","Origem SYN"]}
       };
+      var roleSelect = document.getElementById("f-role");
+      var telRole = document.getElementById("tel-role");
+
       document.querySelectorAll("[data-role-tab]").forEach(function(btn){
         btn.addEventListener("click",function(){
           var key=btn.dataset.roleTab;
@@ -555,10 +575,19 @@
           document.getElementById("role-title").textContent=r.title;
           document.getElementById("role-desc").textContent=r.desc;
           document.getElementById("role-deliverables").innerHTML=r.tags.map(function(t){return '<span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">'+t+'</span>';}).join("");
+          if (roleSelect) roleSelect.value = r.selectVal;
+          if (telRole) telRole.textContent = r.selectVal;
+          window.requestAnimationFrame(function () {
+            scrollToCtaAndData();
+            window.setTimeout(scrollToCtaAndData, 140);
+          });
         });
       });
 
-      // Formulário de triagem inteligente -> WhatsApp
+      if (roleSelect && telRole) {
+        roleSelect.addEventListener("change", function () { telRole.textContent = roleSelect.value; });
+      }
+
       var form=document.getElementById("triage-form");
       if(form){
         form.addEventListener("submit",function(e){
