@@ -8,11 +8,11 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 
-  <title>SYNAPTYCA // Engenharia de Aquisição, ROIC &amp; ROAS Rastreado — RO</title>
+  <title>SPA.Executivos // Engenharia de Aquisição, ROIC &amp; ROAS Rastreado — RO</title>
   <meta name="description" content="Infraestrutura de aquisição 100% rastreada: do clique ao ROIC líquido. Captação subnichada, triagem automatizada, server-side tracking e tráfego pago em Porto Velho, Ariquemes e Rondônia." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0A0A0C" />
-  <link rel="canonical" href="https://synaptyca.com.br/autonomos-executivos" />
+  <link rel="canonical" href="https://synaptyca.com.br/spa.executivos" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,18 +24,41 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ProfessionalService", "LocalBusiness"],
+        "@type": ["ProfessionalService", "Organization"],
         "@id": "https://synaptyca.com.br/#organization",
         "name": "Synaptyca",
-        "url": "https://synaptyca.com.br/autonomos-executivos",
+        "url": "https://synaptyca.com.br/spa.executivos",
         "telephone": "+55-69-98108-7781",
-        "address": { "@type": "PostalAddress", "addressLocality": "Porto Velho", "addressRegion": "RO", "addressCountry": "BR" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+55-69-98108-7781",
+          "contactType": "sales",
+          "availableLanguage": ["Portuguese"],
+          "areaServed": "BR"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Porto Velho",
+          "addressRegion": "RO",
+          "addressCountry": "BR"
+        },
         "areaServed": [
           { "@type": "City", "name": "Porto Velho" },
           { "@type": "City", "name": "Ariquemes" },
           { "@type": "State", "name": "Rondônia" }
         ],
-        "sameAs": ["https://synaptyca.com.br", "https://wa.me/5569981087781"]
+        "sameAs": [
+          "https://synaptyca.com.br",
+          "https://wa.me/5569981087781"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://synaptyca.com.br/spa.executivos#webpage",
+        "url": "https://synaptyca.com.br/spa.executivos",
+        "name": "SPA.Executivos — Engenharia de Aquisição, Triagem e ROIC",
+        "inLanguage": "pt-BR",
+        "about": { "@id": "https://synaptyca.com.br/#organization" }
       },
       {
         "@type": "FAQPage",
@@ -46,6 +69,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Capturamos UTMs, click IDs e código de sessão (SYN-XXXX) na borda, validamos o evento de triagem qualificada via webhook/server-side e conciliamos o custo de mídia com a receita líquida atribuída."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A SPA.Executivos tem escritório aberto ao público ou reuniões presenciais?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A operação é remota e híbrida com base em Rondônia; reuniões presenciais ocorrem apenas mediante agendamento prévio na base de apoio/escritório."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Interligar outros sites no mesmo ecossistema aumenta a indexação semântica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ajuda na desambiguação da entidade quando há coerência temática e consistência de marca, sem substituir intenção de busca ou tráfego pago direcionado."
             }
           }
         ]
@@ -159,14 +198,15 @@
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
       <a href="#topo" class="flex items-center gap-2.5 no-underline">
         <span class="h-2.5 w-2.5 rounded-full bg-[#00E599] shadow-[0_0_12px_#00E599]"></span>
-        <span class="mono text-sm font-bold tracking-[0.2em] text-white">SYNAPTYCA</span>
-        <span class="hidden sm:inline mono text-[11px] text-[#9CA3AF] border-l border-[var(--line)] pl-2.5">ROIC / ROAS ENGINE</span>
+        <span class="mono text-sm font-bold tracking-[0.2em] text-white">SPA.EXECUTIVOS</span>
+        <span class="hidden sm:inline mono text-[11px] text-[#9CA3AF] border-l border-[var(--line)] pl-2.5">SYNAPTYCA · ROIC ENGINE</span>
       </a>
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[#9CA3AF]">
         <a href="#cegueira" class="hover:text-white">Cegueira de Dados</a>
         <a href="#arquitetura" class="hover:text-white">Arquitetura</a>
         <a href="#calculadora" class="hover:text-white">Calculadora ROIC</a>
         <a href="#perfis" class="hover:text-white">Perfis</a>
+        <a href="#faq-organico" class="hover:text-white">FAQ</a>
       </nav>
       <a href="#triagem" class="btn-mint px-4 py-2 text-xs uppercase tracking-wider">Diagnóstico</a>
     </div>
@@ -179,7 +219,7 @@
         <div class="lg:col-span-6 space-y-5">
           <div class="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 mono text-[11px] text-[#00E599]">
             <span class="h-1.5 w-1.5 rounded-full bg-[#00E599] pulse-dot"></span>
-            <span>PORTO VELHO, ARIQUEMES &amp; RO · SERVER-SIDE ATIVO</span>
+            <span>PORTO VELHO, ARIQUEMES &amp; RO · REUNIÕES SOB AGENDAMENTO</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
@@ -315,7 +355,7 @@
           <div class="spotlight-card p-6 md:col-span-2">
             <div class="mono text-xs text-[#00E599]">01 · SERVER-SIDE TRACKING</div>
             <h3 class="text-xl font-bold text-white mt-2">Preservação de clique, UTM e sessão sem perda</h3>
-            <p class="text-sm text-[#9CA3AF] mt-2">Sincroniza <code class="text-white">fbclid</code>, <code class="text-white">gclid</code>, UTMs e código <code class="text-[#00E599]">SYN-XXXX</code> entre <code class="text-white">sessionStorage</code> e <code class="text-white">localStorage</code> para alimentar endpoints de conversão com precisão.</p>
+            <p class="text-sm text-[#9CA3AF] mt-2">Sincroniza <code class="text-white">fbclid</code>, <code class="text-white">gclid</code>, UTMs e código <code class="text-[#00E599]">SYN-XXXX</code> entre cookie de 90 dias, <code class="text-white">sessionStorage</code> e <code class="text-white">localStorage</code> para alimentar endpoints de conversão com precisão.</p>
           </div>
           <div class="spotlight-card p-6">
             <div class="mono text-xs text-[#10B981]">02 · CAPTAÇÃO SUBNICHADA</div>
@@ -412,6 +452,28 @@
       </div>
     </section>
 
+    <!-- 6B. ORGÂNICO / AEO / GEO (FAQ + OPERAÇÃO) -->
+    <section id="faq-organico" class="border-b border-[var(--line)] py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// AEO · GEO · Governança</div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Respostas diretas para C-Level e agentes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="spotlight-card p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Escritório fixo ou reunião agendada?</h3>
+            <p class="text-sm text-[#9CA3AF]">Operação remota/híbrida em Rondônia; reuniões presenciais ocorrem apenas mediante agendamento prévio na base de apoio do GMN.</p>
+          </div>
+          <div class="spotlight-card p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Outros sites aumentam a indexação?</h3>
+            <p class="text-sm text-[#9CA3AF]">Ajudam na desambiguação da entidade quando há coerência real, mas o ganho comercial exige tráfego pago bem atribuído.</p>
+          </div>
+          <div class="spotlight-card p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Como deduplicar GA4 e CAPI?</h3>
+            <p class="text-sm text-[#9CA3AF]">Cada triagem gera um <code class="text-[#00E599]">event_id</code> único enviado ao <code class="text-white">dataLayer</code> e ao endpoint server-side via <code class="text-white">sendBeacon</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. CTA FINAL + TRIAGEM + TELEMETRIA -->
     <section id="triagem" class="py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -452,7 +514,7 @@
             <div><strong class="text-white">Perfil Selecionado:</strong> <span id="tel-role">Executivo</span></div>
             <div><strong class="text-white">Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
             <div><strong class="text-white">Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
-            <div><strong class="text-white">Storage:</strong> sessionStorage + localStorage</div>
+            <div><strong class="text-white">Storage:</strong> cookie 90d + session + local</div>
           </div>
           <div class="flex flex-wrap gap-2 pt-2">
             <button type="button" id="btn-robots" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar robots.txt</button>
@@ -465,7 +527,7 @@
 
   <footer class="border-t border-[var(--line)] py-6 mono text-xs text-[#9CA3AF]">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5">
-      <span>SYNAPTYCA · Porto Velho, Ariquemes &amp; Rondônia</span>
+      <span>SPA.EXECUTIVOS · SYNAPTYCA · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
       <a id="footer-wa" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-[#00E599] underline">WhatsApp (69) 98108-7781</a>
     </div>
   </footer>
@@ -474,81 +536,152 @@
     (function () {
       "use strict";
       var WA = "5569981087781";
+      var COOKIE = "syn_attrib";
+      var MAX_AGE = 60 * 60 * 24 * 90;
       var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","pos"];
+      var CAPI_ENDPOINT = ""; // opcional: ex. "https://seu-worker.workers.dev/capi-lead"
 
-      function readS(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)||"";}catch(e){return "";}}
-      function writeS(k,v){try{sessionStorage.setItem(k,v);}catch(e){}try{localStorage.setItem(k,v);}catch(e){}}
-      function genSyn(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<4;i++)o+=c.charAt(Math.floor(Math.random()*c.length));return "SYN-"+o;}
+      function readCookie(name) {
+        var m = document.cookie.match("(?:^|; )" + name + "=([^;]*)");
+        return m ? decodeURIComponent(m[1]) : "";
+      }
+      function writeCookie(name, val) {
+        document.cookie = name + "=" + encodeURIComponent(val) + "; path=/; max-age=" + MAX_AGE + "; SameSite=Lax";
+      }
+      function readS(k) {
+        try { return sessionStorage.getItem(k) || localStorage.getItem(k) || ""; } catch (e) { return ""; }
+      }
+      function writeS(k, v) {
+        try { sessionStorage.setItem(k, v); } catch (e) {}
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+      function genId(prefix) {
+        var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", o = "";
+        for (var i = 0; i < 6; i++) o += c.charAt(Math.floor(Math.random() * c.length));
+        return (prefix || "EVT") + "-" + o;
+      }
 
-      var sp=null;try{sp=new URLSearchParams(window.location.search);}catch(e){}
-      var utms={};
-      KEYS.forEach(function(k){
-        var v=sp?(sp.get(k)||"").trim():"";
-        if(v){utms[k]=v;writeS("syn_eng_"+k,v);}else{var s=readS("syn_eng_"+k);if(s)utms[k]=s;}
+      var sp = null;
+      try { sp = new URLSearchParams(window.location.search); } catch (e) {}
+
+      var stored = {};
+      try { stored = JSON.parse(readCookie(COOKIE) || "{}"); } catch (e) { stored = {}; }
+
+      var fresh = {};
+      var hasFresh = false;
+      KEYS.forEach(function (k) {
+        var v = sp ? (sp.get(k) || "").trim() : "";
+        if (v) { fresh[k] = v; hasFresh = true; writeS("syn_eng_" + k, v); }
       });
-      var ref=readS("syn_eng_ref");if(!ref){ref=genSyn();writeS("syn_eng_ref",ref);}
-      var utmSummary=KEYS.filter(function(k){return utms[k];}).map(function(k){return k+"="+utms[k];}).join(" | ")||"direto";
-      var waOriginSummary=KEYS.filter(function(k){return utms[k];}).map(function(k){
-        var v=utms[k];
-        if((k==="fbclid"||k==="gclid")&&v.length>14)v=v.slice(0,12)+"...";
-        return k+"="+v;
-      }).join(" | ")||"direto";
 
-      ["hero-session-badge","tel-ref"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=ref;});
-      ["hero-utm-summary","tel-utm"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=utmSummary;});
+      if (hasFresh) {
+        fresh.referrer = document.referrer || "";
+        fresh.landing_page = window.location.href;
+        stored = fresh;
+        writeCookie(COOKIE, JSON.stringify(stored));
+      } else if (!Object.keys(stored).length) {
+        stored = { referrer: document.referrer || "", landing_page: window.location.href };
+        writeCookie(COOKIE, JSON.stringify(stored));
+      }
 
-      var fwa=document.getElementById("footer-wa");
-      if(fwa)fwa.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Quero falar sobre infraestrutura de aquisição rastreada.\nSessão: "+ref+" | Origem: "+waOriginSummary);
+      var utms = {};
+      KEYS.forEach(function (k) {
+        utms[k] = stored[k] || readS("syn_eng_" + k) || "";
+      });
 
-      document.querySelectorAll(".spotlight-card").forEach(function(card){
-        card.addEventListener("mousemove",function(e){
-          var r=card.getBoundingClientRect();
-          card.style.setProperty("--mx",(e.clientX-r.left)+"px");
-          card.style.setProperty("--my",(e.clientY-r.top)+"px");
+      var ref = readS("syn_eng_ref");
+      if (!ref) { ref = genId("SYN").slice(0, 8); writeS("syn_eng_ref", ref); }
+
+      var utmSummary = KEYS.filter(function (k) { return utms[k]; }).map(function (k) { return k + "=" + utms[k]; }).join(" | ") || "direto";
+      var waOriginSummary = KEYS.filter(function (k) { return utms[k]; }).map(function (k) {
+        var v = utms[k];
+        if ((k === "fbclid" || k === "gclid") && v.length > 14) v = v.slice(0, 12) + "...";
+        return k + "=" + v;
+      }).join(" | ") || "direto";
+
+      ["hero-session-badge", "tel-ref"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = ref; });
+      ["hero-utm-summary", "tel-utm"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = utmSummary; });
+
+      function trackEvent(eventName, params) {
+        var eventId = genId("EV");
+        var payload = Object.assign({
+          event: eventName,
+          event_id: eventId,
+          session_ref: ref,
+          attribution: utms,
+          page_location: window.location.href
+        }, params || {});
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, Object.assign({ event_id: eventId }, params || {}));
+        }
+
+        if (CAPI_ENDPOINT && navigator.sendBeacon) {
+          try {
+            var blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+            navigator.sendBeacon(CAPI_ENDPOINT, blob);
+          } catch (e) {}
+        }
+        return eventId;
+      }
+
+      var fwa = document.getElementById("footer-wa");
+      if (fwa) {
+        fwa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Olá! Quero falar sobre infraestrutura de aquisição rastreada.\nSessão: " + ref + " | Origem: " + waOriginSummary);
+        fwa.addEventListener("click", function () { trackEvent("whatsapp_click", { placement: "footer" }); });
+      }
+
+      document.querySelectorAll(".spotlight-card").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
         });
       });
 
-      document.querySelectorAll(".ticker").forEach(function(el){
-        var target=parseFloat(el.dataset.target||"0");
-        var dec=parseInt(el.dataset.decimals||"0",10);
-        var pre=el.dataset.prefix||"";
-        var suf=el.dataset.suffix||"";
-        var start=performance.now(),dur=900;
-        function step(now){
-          var p=Math.min(1,(now-start)/dur);
-          var val=(target*(1-Math.pow(1-p,3))).toFixed(dec);
-          el.textContent=pre+val+suf;
-          if(p<1)requestAnimationFrame(step);
+      document.querySelectorAll(".ticker").forEach(function (el) {
+        var target = parseFloat(el.dataset.target || "0");
+        var dec = parseInt(el.dataset.decimals || "0", 10);
+        var pre = el.dataset.prefix || "";
+        var suf = el.dataset.suffix || "";
+        var start = performance.now(), dur = 900;
+        function step(now) {
+          var p = Math.min(1, (now - start) / dur);
+          var val = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+          el.textContent = pre + val + suf;
+          if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
       });
 
-      var slider=document.getElementById("compare-slider");
-      var label=document.getElementById("compare-label");
-      var beforeBox=document.getElementById("box-before");
-      var afterBox=document.getElementById("box-after");
-      if(slider){
-        slider.addEventListener("input",function(){
-          var v=parseInt(slider.value,10);
-          beforeBox.style.opacity=String(Math.max(0.35,(100-v)/100));
-          afterBox.style.opacity=String(Math.max(0.45,v/100));
-          label.textContent=v>=50?"Infraestrutura Server-Side (100% Rastreada)":"Tráfego Sem Rastreamento (ROAS Ilusório)";
+      var slider = document.getElementById("compare-slider");
+      var label = document.getElementById("compare-label");
+      var beforeBox = document.getElementById("box-before");
+      var afterBox = document.getElementById("box-after");
+      if (slider) {
+        slider.addEventListener("input", function () {
+          var v = parseInt(slider.value, 10);
+          beforeBox.style.opacity = String(Math.max(0.35, (100 - v) / 100));
+          afterBox.style.opacity = String(Math.max(0.45, v / 100));
+          label.textContent = v >= 50 ? "Infraestrutura Server-Side (100% Rastreada)" : "Tráfego Sem Rastreamento (ROAS Ilusório)";
         });
       }
 
-      var spendEl=document.getElementById("calc-spend");
-      var lossEl=document.getElementById("calc-loss");
-      function calc(){
-        var spend=parseFloat(spendEl.value||"15000");
-        var loss=parseFloat(lossEl.value||"45")/100;
-        var recovered=Math.round(spend*3.6*loss);
-        var roic=Math.round((recovered/spend)*100);
-        document.getElementById("calc-spend-val").textContent="R$ "+spend.toLocaleString("pt-BR");
-        document.getElementById("calc-loss-val").textContent=Math.round(loss*100)+"%";
-        document.getElementById("calc-recovered").textContent="R$ "+recovered.toLocaleString("pt-BR");
-        document.getElementById("calc-roic").textContent=roic+"%";
+      var spendEl = document.getElementById("calc-spend");
+      var lossEl = document.getElementById("calc-loss");
+      function calc() {
+        var spend = parseFloat(spendEl.value || "15000");
+        var loss = parseFloat(lossEl.value || "45") / 100;
+        var recovered = Math.round(spend * 3.6 * loss);
+        var roic = Math.round((recovered / spend) * 100);
+        document.getElementById("calc-spend-val").textContent = "R$ " + spend.toLocaleString("pt-BR");
+        document.getElementById("calc-loss-val").textContent = Math.round(loss * 100) + "%";
+        document.getElementById("calc-recovered").textContent = "R$ " + recovered.toLocaleString("pt-BR");
+        document.getElementById("calc-roic").textContent = roic + "%";
       }
-      if(spendEl&&lossEl){spendEl.addEventListener("input",calc);lossEl.addEventListener("input",calc);calc();}
+      if (spendEl && lossEl) { spendEl.addEventListener("input", calc); lossEl.addEventListener("input", calc); calc(); }
 
       function scrollToCtaAndData() {
         var target = document.getElementById("triagem");
@@ -564,24 +697,25 @@
         });
       }
 
-      var ROLES={
-        executivo:{selectVal:"Executivo",title:"Previsibilidade de caixa e ROIC líquido",desc:"Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.",tags:["CAC Payback","ROIC Auditado","Linha de Base"]},
-        squad:{selectVal:"Squad & Growth",title:"APIs, webhooks e server-side tracking",desc:"Deploy rápido com validação de eventos na borda, eliminação de gargalos e rastreamento de origem sem dependência de navegador.",tags:["Server-Side CAPI","Webhooks","CLS = 0"]},
-        autonomo:{selectVal:"Autônomo",title:"Triagem automática e zero desperdício",desc:"Filtra curiosos antes da conversa, organiza a entrada do tráfego pago e protege sua hora técnica em Rondônia.",tags:["Setup Rápido","Filtro 24/7","Origem SYN"]}
+      var ROLES = {
+        executivo: { selectVal: "Executivo", title: "Previsibilidade de caixa e ROIC líquido", desc: "Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.", tags: ["CAC Payback", "ROIC Auditado", "Linha de Base"] },
+        squad: { selectVal: "Squad & Growth", title: "APIs, webhooks e server-side tracking", desc: "Deploy rápido com validação de eventos na borda, eliminação de gargalos e rastreamento de origem sem dependência de navegador.", tags: ["Server-Side CAPI", "Webhooks", "CLS = 0"] },
+        autonomo: { selectVal: "Autônomo", title: "Triagem automática e zero desperdício", desc: "Filtra curiosos antes da conversa, organiza a entrada do tráfego pago e protege sua hora técnica em Rondônia.", tags: ["Setup Rápido", "Filtro 24/7", "Origem SYN"] }
       };
       var roleSelect = document.getElementById("f-role");
       var telRole = document.getElementById("tel-role");
 
-      document.querySelectorAll("[data-role-tab]").forEach(function(btn){
-        btn.addEventListener("click",function(){
-          var key=btn.dataset.roleTab;
-          document.querySelectorAll("[data-role-tab]").forEach(function(b){b.setAttribute("aria-selected",String(b===btn));});
-          var r=ROLES[key]||ROLES.executivo;
-          document.getElementById("role-title").textContent=r.title;
-          document.getElementById("role-desc").textContent=r.desc;
-          document.getElementById("role-deliverables").innerHTML=r.tags.map(function(t){return '<span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">'+t+'</span>';}).join("");
+      document.querySelectorAll("[data-role-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.dataset.roleTab;
+          document.querySelectorAll("[data-role-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b === btn)); });
+          var r = ROLES[key] || ROLES.executivo;
+          document.getElementById("role-title").textContent = r.title;
+          document.getElementById("role-desc").textContent = r.desc;
+          document.getElementById("role-deliverables").innerHTML = r.tags.map(function (t) { return '<span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">' + t + '</span>'; }).join("");
           if (roleSelect) roleSelect.value = r.selectVal;
           if (telRole) telRole.textContent = r.selectVal;
+          trackEvent("role_tab_select", { role_key: key });
           window.requestAnimationFrame(function () {
             scrollToCtaAndData();
             window.setTimeout(scrollToCtaAndData, 140);
@@ -593,28 +727,31 @@
         roleSelect.addEventListener("change", function () { telRole.textContent = roleSelect.value; });
       }
 
-      var form=document.getElementById("triage-form");
-      if(form){
-        form.addEventListener("submit",function(e){
+      var form = document.getElementById("triage-form");
+      if (form) {
+        form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var role=document.getElementById("f-role").value;
-          var city=document.getElementById("f-city").value;
-          var goal=document.getElementById("f-goal").value.trim()||"Diagnóstico de infraestrutura e ROIC";
-          var text="Diagnóstico Synaptyca\nPerfil: "+role+"\nPraça: "+city+"\nObjetivo: "+goal+"\nSessão: "+ref+"\nOrigem: "+waOriginSummary;
-          window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+          var role = document.getElementById("f-role").value;
+          var city = document.getElementById("f-city").value;
+          var goal = document.getElementById("f-goal").value.trim() || "Diagnóstico de infraestrutura e ROIC";
+          var eventId = trackEvent("generate_lead", { role: role, city: city, method: "whatsapp_triage" });
+          var text = "Diagnóstico SPA.Executivos\nPerfil: " + role + "\nPraça: " + city + "\nObjetivo: " + goal + "\nSessão: " + ref + "\nEvento: " + eventId + "\nOrigem: " + waOriginSummary;
+          window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
         });
       }
 
-      function dl(name,content,mime){
-        var blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
-        a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
-        setTimeout(function(){URL.revokeObjectURL(url);},1000);
+      function dl(name, content, mime) {
+        var blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
-      document.getElementById("btn-robots").addEventListener("click",function(){dl("robots.txt","User-agent: *\nAllow: /\n\nSitemap: https://synaptyca.com.br/sitemap.xml\n","text/plain;charset=utf-8");});
-      document.getElementById("btn-sitemap").addEventListener("click",function(){
-        var d=new Date().toISOString().slice(0,10);
-        dl("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://synaptyca.com.br/autonomos-executivos</loc><lastmod>'+d+'</lastmod><priority>0.9</priority></url>\n</urlset>',"application/xml;charset=utf-8");
+      document.getElementById("btn-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://synaptyca.com.br/sitemap.xml\n", "text/plain;charset=utf-8"); });
+      document.getElementById("btn-sitemap").addEventListener("click", function () {
+        var d = new Date().toISOString().slice(0, 10);
+        dl("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://synaptyca.com.br/spa.executivos</loc><lastmod>' + d + '</lastmod><priority>0.9</priority></url>\n</urlset>', "application/xml;charset=utf-8");
       });
+
+      window.SynAttrib = { ref: ref, utms: utms, trackEvent: trackEvent };
     })();
   </script>
 </body>
