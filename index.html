@@ -12,7 +12,7 @@
   <meta name="description" content="Infraestrutura de aquisição 100% rastreada: do clique ao ROIC líquido. Captação subnichada, triagem automatizada, server-side tracking e tráfego pago em Porto Velho, Ariquemes e Rondônia." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0A0A0C" />
-  <link rel="canonical" href="https://synaptyca.com.br/spa.executivos" />
+  <link rel="canonical" href="https://synapticaexecutivos.vercel.app/" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,9 +25,9 @@
     "@graph": [
       {
         "@type": ["ProfessionalService", "Organization"],
-        "@id": "https://synaptyca.com.br/#organization",
-        "name": "Synaptyca",
-        "url": "https://synaptyca.com.br/spa.executivos",
+        "@id": "https://synapticaexecutivos.vercel.app/#organization",
+        "name": "Synaptica",
+        "url": "https://synapticaexecutivos.vercel.app/",
         "telephone": "+55-69-98108-7781",
         "contactPoint": {
           "@type": "ContactPoint",
@@ -48,17 +48,17 @@
           { "@type": "State", "name": "Rondônia" }
         ],
         "sameAs": [
-          "https://synaptyca.com.br",
+          "https://synapticaexecutivos.vercel.app/",
           "https://wa.me/5569981087781"
         ]
       },
       {
         "@type": "WebPage",
-        "@id": "https://synaptyca.com.br/spa.executivos#webpage",
-        "url": "https://synaptyca.com.br/spa.executivos",
-        "name": "SPA.Executivos — Engenharia de Aquisição, Triagem e ROIC",
+        "@id": "https://synapticaexecutivos.vercel.app/#webpage",
+        "url": "https://synapticaexecutivos.vercel.app/",
+        "name": "SPA.Executivos // Engenharia de Aquisição, ROIC & ROAS Rastreado — RO",
         "inLanguage": "pt-BR",
-        "about": { "@id": "https://synaptyca.com.br/#organization" }
+        "about": { "@id": "https://synapticaexecutivos.vercel.app/#organization" }
       },
       {
         "@type": "FAQPage",
@@ -199,7 +199,7 @@
       <a href="#topo" class="flex items-center gap-2.5 no-underline">
         <span class="h-2.5 w-2.5 rounded-full bg-[#00E599] shadow-[0_0_12px_#00E599]"></span>
         <span class="mono text-sm font-bold tracking-[0.2em] text-white">SPA.EXECUTIVOS</span>
-        <span class="hidden sm:inline mono text-[11px] text-[#9CA3AF] border-l border-[var(--line)] pl-2.5">SYNAPTYCA · ROIC ENGINE</span>
+        <span class="hidden sm:inline mono text-[11px] text-[#9CA3AF] border-l border-[var(--line)] pl-2.5">SYNAPTICA · ROIC ENGINE</span>
       </a>
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[#9CA3AF]">
         <a href="#cegueira" class="hover:text-white">Cegueira de Dados</a>
@@ -527,7 +527,7 @@
 
   <footer class="border-t border-[var(--line)] py-6 mono text-xs text-[#9CA3AF]">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5">
-      <span>SPA.EXECUTIVOS · SYNAPTYCA · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
+      <span>SPA.EXECUTIVOS · SYNAPTICA · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
       <a id="footer-wa" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-[#00E599] underline">WhatsApp (69) 98108-7781</a>
     </div>
   </footer>
@@ -539,7 +539,7 @@
       var COOKIE = "syn_attrib";
       var MAX_AGE = 60 * 60 * 24 * 90;
       var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","pos"];
-      var CAPI_ENDPOINT = ""; // opcional: ex. "https://seu-worker.workers.dev/capi-lead"
+      var CAPI_ENDPOINT = ""; // opcional: endpoint HTTPS próprio quando subir Worker/Lambda
 
       function readCookie(name) {
         var m = document.cookie.match("(?:^|; )" + name + "=([^;]*)");
@@ -745,10 +745,10 @@
         a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
-      document.getElementById("btn-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://synaptyca.com.br/sitemap.xml\n", "text/plain;charset=utf-8"); });
+      document.getElementById("btn-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://synapticaexecutivos.vercel.app/sitemap.xml\n", "text/plain;charset=utf-8"); });
       document.getElementById("btn-sitemap").addEventListener("click", function () {
         var d = new Date().toISOString().slice(0, 10);
-        dl("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://synaptyca.com.br/spa.executivos</loc><lastmod>' + d + '</lastmod><priority>0.9</priority></url>\n</urlset>', "application/xml;charset=utf-8");
+        dl("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://synapticaexecutivos.vercel.app/</loc><lastmod>' + d + '</lastmod><priority>0.9</priority></url>\n</urlset>', "application/xml;charset=utf-8");
       });
 
       window.SynAttrib = { ref: ref, utms: utms, trackEvent: trackEvent };
