@@ -15,6 +15,19 @@
   <meta name="theme-color" content="#0A0A0C" />
   <link rel="canonical" href="https://synapticaexecutivos.vercel.app/" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://synapticaexecutivos.vercel.app/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="SPA.Executivos // Synaptica" />
+  <meta property="og:title" content="SPA.Executivos // Engenharia de Aquisição, ROIC &amp; ROAS Rastreado" />
+  <meta property="og:description" content="Do clique ao ROIC líquido com tráfego pago rastreado, triagem automatizada e atribuição server-side." />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Crect x='64' y='64' width='1072' height='502' rx='22' fill='%2316181D' stroke='rgba(0,229,153,0.45)'/%3E%3Ccircle cx='126' cy='132' r='10' fill='%2300E599'/%3E%3Ctext x='152' y='141' fill='%23FFFFFF' font-family='monospace' font-size='22' letter-spacing='4'%3ESPA.EXECUTIVOS // SYNAPTICA · ROIC ENGINE%3C/text%3E%3Ctext x='120' y='282' fill='%23FFFFFF' font-family='sans-serif' font-size='52' font-weight='700'%3EDo Clique ao ROIC L%C3%ADquido%3C/text%3E%3Ctext x='120' y='354' fill='%2300E599' font-family='sans-serif' font-size='28'%3EServer-Side Tracking · Tr%C3%A1fego Pago · Porto Velho &amp; RO%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SPA.Executivos // Synaptica" />
+  <meta name="twitter:description" content="Engenharia de aquisição rastreada, triagem automatizada e ROIC líquido." />
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Ctext x='120' y='310' fill='%2300E599' font-family='monospace' font-size='48'%3ESPA.EXECUTIVOS // ROIC%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,6 +66,13 @@
           "https://synapticaexecutivos.vercel.app/",
           "https://wa.me/5569981087781"
         ]
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://synapticaexecutivos.vercel.app/#sobre",
+        "url": "https://synapticaexecutivos.vercel.app/#sobre",
+        "name": "Sobre a SPA.Executivos // Synaptica",
+        "about": { "@id": "https://synapticaexecutivos.vercel.app/#organization" }
       },
       {
         "@type": "WebPage",
@@ -209,6 +229,7 @@
         <a href="#calculadora" class="hover:text-white">Calculadora ROIC</a>
         <a href="#perfis" class="hover:text-white">Perfis</a>
         <a href="#faq-organico" class="hover:text-white">FAQ</a>
+        <a href="#sobre" class="hover:text-white">Sobre</a>
       </nav>
       <a href="#triagem" class="btn-mint px-4 py-2 text-xs uppercase tracking-wider">Diagnóstico</a>
     </div>
@@ -476,6 +497,28 @@
       </div>
     </section>
 
+    <!-- 6C. SOBRE (ENTIDADE & ESCOPO) -->
+    <section id="sobre" class="border-b border-[var(--line)] py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Entidade &amp; Escopo</div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Sobre a SPA.Executivos · Synaptica</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="spotlight-card p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Base Operacional</h3>
+            <p class="text-sm text-[#9CA3AF]">Porto Velho, Ariquemes e Rondônia (BR), com atendimento direto via WhatsApp +55 69 98108-7781.</p>
+          </div>
+          <div class="spotlight-card p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Rastreio &amp; Conciliação</h3>
+            <p class="text-sm text-[#9CA3AF]">UTMs, click IDs e sessão <code class="text-[#00E599]">SYN-XXXX</code> persistidos em cookie de 90 dias, session e local storage.</p>
+          </div>
+          <div class="spotlight-card p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Perfis Atendidos</h3>
+            <p class="text-sm text-[#9CA3AF]">Executivos, Squads de Growth e Autônomos focados em ROAS auditado e ROIC líquido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. CTA FINAL + TRIAGEM + TELEMETRIA -->
     <section id="triagem" class="py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -519,6 +562,7 @@
             <div><strong class="text-white">Storage:</strong> cookie 90d + session + local</div>
           </div>
           <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" id="btn-llms" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar llms.txt</button>
             <button type="button" id="btn-robots" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar robots.txt</button>
             <button type="button" id="btn-sitemap" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar sitemap.xml</button>
           </div>
@@ -747,6 +791,9 @@
         a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
+      document.getElementById("btn-llms").addEventListener("click", function () {
+        dl("llms.txt", "# SPA.Executivos // Synaptica\n> Engenharia de aquisição 100% rastreada: do clique ao ROIC líquido.\n\n- URL: https://synapticaexecutivos.vercel.app/\n- Base: Porto Velho, Ariquemes e Rondônia (BR)\n- WhatsApp: +55 69 98108-7781\n", "text/plain;charset=utf-8");
+      });
       document.getElementById("btn-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://synapticaexecutivos.vercel.app/sitemap.xml\n", "text/plain;charset=utf-8"); });
       document.getElementById("btn-sitemap").addEventListener("click", function () {
         var d = new Date().toISOString().slice(0, 10);
