@@ -10,7 +10,7 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 
   <title>SPA.Executivos // Engenharia de Aquisição, ROIC &amp; ROAS Rastreado — RO</title>
-  <meta name="description" content="aquisição 100% rastreada: do clique ao ROIC líquido. Captação subnichada, triagem automatizada, e tráfego pago em Porto Velho, Ariquemes e Rondônia." />
+  <meta name="description" content="Aquisição rastreada do clique ao ROIC líquido via server-side, triagem e tráfego pago em Porto Velho, Ariquemes e Rondônia." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0A0A0C" />
   <link rel="canonical" href="https://synapticaexecutivos.vercel.app/" />
@@ -24,6 +24,8 @@
   <meta property="og:title" content="SPA.Executivos // Engenharia de Aquisição, ROIC &amp; ROAS Rastreado" />
   <meta property="og:description" content="Do clique ao ROIC líquido com tráfego pago rastreado, triagem automatizada e atribuição server-side." />
   <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Crect x='64' y='64' width='1072' height='502' rx='22' fill='%2316181D' stroke='rgba(0,229,153,0.45)'/%3E%3Ccircle cx='126' cy='132' r='10' fill='%2300E599'/%3E%3Ctext x='152' y='141' fill='%23FFFFFF' font-family='monospace' font-size='22' letter-spacing='4'%3ESPA.EXECUTIVOS // SYNAPTICA · ROIC ENGINE%3C/text%3E%3Ctext x='120' y='282' fill='%23FFFFFF' font-family='sans-serif' font-size='52' font-weight='700'%3EDo Clique ao ROIC L%C3%ADquido%3C/text%3E%3Ctext x='120' y='354' fill='%2300E599' font-family='sans-serif' font-size='28'%3EServer-Side Tracking · Tr%C3%A1fego Pago · Porto Velho &amp; RO%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SPA.Executivos // Synaptica" />
   <meta name="twitter:description" content="Engenharia de aquisição rastreada, triagem automatizada e ROIC líquido." />
@@ -585,7 +587,7 @@
       var COOKIE = "syn_attrib";
       var MAX_AGE = 60 * 60 * 24 * 90;
       var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","pos"];
-      var CAPI_ENDPOINT = ""; // opcional: endpoint HTTPS próprio quando subir Worker/Lambda
+      var CAPI_ENDPOINT = "";
 
       function readCookie(name) {
         var m = document.cookie.match("(?:^|; )" + name + "=([^;]*)");
