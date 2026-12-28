@@ -217,7 +217,6 @@
 </head>
 
 <body>
-  <!-- HEADER -->
   <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[#0A0A0C]/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
       <a href="#topo" class="flex items-center gap-2.5 no-underline">
@@ -238,7 +237,6 @@
   </header>
 
   <main id="topo">
-    <!-- 1. HERO + FLUXO ANIMADO -->
     <section class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-6 space-y-5">
@@ -322,7 +320,6 @@
       </div>
     </section>
 
-    <!-- 2. BARRA DE AUTORIDADE TÉCNICA -->
     <section class="border-b border-[var(--line)] bg-[#111318] py-6">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 mono text-xs text-[#9CA3AF]">
         <span class="uppercase tracking-widest text-[#10B981]">Stack Integrável</span>
@@ -337,7 +334,6 @@
       </div>
     </section>
 
-    <!-- 3. CEGUEIRA DE DADOS -->
     <section id="cegueira" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-3xl mb-8">
@@ -368,7 +364,6 @@
       </div>
     </section>
 
-    <!-- 4. BENTO GRID -->
     <section id="arquitetura" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-3xl mb-8">
@@ -401,7 +396,6 @@
       </div>
     </section>
 
-    <!-- 5. CALCULADORA -->
     <section id="calculadora" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="spotlight-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -441,7 +435,6 @@
       </div>
     </section>
 
-    <!-- 6. VISÃO POR PERFIL (3 TABS -> ROLA PARA CTA + DADOS COLETADOS) -->
     <section id="perfis" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Segmentação Técnica</div>
@@ -477,7 +470,6 @@
       </div>
     </section>
 
-    <!-- 6B. ORGÂNICO / AEO / GEO (FAQ + OPERAÇÃO) -->
     <section id="faq-organico" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// AEO · GEO · Governança</div>
@@ -499,7 +491,6 @@
       </div>
     </section>
 
-    <!-- 6C. SOBRE (ENTIDADE & ESCOPO) -->
     <section id="sobre" class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Entidade &amp; Escopo</div>
@@ -521,7 +512,6 @@
       </div>
     </section>
 
-    <!-- 7. CTA FINAL + TRIAGEM + TELEMETRIA -->
     <section id="triagem" class="py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form id="triage-form" class="lg:col-span-7 spotlight-card p-6 sm:p-8 space-y-4">
@@ -548,6 +538,23 @@
               </select>
             </div>
           </div>
+
+          <!-- Identificação antes da CTA do WhatsApp -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="f-name" class="mono text-xs text-[#9CA3AF] block mb-1.5">Seu nome</label>
+              <input id="f-name" type="text" placeholder="Ex.: Carlos Mendes" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label for="f-company" class="mono text-xs text-[#9CA3AF] block mb-1.5">Empresa (atua ou tem)</label>
+              <input id="f-company" type="text" placeholder="Ex.: Grupo Norte" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label for="f-handle" class="mono text-xs text-[#9CA3AF] block mb-1.5">@ pessoal ou profissional</label>
+              <input id="f-handle" type="text" placeholder="@carlosmendes" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 mono text-sm text-white" />
+            </div>
+          </div>
+
           <div>
             <label for="f-goal" class="mono text-xs text-[#9CA3AF] block mb-1.5">Gargalo principal</label>
             <input id="f-goal" type="text" placeholder="Ex.: rastrear ROAS real no server-side e reduzir perda de leads" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
@@ -558,6 +565,8 @@
         <aside id="dados-coletados" class="lg:col-span-5 spotlight-card p-6 space-y-4 mono text-xs">
           <div class="text-[#00E599] font-bold uppercase tracking-wider">// Telemetria &amp; Sessão (Dados Coletados)</div>
           <div class="space-y-1.5 text-[#9CA3AF] break-all">
+            <div><strong class="text-white">Contato:</strong> <span id="tel-name">não informado</span></div>
+            <div><strong class="text-white">Empresa / @:</strong> <span id="tel-company">não informada // @perfil</span></div>
             <div><strong class="text-white">Perfil Selecionado:</strong> <span id="tel-role">Executivo</span></div>
             <div><strong class="text-white">Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
             <div><strong class="text-white">Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
@@ -607,6 +616,11 @@
         var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", o = "";
         for (var i = 0; i < 6; i++) o += c.charAt(Math.floor(Math.random() * c.length));
         return (prefix || "EVT") + "-" + o;
+      }
+      function normalizeHandle(raw) {
+        var clean = (raw || "").replace(/^\/\/\s*/, "").trim();
+        if (!clean) return "@perfil";
+        return clean.charAt(0) === "@" ? clean : "@" + clean;
       }
 
       var sp = null;
@@ -752,6 +766,24 @@
       };
       var roleSelect = document.getElementById("f-role");
       var telRole = document.getElementById("tel-role");
+      var nameInput = document.getElementById("f-name");
+      var companyInput = document.getElementById("f-company");
+      var handleInput = document.getElementById("f-handle");
+      var telName = document.getElementById("tel-name");
+      var telCompany = document.getElementById("tel-company");
+
+      function syncTelemetryContact() {
+        var n = (nameInput && nameInput.value.trim()) || "não informado";
+        var c = (companyInput && companyInput.value.trim()) || "não informada";
+        var h = normalizeHandle(handleInput && handleInput.value);
+        if (telName) telName.textContent = n;
+        if (telCompany) telCompany.textContent = c + " // " + h;
+      }
+
+      [nameInput, companyInput, handleInput].forEach(function (inp) {
+        if (inp) inp.addEventListener("input", syncTelemetryContact);
+      });
+      syncTelemetryContact();
 
       document.querySelectorAll("[data-role-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -779,11 +811,21 @@
       if (form) {
         form.addEventListener("submit", function (e) {
           e.preventDefault();
+          var name = (nameInput && nameInput.value.trim()) || "não informado";
+          var company = (companyInput && companyInput.value.trim()) || "não informada";
+          var handle = normalizeHandle(handleInput && handleInput.value);
           var role = document.getElementById("f-role").value;
           var city = document.getElementById("f-city").value;
           var goal = document.getElementById("f-goal").value.trim() || "Diagnóstico de infraestrutura e ROIC";
-          var eventId = trackEvent("generate_lead", { role: role, city: city, method: "whatsapp_triage" });
-          var text = "Diagnóstico SPA.Executivos\nPerfil: " + role + "\nPraça: " + city + "\nObjetivo: " + goal + "\nSessão: " + ref + "\nEvento: " + eventId + "\nOrigem: " + waOriginSummary;
+          var eventId = trackEvent("generate_lead", {
+            lead_name: name,
+            lead_company: company,
+            lead_handle: handle,
+            role: role,
+            city: city,
+            method: "whatsapp_triage"
+          });
+          var text = "Diagnóstico SPA.Executivos\nNome: " + name + "\nEmpresa: " + company + " // " + handle + "\nPerfil: " + role + "\nPraça: " + city + "\nObjetivo: " + goal + "\nSessão: " + ref + "\nEvento: " + eventId + "\nOrigem: " + waOriginSummary;
           window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
         });
       }
@@ -807,3 +849,4 @@
   </script>
 </body>
 </html>
+```[cite: 8]
