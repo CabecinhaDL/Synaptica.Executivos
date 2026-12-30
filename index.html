@@ -86,6 +86,7 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://synapticaexecutivos.vercel.app/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -93,6 +94,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Capturamos UTMs, click IDs e código de sessão (SYN-XXXX) na borda, validamos o evento de triagem qualificada via webhook/server-side e conciliamos o custo de mídia com a receita líquida atribuída."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que a reunião inicial faz sentido para quem já opera com verba e patrimônio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Permite confrontar margem líquida, perda de leads, tempo de resposta e encaixe da infraestrutura antes de acelerar o tráfego pago."
             }
           },
           {
@@ -109,6 +118,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Ajuda na desambiguação da entidade quando há coerência temática e consistência de marca, sem substituir intenção de busca ou tráfego pago direcionado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como deduplicar conversões entre GA4 e CAPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cada triagem gera um event_id único enviado ao dataLayer/gtag e ao endpoint server-side via sendBeacon, preservando a sessão SYN-XXXX."
             }
           }
         ]
@@ -207,10 +224,27 @@
       color: var(--mint);
     }
 
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      color: var(--mint);
+      font-family: var(--font-mono);
+      transition: transform 200ms ease;
+    }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); }
+    .faq-item[open] { border-color: rgba(0, 229, 153, 0.45); }
+
     :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .beam-path, .pulse-dot { animation: none !important; }
+      .beam-path, .pulse-dot, .faq-plus { animation: none !important; transition: none !important; }
       .spotlight-card, .btn-mint { transition: none !important; }
     }
   </style>
@@ -229,7 +263,7 @@
         <a href="#arquitetura" class="hover:text-white">Arquitetura</a>
         <a href="#calculadora" class="hover:text-white">Calculadora ROIC</a>
         <a href="#perfis" class="hover:text-white">Perfis</a>
-        <a href="#faq-organico" class="hover:text-white">FAQ</a>
+        <a href="#faq" class="hover:text-white">Perguntas</a>
         <a href="#sobre" class="hover:text-white">Sobre</a>
       </nav>
       <a href="#triagem" class="btn-mint px-4 py-2 text-xs uppercase tracking-wider">Diagnóstico</a>
@@ -470,23 +504,69 @@
       </div>
     </section>
 
-    <section id="faq-organico" class="border-b border-[var(--line)] py-16 md:py-24">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// AEO · GEO · Governança</div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Respostas diretas para C-Level e agentes</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="spotlight-card p-6 space-y-2">
-            <h3 class="text-base font-bold text-white">Escritório fixo ou reunião agendada?</h3>
-            <p class="text-sm text-[#9CA3AF]">Operação remota/híbrida em Rondônia; reuniões presenciais ocorrem apenas mediante agendamento prévio na base de apoio do GMN.</p>
+    <!-- Perguntas Frequentes (acordeão alinhado com FAQPage) -->
+    <section id="faq" aria-labelledby="faq-heading" class="border-b border-[var(--line)] py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-5 space-y-6">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Perguntas Frequentes · Entrega &amp; Rastreio</div>
+            <h2 id="faq-heading" class="text-3xl sm:text-4xl font-bold text-white">Respostas diretas para C-Level, rastreadores e decisores</h2>
           </div>
-          <div class="spotlight-card p-6 space-y-2">
-            <h3 class="text-base font-bold text-white">Outros sites aumentam a indexação?</h3>
-            <p class="text-sm text-[#9CA3AF]">Ajudam na desambiguação da entidade quando há coerência real, mas o ganho comercial exige tráfego pago bem atribuído.</p>
-          </div>
-          <div class="spotlight-card p-6 space-y-2">
-            <h3 class="text-base font-bold text-white">Como deduplicar GA4 e CAPI?</h3>
-            <p class="text-sm text-[#9CA3AF]">Cada triagem gera um <code class="text-[#00E599]">event_id</code> único enviado ao <code class="text-white">dataLayer</code> e ao endpoint server-side via <code class="text-white">sendBeacon</code>.</p>
-          </div>
+          <p class="max-w-md text-sm text-[#9CA3AF]">Critérios de atribuição server-side, alinhamento antes da verba paga, governança de entidade e deduplicação GA4/CAPI.</p>
+        </div>
+
+        <div class="space-y-3">
+          <details open class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>1. Como rastrear ROAS real no Server-Side sem depender de CRM?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> Capturamos UTMs, click IDs e código de sessão (<code class="text-[#00E599]">SYN-XXXX</code>) na borda, validamos o evento de triagem qualificada via webhook/server-side e conciliamos o custo de mídia com a receita líquida atribuída.</p>
+              <div class="rounded-lg border border-[var(--line)] bg-[#111318] px-3.5 py-2 mono text-xs text-[#00E599]">Leitura: atribuição limpa evita escalar campanhas com ROAS inflado sem margem.</div>
+            </div>
+          </details>
+
+          <details class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>2. Por que a reunião inicial faz sentido para quem já opera com verba e patrimônio?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> Permite confrontar margem líquida, taxa de perda de leads, tempo de resposta e encaixe da infraestrutura antes de acelerar o tráfego pago.</p>
+              <div class="rounded-lg border border-[var(--line)] bg-[#111318] px-3.5 py-2 mono text-xs text-[#00E599]">Leitura: diagnóstico antes da escala protege caixa e CAC payback.</div>
+            </div>
+          </details>
+
+          <details class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>3. A SPA.Executivos tem escritório aberto ao público ou reuniões presenciais?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> A operação é remota e híbrida em Rondônia; reuniões presenciais ocorrem apenas mediante agendamento prévio na base de apoio do GMN.</p>
+            </div>
+          </details>
+
+          <details class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>4. Interligar outros sites no mesmo ecossistema aumenta a indexação semântica?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> Ajuda na desambiguação da entidade quando há coerência temática e consistência de marca, sem substituir intenção de busca ou tráfego pago direcionado.</p>
+            </div>
+          </details>
+
+          <details class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>5. Como deduplicar conversões entre GA4 e CAPI?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> Cada triagem gera um <code class="text-[#00E599]">event_id</code> único enviado ao <code class="text-white">dataLayer/gtag</code> e ao endpoint server-side via <code class="text-white">sendBeacon</code>, preservando a sessão <code class="text-[#00E599]">SYN-XXXX</code>.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -539,7 +619,6 @@
             </div>
           </div>
 
-          <!-- Identificação antes da CTA do WhatsApp -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="f-name" class="mono text-xs text-[#9CA3AF] block mb-1.5">Seu nome</label>
@@ -836,7 +915,7 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
       document.getElementById("btn-llms").addEventListener("click", function () {
-        dl("llms.txt", "# SPA.Executivos // Synaptica\n> Engenharia de aquisição 100% rastreada: do clique ao ROIC líquido.\n\n- URL: https://synapticaexecutivos.vercel.app/\n- Base: Porto Velho, Ariquemes e Rondônia (BR)\n- WhatsApp: +55 69 98108-7781\n", "text/plain;charset=utf-8");
+        dl("llms.txt", "# SPA.Executivos // Synaptica\n> Engenharia de aquisição 100% rastreada: do clique ao ROIC líquido.\n\n- URL: https://synapticaexecutivos.vercel.app/\n- Base: Porto Velho, Ariquemes e Rondônia (BR)\n- WhatsApp: +55 69 98108-7781\n- FAQ: Server-Side ROAS, Reunião Inicial, Agendamento RO, Desambiguação, Deduplicação GA4/CAPI\n", "text/plain;charset=utf-8");
       });
       document.getElementById("btn-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://synapticaexecutivos.vercel.app/sitemap.xml\n", "text/plain;charset=utf-8"); });
       document.getElementById("btn-sitemap").addEventListener("click", function () {
@@ -849,4 +928,3 @@
   </script>
 </body>
 </html>
-```[cite: 8]
