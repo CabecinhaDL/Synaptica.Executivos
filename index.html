@@ -145,6 +145,8 @@
       --muted: #9CA3AF;
       --emerald: #10B981;
       --mint: #00E599;
+      --scroll-p: 0;
+      --ease-exec: cubic-bezier(0.22, 1, 0.36, 1);
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
@@ -161,6 +163,29 @@
 
     section[id] { scroll-margin-top: 84px; }
     .mono { font-family: var(--font-mono); }
+
+    .scroll-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      z-index: 60;
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-p));
+      background: linear-gradient(90deg, #065f46, var(--emerald), var(--mint));
+      pointer-events: none;
+    }
+
+    .exec-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 520ms var(--ease-exec), transform 580ms var(--ease-exec);
+    }
+    .exec-reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     .spotlight-card {
       position: relative;
@@ -246,11 +271,14 @@
     @media (prefers-reduced-motion: reduce) {
       .beam-path, .pulse-dot, .faq-plus { animation: none !important; transition: none !important; }
       .spotlight-card, .btn-mint { transition: none !important; }
+      .exec-reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
 
 <body>
+  <div class="scroll-meter" aria-hidden="true"></div>
+
   <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[#0A0A0C]/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
       <a href="#topo" class="flex items-center gap-2.5 no-underline">
@@ -273,7 +301,7 @@
   <main id="topo">
     <section class="border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-6 space-y-5">
+        <div id="hero-copy" class="lg:col-span-6 space-y-5 will-change-transform">
           <div class="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 mono text-[11px] text-[#00E599]">
             <span class="h-1.5 w-1.5 rounded-full bg-[#00E599] pulse-dot"></span>
             <span>PORTO VELHO, ARIQUEMES &amp; RO · REUNIÕES SOB AGENDAMENTO</span>
@@ -292,7 +320,7 @@
             <a href="#calculadora" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-5 py-3.5 text-sm font-medium text-white hover:border-[#10B981]/50">Simular ROIC Recuperado</a>
           </div>
 
-          <div class="grid grid-cols-3 gap-3 pt-3">
+          <div id="kpi-row" class="grid grid-cols-3 gap-3 pt-3">
             <div class="spotlight-card p-3.5">
               <div class="mono text-[10px] text-[#9CA3AF]">ROAS AUDITADO</div>
               <div class="mono text-xl sm:text-2xl font-bold text-[#00E599] ticker" data-target="4.8" data-suffix="x" data-decimals="1">0.0x</div>
@@ -308,7 +336,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-6 spotlight-card p-5 sm:p-6">
+        <div id="hero-pipeline" class="lg:col-span-6 spotlight-card p-5 sm:p-6 will-change-transform">
           <div class="flex items-center justify-between gap-2 mb-4">
             <span class="mono text-xs font-semibold text-[#00E599]">PIPELINE // ATRIBUIÇÃO SEM CRM</span>
             <span class="mono text-[11px] text-[#9CA3AF]" id="hero-session-badge">SYN-0000</span>
@@ -368,7 +396,7 @@
       </div>
     </section>
 
-    <section id="cegueira" class="border-b border-[var(--line)] py-16 md:py-24">
+    <section id="cegueira" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-3xl mb-8">
           <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// SXO · Atribuição</div>
@@ -398,7 +426,7 @@
       </div>
     </section>
 
-    <section id="arquitetura" class="border-b border-[var(--line)] py-16 md:py-24">
+    <section id="arquitetura" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-3xl mb-8">
           <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Bento Técnico</div>
@@ -430,7 +458,7 @@
       </div>
     </section>
 
-    <section id="calculadora" class="border-b border-[var(--line)] py-16 md:py-24">
+    <section id="calculadora" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="spotlight-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-4">
@@ -469,7 +497,7 @@
       </div>
     </section>
 
-    <section id="perfis" class="border-b border-[var(--line)] py-16 md:py-24">
+    <section id="perfis" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Segmentação Técnica</div>
         <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Argumento por perfil de decisor</h2>
@@ -504,8 +532,7 @@
       </div>
     </section>
 
-    <!-- Perguntas Frequentes (acordeão alinhado com FAQPage) -->
-    <section id="faq" aria-labelledby="faq-heading" class="border-b border-[var(--line)] py-16 md:py-24">
+    <section id="faq" aria-labelledby="faq-heading" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5 space-y-6">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -571,7 +598,7 @@
       </div>
     </section>
 
-    <section id="sobre" class="border-b border-[var(--line)] py-16 md:py-24">
+    <section id="sobre" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Entidade &amp; Escopo</div>
         <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Sobre a SPA.Executivos · Synaptica</h2>
@@ -592,7 +619,7 @@
       </div>
     </section>
 
-    <section id="triagem" class="py-16 md:py-24">
+    <section id="triagem" class="exec-reveal py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form id="triage-form" class="lg:col-span-7 spotlight-card p-6 sm:p-8 space-y-4">
           <div class="flex items-center justify-between gap-2">
@@ -655,7 +682,9 @@
             <button type="button" id="btn-llms" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar llms.txt</button>
             <button type="button" id="btn-robots" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar robots.txt</button>
             <button type="button" id="btn-sitemap" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-white hover:border-[#00E599]">Baixar sitemap.xml</button>
+            <button type="button" id="btn-copy-payload" class="rounded border border-[var(--line)] bg-[#111318] px-3 py-1.5 text-[#00E599] hover:border-[#00E599]">Copiar JSON</button>
           </div>
+          <div id="tel-feedback" class="text-[11px] text-[#00E599]" role="status" aria-live="polite"></div>
         </aside>
       </div>
     </section>
@@ -774,6 +803,23 @@
         fwa.addEventListener("click", function () { trackEvent("whatsapp_click", { placement: "footer" }); });
       }
 
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var heroCopy = document.getElementById("hero-copy");
+      var heroPipeline = document.getElementById("hero-pipeline");
+
+      function onScroll() {
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var p = Math.min(1, Math.max(0, window.scrollY / max));
+        document.documentElement.style.setProperty("--scroll-p", p.toFixed(4));
+        if (!reduced && window.scrollY < 900) {
+          var dy = window.scrollY * 0.05;
+          if (heroCopy) heroCopy.style.transform = "translate3d(0," + (-dy * 0.4).toFixed(1) + "px,0)";
+          if (heroPipeline) heroPipeline.style.transform = "translate3d(0," + (dy * 0.35).toFixed(1) + "px,0)";
+        }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
       document.querySelectorAll(".spotlight-card").forEach(function (card) {
         card.addEventListener("mousemove", function (e) {
           var r = card.getBoundingClientRect();
@@ -782,11 +828,14 @@
         });
       });
 
-      document.querySelectorAll(".ticker").forEach(function (el) {
+      function animateTicker(el) {
+        if (el.dataset.done === "1") return;
+        el.dataset.done = "1";
         var target = parseFloat(el.dataset.target || "0");
         var dec = parseInt(el.dataset.decimals || "0", 10);
         var pre = el.dataset.prefix || "";
         var suf = el.dataset.suffix || "";
+        if (reduced) { el.textContent = pre + target.toFixed(dec) + suf; return; }
         var start = performance.now(), dur = 900;
         function step(now) {
           var p = Math.min(1, (now - start) / dur);
@@ -795,7 +844,38 @@
           if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
-      });
+      }
+
+      var kpiRow = document.getElementById("kpi-row");
+      var tickers = Array.prototype.slice.call(document.querySelectorAll(".ticker"));
+      if (kpiRow && "IntersectionObserver" in window && !reduced) {
+        var kpiIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              tickers.forEach(animateTicker);
+              kpiIo.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        kpiIo.observe(kpiRow);
+      } else {
+        tickers.forEach(animateTicker);
+      }
+
+      var reveals = Array.prototype.slice.call(document.querySelectorAll(".exec-reveal"));
+      if ("IntersectionObserver" in window && !reduced) {
+        var revIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-in");
+              revIo.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { revIo.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("is-in"); });
+      }
 
       var slider = document.getElementById("compare-slider");
       var label = document.getElementById("compare-label");
@@ -830,7 +910,6 @@
         var header = document.querySelector("header");
         var offset = (header ? header.getBoundingClientRect().height : 72) + 18;
         var top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
         target.querySelectorAll(".spotlight-card").forEach(function (card) {
           card.classList.add("target-pulse");
@@ -872,6 +951,11 @@
           document.getElementById("role-title").textContent = r.title;
           document.getElementById("role-desc").textContent = r.desc;
           document.getElementById("role-deliverables").innerHTML = r.tags.map(function (t) { return '<span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">' + t + '</span>'; }).join("");
+          var panel = document.getElementById("role-panel");
+          if (panel) {
+            panel.classList.add("target-pulse");
+            window.setTimeout(function () { panel.classList.remove("target-pulse"); }, 700);
+          }
           if (roleSelect) roleSelect.value = r.selectVal;
           if (telRole) telRole.textContent = r.selectVal;
           trackEvent("role_tab_select", { role_key: key });
@@ -906,6 +990,25 @@
           });
           var text = "Diagnóstico SPA.Executivos\nNome: " + name + "\nEmpresa: " + company + " // " + handle + "\nPerfil: " + role + "\nPraça: " + city + "\nObjetivo: " + goal + "\nSessão: " + ref + "\nEvento: " + eventId + "\nOrigem: " + waOriginSummary;
           window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+        });
+      }
+
+      var copyBtn = document.getElementById("btn-copy-payload");
+      var telFeedback = document.getElementById("tel-feedback");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var snap = {
+            session_ref: ref,
+            role: roleSelect ? roleSelect.value : "Executivo",
+            lead_name: nameInput ? nameInput.value.trim() : "",
+            lead_company: companyInput ? companyInput.value.trim() : "",
+            lead_handle: normalizeHandle(handleInput ? handleInput.value : ""),
+            attribution: utms
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(JSON.stringify(snap, null, 2)).catch(function () {});
+          }
+          if (telFeedback) telFeedback.textContent = "JSON da sessão copiado.";
         });
       }
 
