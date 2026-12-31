@@ -259,6 +259,11 @@
     }
     .btn-mint:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
+    .cta-locked {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
     .tab-btn[aria-selected="true"] {
       background: rgba(16, 185, 129, 0.12);
       border-color: var(--mint);
@@ -734,23 +739,24 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label for="f-name" class="mono text-xs text-[#9CA3AF] block mb-1.5">Seu nome</label>
-              <input id="f-name" type="text" placeholder="Ex.: Carlos Mendes" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
+              <label for="f-name" class="mono text-xs text-[#9CA3AF] block mb-1.5">Seu nome *</label>
+              <input id="f-name" type="text" required placeholder="Ex.: Carlos Mendes" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
             </div>
             <div>
               <label for="f-company" class="mono text-xs text-[#9CA3AF] block mb-1.5">Empresa (atua ou tem)</label>
               <input id="f-company" type="text" placeholder="Ex.: Grupo Norte" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
             </div>
             <div>
-              <label for="f-handle" class="mono text-xs text-[#9CA3AF] block mb-1.5">@ pessoal ou profissional</label>
-              <input id="f-handle" type="text" placeholder="@carlosmendes" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 mono text-sm text-white" />
+              <label for="f-handle" class="mono text-xs text-[#9CA3AF] block mb-1.5">@ pessoal ou profissional *</label>
+              <input id="f-handle" type="text" required placeholder="@carlosmendes" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 mono text-sm text-white" />
             </div>
           </div>
 
           <div>
-            <label for="f-goal" class="mono text-xs text-[#9CA3AF] block mb-1.5">Gargalo principal</label>
-            <input id="f-goal" type="text" placeholder="Ex.: rastrear ROAS real no server-side e reduzir perda de leads" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
+            <label for="f-goal" class="mono text-xs text-[#9CA3AF] block mb-1.5">Gargalo principal *</label>
+            <input id="f-goal" type="text" required placeholder="Ex.: rastrear ROAS real no server-side e reduzir perda de leads" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white" />
           </div>
+          <p id="form-gate-msg" role="status" aria-live="polite" class="hidden rounded-lg border border-[#00E599]/40 bg-[#10B981]/10 px-3.5 py-2 mono text-xs text-[#00E599]"></p>
           <button id="cta-triagem-submit" type="submit" class="btn-mint w-full py-3.5 text-sm">Enviar Triagem para WhatsApp (69) 98108-7781 &rarr;</button>
         </form>
 
@@ -780,10 +786,11 @@
   <footer class="border-t border-[var(--line)] py-8 mono text-xs text-[#9CA3AF]">
     <div class="mx-auto max-w-6xl px-5 space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <a id="footer-wa-800" data-footer-faixa="Mídia R$ 800/mês (Entrada)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-4 py-3 text-center text-white hover:border-[#00E599]">R$ 800/mês · Entrada &rarr;</a>
-        <a id="footer-wa-1500" data-footer-faixa="Mídia R$ 1.500/mês (Tração)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-mint px-4 py-3 text-center">R$ 1.500/mês · Tração &rarr;</a>
-        <a id="footer-wa-3000" data-footer-faixa="Mídia R$ 3.000+/mês (Escala)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-4 py-3 text-center text-white hover:border-[#00E599]">R$ 3.000+/mês · Escala &rarr;</a>
+        <a id="footer-wa-800" data-footer-faixa="Mídia R$ 800/mês (Entrada)" aria-disabled="true" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="cta-locked rounded-lg border border-[var(--line)] bg-[#16181D] px-4 py-3 text-center text-white hover:border-[#00E599]">R$ 800/mês · Entrada &rarr;</a>
+        <a id="footer-wa-1500" data-footer-faixa="Mídia R$ 1.500/mês (Tração)" aria-disabled="true" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-mint cta-locked px-4 py-3 text-center">R$ 1.500/mês · Tração &rarr;</a>
+        <a id="footer-wa-3000" data-footer-faixa="Mídia R$ 3.000+/mês (Escala)" aria-disabled="true" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="cta-locked rounded-lg border border-[var(--line)] bg-[#16181D] px-4 py-3 text-center text-white hover:border-[#00E599]">R$ 3.000+/mês · Escala &rarr;</a>
       </div>
+      <p id="footer-gate-status" role="status" aria-live="polite" class="rounded-lg border border-[var(--line)] bg-[#111318] px-4 py-2.5 text-[#00E599]">Preencha Nome, @ e Gargalo na triagem para liberar as 3 CTAs do WhatsApp.</p>
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-4">
         <span>SPA.EXECUTIVOS · SYNAPTICA · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
         <a href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-[#00E599] underline">WhatsApp (69) 98108-7781</a>
@@ -825,7 +832,7 @@
       }
       function normalizeHandle(raw) {
         var clean = (raw || "").replace(/^\/\/\s*/, "").trim();
-        if (!clean) return "@perfil";
+        if (!clean) return "";
         return clean.charAt(0) === "@" ? clean : "@" + clean;
       }
 
@@ -935,6 +942,8 @@
       var telTraffic = document.getElementById("tel-traffic");
       var activeFaixaLabel = document.getElementById("active-faixa-label");
       var footerCtas = Array.prototype.slice.call(document.querySelectorAll("a[data-footer-faixa]"));
+      var footerGateStatus = document.getElementById("footer-gate-status");
+      var formGateMsg = document.getElementById("form-gate-msg");
 
       var roleSelect = document.getElementById("f-role");
       var citySelect = document.getElementById("f-city");
@@ -946,10 +955,18 @@
       var telName = document.getElementById("tel-name");
       var telCompany = document.getElementById("tel-company");
 
+      function getMissingLeadFields() {
+        var missing = [];
+        if (!nameInput || !nameInput.value.trim()) missing.push({ label: "Nome", el: nameInput });
+        if (!handleInput || !normalizeHandle(handleInput.value)) missing.push({ label: "@", el: handleInput });
+        if (!goalInput || !goalInput.value.trim()) missing.push({ label: "Gargalo principal", el: goalInput });
+        return missing;
+      }
+
       function buildWaText(faixaOverride) {
         var name = (nameInput && nameInput.value.trim()) || "não informado";
         var company = (companyInput && companyInput.value.trim()) || "não informada";
-        var handle = normalizeHandle(handleInput && handleInput.value);
+        var handle = normalizeHandle(handleInput && handleInput.value) || "@perfil";
         var role = (roleSelect && roleSelect.value) || "Executivo";
         var city = (citySelect && citySelect.value) || "Porto Velho/RO";
         var faixa = faixaOverride || (trafficSelect && trafficSelect.value) || "Mídia R$ 1.500/mês (Tração)";
@@ -970,16 +987,48 @@
       function syncTelemetryContact() {
         var n = (nameInput && nameInput.value.trim()) || "não informado";
         var c = (companyInput && companyInput.value.trim()) || "não informada";
-        var h = normalizeHandle(handleInput && handleInput.value);
+        var h = normalizeHandle(handleInput && handleInput.value) || "@perfil";
         var f = (trafficSelect && trafficSelect.value) || "Mídia R$ 1.500/mês (Tração)";
+        var missing = getMissingLeadFields();
+        var ready = missing.length === 0;
+
         if (telName) telName.textContent = n;
         if (telCompany) telCompany.textContent = c + " // " + h;
         if (telTraffic) telTraffic.textContent = f;
         if (activeFaixaLabel) activeFaixaLabel.textContent = f;
+
         footerCtas.forEach(function (cta) {
           var fk = cta.getAttribute("data-footer-faixa") || f;
           cta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildWaText(fk));
+          cta.setAttribute("aria-disabled", String(!ready));
+          cta.classList.toggle("cta-locked", !ready);
         });
+
+        if (footerGateStatus) {
+          if (ready) {
+            footerGateStatus.textContent = "Dados completos (" + n + " · " + h + "). Escolha a faixa no rodapé para abrir o WhatsApp.";
+          } else {
+            footerGateStatus.textContent = "Bloqueado até preencher: " + missing.map(function (m) { return m.label; }).join(", ") + ".";
+          }
+        }
+        if (ready && formGateMsg) formGateMsg.classList.add("hidden");
+      }
+
+      function requireLeadDataOrFocus(faixaLabel) {
+        var missing = getMissingLeadFields();
+        if (!missing.length) return true;
+        var text = "Preencha " + missing.map(function (m) { return m.label; }).join(", ") + " antes de chamar no WhatsApp" + (faixaLabel ? " (" + faixaLabel + ")" : "") + ".";
+        if (formGateMsg) {
+          formGateMsg.textContent = text;
+          formGateMsg.classList.remove("hidden");
+        }
+        if (footerGateStatus) footerGateStatus.textContent = text;
+        scrollWatchdog("#triagem", true);
+        var first = missing[0] && missing[0].el;
+        if (first && typeof first.focus === "function") {
+          window.setTimeout(function () { first.focus(); }, 220);
+        }
+        return false;
       }
 
       [nameInput, companyInput, handleInput, goalInput].forEach(function (inp) {
@@ -996,14 +1045,23 @@
           syncTelemetryContact();
           trackEvent("traffic_tier_select", { faixa: faixa });
           scrollWatchdog("#triagem", true);
+          var missing = getMissingLeadFields();
+          var first = missing[0] && missing[0].el;
+          if (first && typeof first.focus === "function") {
+            window.setTimeout(function () { first.focus(); }, 260);
+          }
         });
       });
 
       footerCtas.forEach(function (cta) {
-        cta.addEventListener("click", function () {
+        cta.addEventListener("click", function (e) {
           var faixa = cta.getAttribute("data-footer-faixa") || "";
           if (faixa && trafficSelect) trafficSelect.value = faixa;
           syncTelemetryContact();
+          if (!requireLeadDataOrFocus(faixa)) {
+            e.preventDefault();
+            return;
+          }
           trackEvent("whatsapp_click", { placement: "footer", faixa: faixa });
         });
       });
@@ -1147,12 +1205,13 @@
       if (form) {
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var name = (nameInput && nameInput.value.trim()) || "não informado";
+          var faixa = trafficSelect ? trafficSelect.value : "Mídia R$ 1.500/mês (Tração)";
+          if (!requireLeadDataOrFocus(faixa)) return;
+          var name = nameInput.value.trim();
           var company = (companyInput && companyInput.value.trim()) || "não informada";
-          var handle = normalizeHandle(handleInput && handleInput.value);
+          var handle = normalizeHandle(handleInput.value);
           var role = roleSelect ? roleSelect.value : "Executivo";
           var city = citySelect ? citySelect.value : "Porto Velho/RO";
-          var faixa = trafficSelect ? trafficSelect.value : "Mídia R$ 1.500/mês (Tração)";
           var eventId = trackEvent("generate_lead", {
             lead_name: name,
             lead_company: company,
