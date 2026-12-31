@@ -127,6 +127,22 @@
               "@type": "Answer",
               "text": "Cada triagem gera um event_id único enviado ao dataLayer/gtag e ao endpoint server-side via sendBeacon, preservando a sessão SYN-XXXX."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais são as faixas de tráfego pago (R$ 800, R$ 1.500 e R$ 3.000+/mês)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Entrada em R$ 800/mês para validação local, Tração em R$ 1.500/mês para teste contínuo e Escala em R$ 3.000+/mês para multi-frente e conciliação de ROIC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que a triagem vem antes de abrir o WhatsApp no rodapé?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para o lead não chegar sem contexto: perfil, praça, gargalo, faixa de mídia e sessão SYN-XXXX seguem juntos no handoff."
+            }
           }
         ]
       }
@@ -287,10 +303,10 @@
         <span class="hidden sm:inline mono text-[11px] text-[#9CA3AF] border-l border-[var(--line)] pl-2.5">SYNAPTICA · ROIC ENGINE</span>
       </a>
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[#9CA3AF]">
-        <a href="#cegueira" class="hover:text-white">Cegueira de Dados</a>
+        <a href="#cegueira" class="hover:text-white">Cegueira</a>
         <a href="#arquitetura" class="hover:text-white">Arquitetura</a>
-        <a href="#calculadora" class="hover:text-white">Calculadora ROIC</a>
-        <a href="#perfis" class="hover:text-white">Perfis</a>
+        <a href="#trafego" class="hover:text-white">Tráfego</a>
+        <a href="#calculadora" class="hover:text-white">ROIC</a>
         <a href="#faq" class="hover:text-white">Perguntas</a>
         <a href="#sobre" class="hover:text-white">Sobre</a>
       </nav>
@@ -317,7 +333,8 @@
 
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="#triagem" class="btn-mint px-6 py-3.5 text-sm">Agendar Diagnóstico de Infraestrutura &rarr;</a>
-            <a href="#calculadora" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-5 py-3.5 text-sm font-medium text-white hover:border-[#10B981]/50">Simular ROIC Recuperado</a>
+            <a href="#trafego" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-5 py-3.5 text-sm font-medium text-white hover:border-[#10B981]/50">Faixas de Tráfego</a>
+            <a href="#calculadora" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-5 py-3.5 text-sm font-medium text-white hover:border-[#10B981]/50">Simular ROIC</a>
           </div>
 
           <div id="kpi-row" class="grid grid-cols-3 gap-3 pt-3">
@@ -458,6 +475,47 @@
       </div>
     </section>
 
+    <section id="trafego" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-5 space-y-6">
+        <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div>
+            <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Tráfego Pago &amp; Verbas</div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Faixas de mídia sobre a casa pronta</h2>
+          </div>
+          <span class="mono text-xs text-[#9CA3AF]">Faixa ativa: <strong id="active-faixa-label" class="text-[#00E599]">não selecionada</strong></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="spotlight-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="mono text-xs text-[#10B981]">FAIXA 01 // ENTRADA</div>
+              <div class="mono text-2xl font-bold text-white mt-2">R$ 800/mês</div>
+              <p class="text-sm text-[#9CA3AF] mt-2">Validação local, amarração de UTMs e leitura inicial de CPL qualificado.</p>
+            </div>
+            <button type="button" data-select-traffic="Mídia R$ 800/mês (Entrada)" class="mt-5 w-full rounded-lg border border-[var(--line)] bg-[#111318] px-4 py-2.5 mono text-xs text-white hover:border-[#00E599]">Selecionar R$ 800 &rarr;</button>
+          </div>
+
+          <div class="spotlight-card p-6 border-[#00E599]/50 flex flex-col justify-between">
+            <div>
+              <div class="mono text-xs text-[#00E599]">FAIXA 02 // TRAÇÃO</div>
+              <div class="mono text-2xl font-bold text-white mt-2">R$ 1.500/mês</div>
+              <p class="text-sm text-[#9CA3AF] mt-2">Operação contínua, teste de criativos e triagem automática antes do WhatsApp.</p>
+            </div>
+            <button type="button" data-select-traffic="Mídia R$ 1.500/mês (Tração)" class="btn-mint mt-5 w-full px-4 py-2.5 mono text-xs">Selecionar R$ 1.500 &rarr;</button>
+          </div>
+
+          <div class="spotlight-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="mono text-xs text-[#10B981]">FAIXA 03 // ESCALA</div>
+              <div class="mono text-2xl font-bold text-white mt-2">R$ 3.000+/mês</div>
+              <p class="text-sm text-[#9CA3AF] mt-2">Multi-frente, deduplicação GA4/CAPI e conciliação de ROIC líquido.</p>
+            </div>
+            <button type="button" data-select-traffic="Mídia R$ 3.000+/mês (Escala)" class="mt-5 w-full rounded-lg border border-[var(--line)] bg-[#111318] px-4 py-2.5 mono text-xs text-white hover:border-[#00E599]">Selecionar R$ 3.000+ &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="calculadora" class="exec-reveal border-b border-[var(--line)] py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="spotlight-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -527,7 +585,7 @@
               <span class="rounded border border-[#00E599]/30 bg-[#10B981]/10 px-3 py-1">Linha de Base</span>
             </div>
           </div>
-          <a href="#triagem" class="btn-mint shrink-0 px-5 py-3 text-xs uppercase tracking-wider">Ir para CTA &amp; Dados &darr;</a>
+          <a href="#triagem" data-scroll-target="#triagem" class="btn-mint shrink-0 px-5 py-3 text-xs uppercase tracking-wider">Ir para CTA &amp; Dados &darr;</a>
         </div>
       </div>
     </section>
@@ -539,7 +597,7 @@
             <div class="mono text-xs uppercase tracking-[0.2em] text-[#00E599] mb-2">// Perguntas Frequentes · Entrega &amp; Rastreio</div>
             <h2 id="faq-heading" class="text-3xl sm:text-4xl font-bold text-white">Respostas diretas para C-Level, rastreadores e decisores</h2>
           </div>
-          <p class="max-w-md text-sm text-[#9CA3AF]">Critérios de atribuição server-side, alinhamento antes da verba paga, governança de entidade e deduplicação GA4/CAPI.</p>
+          <p class="max-w-md text-sm text-[#9CA3AF]">Critérios de atribuição server-side, faixas de tráfego pago, governança de entidade e deduplicação GA4/CAPI.</p>
         </div>
 
         <div class="space-y-3">
@@ -594,6 +652,26 @@
               <p><strong class="text-white">Resposta:</strong> Cada triagem gera um <code class="text-[#00E599]">event_id</code> único enviado ao <code class="text-white">dataLayer/gtag</code> e ao endpoint server-side via <code class="text-white">sendBeacon</code>, preservando a sessão <code class="text-[#00E599]">SYN-XXXX</code>.</p>
             </div>
           </details>
+
+          <details class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>6. Como funcionam as faixas de tráfego pago (R$ 800, R$ 1.500 e R$ 3.000+/mês)?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> <strong class="text-white">R$ 800/mês</strong> valida origem local; <strong class="text-white">R$ 1.500/mês</strong> sustenta testes contínuos e triagem; <strong class="text-white">R$ 3.000+/mês</strong> opera multi-frente com conciliação de ROIC.</p>
+            </div>
+          </details>
+
+          <details class="faq-item spotlight-card p-5">
+            <summary class="text-sm sm:text-base font-semibold text-white">
+              <span>7. Por que a triagem e os dados vêm antes do envio final no WhatsApp?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+              <p><strong class="text-white">Resposta:</strong> Evita lead sem contexto. Perfil, praça, gargalo, faixa de mídia, nome, <code class="text-[#00E599]">@</code> e sessão <code class="text-[#00E599]">SYN-XXXX</code> seguem juntos no handoff.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -624,10 +702,10 @@
         <form id="triage-form" class="lg:col-span-7 spotlight-card p-6 sm:p-8 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <span class="mono text-xs uppercase tracking-[0.2em] text-[#00E599]">// Triagem Inteligente</span>
-            <a href="#perfis" class="mono text-[11px] text-[#9CA3AF] hover:text-[#00E599]">&uarr; Trocar perfil</a>
+            <a href="#perfis" data-scroll-target="#perfis" class="mono text-[11px] text-[#9CA3AF] hover:text-[#00E599]">&uarr; Trocar perfil</a>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white">Solicitar Diagnóstico de Infraestrutura</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="f-role" class="mono text-xs text-[#9CA3AF] block mb-1.5">Perfil</label>
               <select id="f-role" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white">
@@ -642,6 +720,14 @@
                 <option value="Porto Velho/RO">Porto Velho / RO</option>
                 <option value="Ariquemes/RO">Ariquemes / RO</option>
                 <option value="Rondônia / Nacional">Rondônia / Nacional</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-traffic" class="mono text-xs text-[#9CA3AF] block mb-1.5">Faixa de Tráfego</label>
+              <select id="f-traffic" class="w-full rounded-lg border border-[var(--line)] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-white">
+                <option value="Mídia R$ 800/mês (Entrada)">R$ 800/mês · Entrada</option>
+                <option value="Mídia R$ 1.500/mês (Tração)" selected>R$ 1.500/mês · Tração</option>
+                <option value="Mídia R$ 3.000+/mês (Escala)">R$ 3.000+/mês · Escala</option>
               </select>
             </div>
           </div>
@@ -674,6 +760,7 @@
             <div><strong class="text-white">Contato:</strong> <span id="tel-name">não informado</span></div>
             <div><strong class="text-white">Empresa / @:</strong> <span id="tel-company">não informada // @perfil</span></div>
             <div><strong class="text-white">Perfil Selecionado:</strong> <span id="tel-role">Executivo</span></div>
+            <div><strong class="text-white">Faixa de Tráfego:</strong> <span id="tel-traffic" class="text-[#00E599]">Mídia R$ 1.500/mês (Tração)</span></div>
             <div><strong class="text-white">Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
             <div><strong class="text-white">Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
             <div><strong class="text-white">Storage:</strong> cookie 90d + session + local</div>
@@ -690,10 +777,17 @@
     </section>
   </main>
 
-  <footer class="border-t border-[var(--line)] py-6 mono text-xs text-[#9CA3AF]">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5">
-      <span>SPA.EXECUTIVOS · SYNAPTICA · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
-      <a id="footer-wa" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-[#00E599] underline">WhatsApp (69) 98108-7781</a>
+  <footer class="border-t border-[var(--line)] py-8 mono text-xs text-[#9CA3AF]">
+    <div class="mx-auto max-w-6xl px-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a id="footer-wa-800" data-footer-faixa="Mídia R$ 800/mês (Entrada)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-4 py-3 text-center text-white hover:border-[#00E599]">R$ 800/mês · Entrada &rarr;</a>
+        <a id="footer-wa-1500" data-footer-faixa="Mídia R$ 1.500/mês (Tração)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-mint px-4 py-3 text-center">R$ 1.500/mês · Tração &rarr;</a>
+        <a id="footer-wa-3000" data-footer-faixa="Mídia R$ 3.000+/mês (Escala)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--line)] bg-[#16181D] px-4 py-3 text-center text-white hover:border-[#00E599]">R$ 3.000+/mês · Escala &rarr;</a>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-4">
+        <span>SPA.EXECUTIVOS · SYNAPTICA · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
+        <a href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-[#00E599] underline">WhatsApp (69) 98108-7781</a>
+      </div>
     </div>
   </footer>
 
@@ -705,6 +799,10 @@
       var MAX_AGE = 60 * 60 * 24 * 90;
       var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","pos"];
       var CAPI_ENDPOINT = "";
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      window.addEventListener("error", function () { /* vigia: não trava navegação */ });
+      window.addEventListener("unhandledrejection", function () { /* vigia: não trava navegação */ });
 
       function readCookie(name) {
         var m = document.cookie.match("(?:^|; )" + name + "=([^;]*)");
@@ -797,25 +895,133 @@
         return eventId;
       }
 
-      var fwa = document.getElementById("footer-wa");
-      if (fwa) {
-        fwa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Olá! Quero falar sobre infraestrutura de aquisição rastreada.\nSessão: " + ref + " | Origem: " + waOriginSummary);
-        fwa.addEventListener("click", function () { trackEvent("whatsapp_click", { placement: "footer" }); });
+      /* Vigia de scroll: evita erro de alvo ausente, NaN ou travamento em anchor */
+      function scrollWatchdog(selectorOrEl, pulse) {
+        try {
+          var target = typeof selectorOrEl === "string" ? document.querySelector(selectorOrEl) : selectorOrEl;
+          if (!target || !target.isConnected) return false;
+          var header = document.querySelector("header");
+          var offset = (header ? header.getBoundingClientRect().height : 72) + 18;
+          var rect = target.getBoundingClientRect();
+          if (!Number.isFinite(rect.top) || !Number.isFinite(window.scrollY)) return false;
+          var top = Math.max(0, Math.round(rect.top + window.scrollY - offset));
+          window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+          if (pulse) {
+            target.querySelectorAll(".spotlight-card").forEach(function (card) {
+              card.classList.add("target-pulse");
+              window.setTimeout(function () { card.classList.remove("target-pulse"); }, 1100);
+            });
+          }
+          return true;
+        } catch (e) {
+          try { if (selectorOrEl && selectorOrEl.scrollIntoView) selectorOrEl.scrollIntoView({ block: "start" }); } catch (_) {}
+          return false;
+        }
       }
 
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var href = a.getAttribute("href");
+          if (!href || href === "#") return;
+          var target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            scrollWatchdog(target, href === "#triagem");
+          }
+        });
+      });
+
+      var trafficSelect = document.getElementById("f-traffic");
+      var telTraffic = document.getElementById("tel-traffic");
+      var activeFaixaLabel = document.getElementById("active-faixa-label");
+      var footerCtas = Array.prototype.slice.call(document.querySelectorAll("a[data-footer-faixa]"));
+
+      var roleSelect = document.getElementById("f-role");
+      var citySelect = document.getElementById("f-city");
+      var goalInput = document.getElementById("f-goal");
+      var telRole = document.getElementById("tel-role");
+      var nameInput = document.getElementById("f-name");
+      var companyInput = document.getElementById("f-company");
+      var handleInput = document.getElementById("f-handle");
+      var telName = document.getElementById("tel-name");
+      var telCompany = document.getElementById("tel-company");
+
+      function buildWaText(faixaOverride) {
+        var name = (nameInput && nameInput.value.trim()) || "não informado";
+        var company = (companyInput && companyInput.value.trim()) || "não informada";
+        var handle = normalizeHandle(handleInput && handleInput.value);
+        var role = (roleSelect && roleSelect.value) || "Executivo";
+        var city = (citySelect && citySelect.value) || "Porto Velho/RO";
+        var faixa = faixaOverride || (trafficSelect && trafficSelect.value) || "Mídia R$ 1.500/mês (Tração)";
+        var goal = (goalInput && goalInput.value.trim()) || "Diagnóstico de infraestrutura e ROIC";
+        return [
+          "Diagnóstico SPA.Executivos",
+          "Nome: " + name,
+          "Empresa: " + company + " // " + handle,
+          "Perfil: " + role,
+          "Praça: " + city,
+          "Faixa: " + faixa,
+          "Objetivo: " + goal,
+          "Sessão: " + ref,
+          "Origem: " + waOriginSummary
+        ].join("\n");
+      }
+
+      function syncTelemetryContact() {
+        var n = (nameInput && nameInput.value.trim()) || "não informado";
+        var c = (companyInput && companyInput.value.trim()) || "não informada";
+        var h = normalizeHandle(handleInput && handleInput.value);
+        var f = (trafficSelect && trafficSelect.value) || "Mídia R$ 1.500/mês (Tração)";
+        if (telName) telName.textContent = n;
+        if (telCompany) telCompany.textContent = c + " // " + h;
+        if (telTraffic) telTraffic.textContent = f;
+        if (activeFaixaLabel) activeFaixaLabel.textContent = f;
+        footerCtas.forEach(function (cta) {
+          var fk = cta.getAttribute("data-footer-faixa") || f;
+          cta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildWaText(fk));
+        });
+      }
+
+      [nameInput, companyInput, handleInput, goalInput].forEach(function (inp) {
+        if (inp) inp.addEventListener("input", syncTelemetryContact);
+      });
+      if (trafficSelect) trafficSelect.addEventListener("change", syncTelemetryContact);
+      if (citySelect) citySelect.addEventListener("change", syncTelemetryContact);
+      syncTelemetryContact();
+
+      document.querySelectorAll("[data-select-traffic]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var faixa = btn.getAttribute("data-select-traffic") || "Mídia R$ 1.500/mês (Tração)";
+          if (trafficSelect) trafficSelect.value = faixa;
+          syncTelemetryContact();
+          trackEvent("traffic_tier_select", { faixa: faixa });
+          scrollWatchdog("#triagem", true);
+        });
+      });
+
+      footerCtas.forEach(function (cta) {
+        cta.addEventListener("click", function () {
+          var faixa = cta.getAttribute("data-footer-faixa") || "";
+          if (faixa && trafficSelect) trafficSelect.value = faixa;
+          syncTelemetryContact();
+          trackEvent("whatsapp_click", { placement: "footer", faixa: faixa });
+        });
+      });
+
       var heroCopy = document.getElementById("hero-copy");
       var heroPipeline = document.getElementById("hero-pipeline");
 
       function onScroll() {
-        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        var p = Math.min(1, Math.max(0, window.scrollY / max));
-        document.documentElement.style.setProperty("--scroll-p", p.toFixed(4));
-        if (!reduced && window.scrollY < 900) {
-          var dy = window.scrollY * 0.05;
-          if (heroCopy) heroCopy.style.transform = "translate3d(0," + (-dy * 0.4).toFixed(1) + "px,0)";
-          if (heroPipeline) heroPipeline.style.transform = "translate3d(0," + (dy * 0.35).toFixed(1) + "px,0)";
-        }
+        try {
+          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var p = Math.min(1, Math.max(0, window.scrollY / max));
+          if (Number.isFinite(p)) document.documentElement.style.setProperty("--scroll-p", p.toFixed(4));
+          if (!reduced && window.scrollY < 900) {
+            var dy = window.scrollY * 0.05;
+            if (heroCopy) heroCopy.style.transform = "translate3d(0," + (-dy * 0.4).toFixed(1) + "px,0)";
+            if (heroPipeline) heroPipeline.style.transform = "translate3d(0," + (dy * 0.35).toFixed(1) + "px,0)";
+          }
+        } catch (e) {}
       }
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
@@ -904,44 +1110,11 @@
       }
       if (spendEl && lossEl) { spendEl.addEventListener("input", calc); lossEl.addEventListener("input", calc); calc(); }
 
-      function scrollToCtaAndData() {
-        var target = document.getElementById("triagem");
-        if (!target) return;
-        var header = document.querySelector("header");
-        var offset = (header ? header.getBoundingClientRect().height : 72) + 18;
-        var top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-        window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
-        target.querySelectorAll(".spotlight-card").forEach(function (card) {
-          card.classList.add("target-pulse");
-          window.setTimeout(function () { card.classList.remove("target-pulse"); }, 1100);
-        });
-      }
-
       var ROLES = {
         executivo: { selectVal: "Executivo", title: "Previsibilidade de caixa e ROIC líquido", desc: "Governança de atribuição para C-Level e diretores: cada real investido em aquisição é conciliado com margem incremental auditada.", tags: ["CAC Payback", "ROIC Auditado", "Linha de Base"] },
         squad: { selectVal: "Squad & Growth", title: "APIs, webhooks e server-side tracking", desc: "Deploy rápido com validação de eventos na borda, eliminação de gargalos e rastreamento de origem sem dependência de navegador.", tags: ["Server-Side CAPI", "Webhooks", "CLS = 0"] },
         autonomo: { selectVal: "Autônomo", title: "Triagem automática e zero desperdício", desc: "Filtra curiosos antes da conversa, organiza a entrada do tráfego pago e protege sua hora técnica em Rondônia.", tags: ["Setup Rápido", "Filtro 24/7", "Origem SYN"] }
       };
-      var roleSelect = document.getElementById("f-role");
-      var telRole = document.getElementById("tel-role");
-      var nameInput = document.getElementById("f-name");
-      var companyInput = document.getElementById("f-company");
-      var handleInput = document.getElementById("f-handle");
-      var telName = document.getElementById("tel-name");
-      var telCompany = document.getElementById("tel-company");
-
-      function syncTelemetryContact() {
-        var n = (nameInput && nameInput.value.trim()) || "não informado";
-        var c = (companyInput && companyInput.value.trim()) || "não informada";
-        var h = normalizeHandle(handleInput && handleInput.value);
-        if (telName) telName.textContent = n;
-        if (telCompany) telCompany.textContent = c + " // " + h;
-      }
-
-      [nameInput, companyInput, handleInput].forEach(function (inp) {
-        if (inp) inp.addEventListener("input", syncTelemetryContact);
-      });
-      syncTelemetryContact();
 
       document.querySelectorAll("[data-role-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -960,8 +1133,8 @@
           if (telRole) telRole.textContent = r.selectVal;
           trackEvent("role_tab_select", { role_key: key });
           window.requestAnimationFrame(function () {
-            scrollToCtaAndData();
-            window.setTimeout(scrollToCtaAndData, 140);
+            scrollWatchdog("#triagem", true);
+            window.setTimeout(function () { scrollWatchdog("#triagem", true); }, 140);
           });
         });
       });
@@ -977,18 +1150,19 @@
           var name = (nameInput && nameInput.value.trim()) || "não informado";
           var company = (companyInput && companyInput.value.trim()) || "não informada";
           var handle = normalizeHandle(handleInput && handleInput.value);
-          var role = document.getElementById("f-role").value;
-          var city = document.getElementById("f-city").value;
-          var goal = document.getElementById("f-goal").value.trim() || "Diagnóstico de infraestrutura e ROIC";
+          var role = roleSelect ? roleSelect.value : "Executivo";
+          var city = citySelect ? citySelect.value : "Porto Velho/RO";
+          var faixa = trafficSelect ? trafficSelect.value : "Mídia R$ 1.500/mês (Tração)";
           var eventId = trackEvent("generate_lead", {
             lead_name: name,
             lead_company: company,
             lead_handle: handle,
             role: role,
             city: city,
+            faixa: faixa,
             method: "whatsapp_triage"
           });
-          var text = "Diagnóstico SPA.Executivos\nNome: " + name + "\nEmpresa: " + company + " // " + handle + "\nPerfil: " + role + "\nPraça: " + city + "\nObjetivo: " + goal + "\nSessão: " + ref + "\nEvento: " + eventId + "\nOrigem: " + waOriginSummary;
+          var text = buildWaText(faixa) + "\nEvento: " + eventId;
           window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
         });
       }
@@ -1000,6 +1174,7 @@
           var snap = {
             session_ref: ref,
             role: roleSelect ? roleSelect.value : "Executivo",
+            faixa: trafficSelect ? trafficSelect.value : "Mídia R$ 1.500/mês (Tração)",
             lead_name: nameInput ? nameInput.value.trim() : "",
             lead_company: companyInput ? companyInput.value.trim() : "",
             lead_handle: normalizeHandle(handleInput ? handleInput.value : ""),
@@ -1018,7 +1193,7 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
       document.getElementById("btn-llms").addEventListener("click", function () {
-        dl("llms.txt", "# SPA.Executivos // Synaptica\n> Engenharia de aquisição 100% rastreada: do clique ao ROIC líquido.\n\n- URL: https://synapticaexecutivos.vercel.app/\n- Base: Porto Velho, Ariquemes e Rondônia (BR)\n- WhatsApp: +55 69 98108-7781\n- FAQ: Server-Side ROAS, Reunião Inicial, Agendamento RO, Desambiguação, Deduplicação GA4/CAPI\n", "text/plain;charset=utf-8");
+        dl("llms.txt", "# SPA.Executivos // Synaptica\n> Engenharia de aquisição 100% rastreada: do clique ao ROIC líquido.\n\n- URL: https://synapticaexecutivos.vercel.app/\n- Base: Porto Velho, Ariquemes e Rondônia (BR)\n- WhatsApp: +55 69 98108-7781\n- Faixas: R$ 800, R$ 1.500, R$ 3.000+/mês\n", "text/plain;charset=utf-8");
       });
       document.getElementById("btn-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://synapticaexecutivos.vercel.app/sitemap.xml\n", "text/plain;charset=utf-8"); });
       document.getElementById("btn-sitemap").addEventListener("click", function () {
@@ -1026,7 +1201,7 @@
         dl("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://synapticaexecutivos.vercel.app/</loc><lastmod>' + d + '</lastmod><priority>0.9</priority></url>\n</urlset>', "application/xml;charset=utf-8");
       });
 
-      window.SynAttrib = { ref: ref, utms: utms, trackEvent: trackEvent };
+      window.SynAttrib = { ref: ref, utms: utms, trackEvent: trackEvent, scrollWatchdog: scrollWatchdog };
     })();
   </script>
 </body>
